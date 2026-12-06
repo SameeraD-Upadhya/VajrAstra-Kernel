@@ -187,6 +187,25 @@ export function IncidentBriefModal({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handlePrint = () => {
+    const win = window.open("", "_blank", "width=800,height=900");
+    if (!win) {
+      window.print();
+      return;
+    }
+    const escaped = brief
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    win.document.write(
+      `<!doctype html><html><head><title>VajrAstra Incident Brief</title><style>body{margin:24px;background:#fff;color:#000;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;}</style></head><body>${escaped}</body></html>`
+    );
+    win.document.close();
+    win.focus();
+    win.print();
+    win.close();
+  };
+
   const handleDownload = () => {
     const d = new Date();
     const pad = (n: number) => String(n).padStart(2, "0");
@@ -260,7 +279,7 @@ export function IncidentBriefModal({
           <div className="flex flex-wrap items-center justify-end gap-2 va-no-print">
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={handlePrint}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs mono font-medium"
               style={{
                 backgroundColor: "var(--surface-2)",
