@@ -39,6 +39,9 @@ const CATEGORIES = [
   "courier_redelivery",
   "job_investment",
   "sextortion_blackmail",
+  "apk_malware_link",
+  "medium_loan_lure",
+  "medium_weak_callback",
   "benign_otp",
   "benign_bank_alert",
   "benign_general",
@@ -101,6 +104,21 @@ function buildText(
       return {
         label: "scam",
         text: `${prefix}Notice #${idx}: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹${amt}.`,
+      };
+    case "apk_malware_link":
+      return {
+        label: "scam",
+        text: `${prefix}Download and open SBI_KYC_Update_${idx}.apk or http://192.168.1.${(idx % 250) + 1}/sbi-kyc-login.php immediately.`,
+      };
+    case "medium_loan_lure":
+      return {
+        label: "scam",
+        text: `Pre-approved loan #${idx} of ₹${amt} with instant disbursal and low interest. Apply via link: https://loan-offer-${idx}.com/apply`,
+      };
+    case "medium_weak_callback":
+      return {
+        label: "scam",
+        text: `Customer support #${idx}: Please call our helpline officer at ${phone} regarding your account.`,
       };
     case "benign_otp":
       return {
