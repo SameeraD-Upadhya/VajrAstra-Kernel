@@ -37,15 +37,21 @@ function unique(items: string[]): string[] {
 }
 
 export function extractEntities(text: string): ExtractedEntities {
-  const emails = unique(text.match(EMAIL_REGEX) ?? []);
-  const textWithoutEmails = text.replace(EMAIL_REGEX, " ");
-
-  const rawUrls = textWithoutEmails.match(URL_REGEX) ?? [];
+  // Extract URLs first so http://user@host is not mistaken for an email
+  const rawUrls = text.match(URL_REGEX) ?? [];
   const urls = unique(
     rawUrls
       .map((u) => u.replace(/[.,;:!?)]+$/, ""))
       .filter((u) => !/\.apk$/i.test(u))
   );
+
+  let textWithoutUrls = text;
+  for (const u of urls) {
+    textWithoutUrls = textWithoutUrls.replace(u, " ");
+  }
+
+  const emails = unique(textWithoutUrls.match(EMAIL_REGEX) ?? []);
+  const textWithoutEmails = textWithoutUrls.replace(EMAIL_REGEX, " ");
 
   const phones = unique((text.match(PHONE_REGEX) ?? []).map((p) => p.trim()));
 

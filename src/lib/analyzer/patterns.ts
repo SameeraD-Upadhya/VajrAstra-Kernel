@@ -92,7 +92,7 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:guaranteed returns|double your money|risk[- ]free profit|earn\s*(?:₹|Rs\.?|INR)?\s*\d[\d,]*\s*(?:daily|weekly))\b/i,
       /\b(?:vip\s+(?:stock|ipo|trading|crypto)\s+group|institutional\s+ipo|pre[- ]ipo\s+allocation|200%\s+profit)\b/i,
     ],
-    points: 16,
+    points: 28,
   },
   {
     id: "parcel_customs",
@@ -102,9 +102,9 @@ export const PATTERN_RULES: PatternRule[] = [
     regex: [
       /\b(?:parcel|package|shipment|courier)\b[^.\n]{0,35}\b(?:held|seized|customs|duty|clearance|fee|address)\b/i,
       /\b(?:customs|clearance)\s+(?:fee|charges?|duty)\b/i,
-      /\b(?:e[- ]?challan|traffic\s+challan|pending\s+challan)\b[^.\n]{0,40}\b(?:pay|settle|fine|court|lok adalat)\b/i,
+      /\b(?:e[- ]?challan|traffic\s+challan|pending\s+challan)\b[\s\S]{0,60}\b(?:pay|settle|fine|court|lok adalat)\b/i,
     ],
-    points: 15,
+    points: 25,
   },
   {
     id: "remote_access_app",
@@ -158,7 +158,7 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:electricity|power|meter|connection)\b[^.\n]{0,35}\b(?:disconnect(?:ed)?|cut)\b[^.\n]{0,25}\b(?:tonight|today|\d+\s*(?:pm|hours?|hrs?))\b/i,
       /\b(?:previous month bill not updated|electricity officer)\b/i,
     ],
-    points: 18,
+    points: 22,
   },
   {
     id: "fake_customer_care",
@@ -168,7 +168,7 @@ export const PATTERN_RULES: PatternRule[] = [
     regex: [
       /\b(?:call|contact|helpline|support|officer)\b[^.\n]{0,30}(?:\+91[\s-]?|0)?\b[6-9]\d{4}[\s-]?\d{5}\b/i,
     ],
-    points: 14,
+    points: 20,
   },
   {
     id: "advance_fee",
@@ -179,7 +179,7 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:processing|registration|activation|verification|security|release)\s+(?:fee|charge|deposit)\b/i,
       /\bpay\s+(?:₹|Rs\.?|INR)?\s*\d[\d,]*\s+(?:first|upfront|to unlock|to release)\b/i,
     ],
-    points: 16,
+    points: 25,
   },
   {
     id: "hinglish_scam_pressure",

@@ -177,7 +177,7 @@ export function inspectUrl(raw: string): UrlFinding {
 
   if (parsedUrl.username || parsedUrl.password || raw.includes("@")) {
     flags.push("userinfo-at-trick");
-    points += 15;
+    points += 30;
   }
 
   if (registrableDomain && SHORTENERS.has(registrableDomain)) {
@@ -187,7 +187,7 @@ export function inspectUrl(raw: string): UrlFinding {
 
   if (tld && RISKY_TLDS.has(tld)) {
     flags.push(`risky-tld:.${tld}`);
-    points += 8;
+    points += 22;
   }
 
   const subLabels = subdomain ? subdomain.split(".").filter(Boolean) : [];
@@ -259,7 +259,7 @@ export function inspectUrl(raw: string): UrlFinding {
     registrableDomain,
     officialDomain,
     flags,
-    points: Math.min(30, points),
+    points: Math.min(45, points),
   };
 }
 

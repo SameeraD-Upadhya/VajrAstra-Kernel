@@ -15,9 +15,9 @@ export interface ScoreResult {
 
 const BUCKET_CAPS: Record<ScoreBucket, number> = {
   credential: 35,
-  financial: 25,
-  identity: 15,
-  psychological: 20,
+  financial: 55,
+  identity: 25,
+  psychological: 30,
 };
 
 export function levelFromScore(score: number): RiskLevel {
@@ -63,7 +63,7 @@ export function computeScore(
 ): ScoreResult {
   const ruleIds = new Set(ruleHits.map((s) => s.id));
   const urlPoints = Math.min(
-    25,
+    45,
     urlFindings.reduce((sum, u) => sum + u.points, 0)
   );
 
