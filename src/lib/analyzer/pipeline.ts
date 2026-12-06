@@ -10,6 +10,7 @@ import {
   inferScamCategory,
 } from "./score";
 import { buildTrustChain } from "./trustChain";
+import { getPlaybook } from "./actions";
 
 function buildDeterministicExplanation(
   totalScore: number,
@@ -30,9 +31,9 @@ function buildDeterministicExplanation(
 
 export function runDeterministicPipeline(
   text: string,
-  _actionState: ActionState = "received"
+  actionState: ActionState = "received"
 ): AnalysisResult {
-  detectLanguage(text);
+  const detectedLanguage = detectLanguage(text);
   const entities = extractEntities(text);
   const { findings: urlFindings } = inspectAllUrls(entities.urls);
   const ruleHits = matchPatterns(text);
@@ -61,7 +62,7 @@ export function runDeterministicPipeline(
     "fallback"
   );
 
-  return {
+  const result: AnalysisResult = {
     deterministicScore: det.deterministicScore,
     aiScore: 0,
     totalScore: det.deterministicScore,
@@ -69,6 +70,14 @@ export function runDeterministicPipeline(
     criticalOverride: det.criticalOverride,
     evidenceCoverage,
     scamCategory,
+    actionState,
+    detectedLanguage,
+    contradictoryEvidence: det.contradictoryEvidence,
+    uncertaintyNotes: det.uncertaintyNotes,
+    playbook: getPlaybook(actionState, {
+      level: det.level,
+      scamCategory,
+    } as AnalysisResult),
     signals: allSignals,
     urls: urlFindings,
     trustChain,
@@ -91,4 +100,5 @@ export function runDeterministicPipeline(
       remoteApps: entities.remoteApps.length,
     },
   };
+  return result;
 }

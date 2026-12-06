@@ -74,6 +74,11 @@ export interface AnalysisResult {
   criticalOverride: boolean;
   evidenceCoverage: EvidenceCoverage;
   scamCategory: string;
+  actionState: ActionState;
+  detectedLanguage: string;
+  contradictoryEvidence: string[];
+  uncertaintyNotes: string[];
+  playbook: Playbook;
   signals: Signal[];
   urls: UrlFinding[];
   trustChain: TrustChainNode[];

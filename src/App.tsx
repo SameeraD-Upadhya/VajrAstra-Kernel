@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FileText } from "lucide-react";
 import type { ActionState, AnalysisResult } from "./shared/types";
 import { runDeterministicAnalysis } from "./lib/analyzer/runLocal";
+import { getPlaybook } from "./lib/analyzer/actions";
 import { WindowFrame } from "./components/WindowFrame";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { AnimatedCursor } from "./components/AnimatedCursor";
@@ -40,6 +41,8 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [briefOpen, setBriefOpen] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const requestIdRef = useRef(0);
 
   const navigate = (path: string) => {
     if (typeof window !== "undefined" && window.location.pathname !== path) {
@@ -63,14 +66,33 @@ export default function App() {
     };
   }, []);
 
+  const handleActionStateChange = (nextState: ActionState) => {
+    setActionState(nextState);
+    setResult((prev) =>
+      prev
+        ? {
+            ...prev,
+            actionState: nextState,
+            playbook: getPlaybook(nextState, prev),
+          }
+        : prev
+    );
+  };
+
   const handleAnalyze = async () => {
     const trimmed = text.trim();
     if (!trimmed) return;
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const reqId = ++requestIdRef.current;
+
     setLoading(true);
     setError(null);
 
     if (!online) {
-      setResult(runDeterministicAnalysis(trimmed));
+      setResult(runDeterministicAnalysis(trimmed, actionState));
       setLoading(false);
       return;
     }
@@ -79,7 +101,8 @@ export default function App() {
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: trimmed }),
+        body: JSON.stringify({ text: trimmed, actionState }),
+        signal: controller.signal,
       });
       if (!res.ok) {
         const errBody = (await res.json().catch(() => null)) as {
@@ -88,12 +111,20 @@ export default function App() {
         throw new Error(errBody?.error || `Request failed (${res.status})`);
       }
       const data = (await res.json()) as AnalysisResult;
-      setResult(data);
-    } catch {
-      // Graceful fallback to local deterministic engine if /api/analyze is unreachable
-      setResult(runDeterministicAnalysis(trimmed));
+      if (reqId === requestIdRef.current) {
+        setResult(data);
+      }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return;
+      }
+      if (reqId === requestIdRef.current) {
+        setResult(runDeterministicAnalysis(trimmed, actionState));
+      }
     } finally {
-      setLoading(false);
+      if (reqId === requestIdRef.current) {
+        setLoading(false);
+      }
     }
   };
 
@@ -192,7 +223,7 @@ export default function App() {
                   text={text}
                   onTextChange={setText}
                   actionState={actionState}
-                  onActionStateChange={setActionState}
+                  onActionStateChange={handleActionStateChange}
                   loading={loading}
                   error={error}
                   onAnalyze={handleAnalyze}

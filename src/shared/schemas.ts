@@ -1,11 +1,22 @@
 import { z } from "zod";
 
+export const ActionStateSchema = z.enum([
+  "received",
+  "opened_link",
+  "shared_personal_info",
+  "shared_creds",
+  "downloaded_file",
+  "approved_upi",
+  "transferred_money",
+]);
+
 export const AnalyzeRequestSchema = z.object({
   text: z.string().trim().min(1).max(5000),
+  actionState: ActionStateSchema.default("received"),
 });
 
 export const AiResponseSchema = z.object({
-  semanticScore: z.number().int().min(0).max(25),
+  semanticScore: z.number().int().min(0).max(15),
   explanation: z.string().max(600),
   quotes: z.array(z.string().max(200)).max(5),
   reasons: z.array(z.string()).max(5),
@@ -53,14 +64,37 @@ export const ExtractedSummarySchema = z.object({
   remoteApps: z.number().int().nonnegative(),
 });
 
+export const PlaybookSchema = z.object({
+  state: ActionStateSchema,
+  headline: z.string(),
+  steps: z.array(
+    z.object({
+      title: z.string(),
+      detail: z.string(),
+      urgent: z.boolean().optional(),
+    })
+  ),
+  helplines: z.array(
+    z.object({
+      label: z.string(),
+      value: z.string(),
+    })
+  ),
+});
+
 export const AnalysisResultSchema = z.object({
   deterministicScore: z.number(),
-  aiScore: z.number().min(0).max(25),
+  aiScore: z.number().min(0).max(15),
   totalScore: z.number().min(0).max(100),
   level: z.enum(["low", "medium", "high", "critical"]),
   criticalOverride: z.boolean(),
   evidenceCoverage: z.enum(["high", "medium", "limited"]),
   scamCategory: z.string(),
+  actionState: ActionStateSchema,
+  detectedLanguage: z.string(),
+  contradictoryEvidence: z.array(z.string()),
+  uncertaintyNotes: z.array(z.string()),
+  playbook: PlaybookSchema,
   signals: z.array(SignalSchema),
   urls: z.array(UrlFindingSchema),
   trustChain: z.array(TrustChainNodeSchema),

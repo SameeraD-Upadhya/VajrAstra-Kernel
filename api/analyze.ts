@@ -17,7 +17,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: "Invalid request payload" });
   }
 
-  const base = runDeterministicPipeline(parsedBody.data.text);
+  const base = runDeterministicPipeline(
+    parsedBody.data.text,
+    parsedBody.data.actionState
+  );
 
   let aiScore = 0;
   let aiStatus: "ok" | "fallback" | "skipped" = "skipped";
@@ -32,7 +35,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const aiRes = await explainWithGemini(
         base.redactedInput,
         base.signals.map((s) => `${s.category}: ${s.label}`),
-        controller.signal
+        controller.signal,
+        base.actionState,
+        base.detectedLanguage
       );
       if (aiRes) {
         aiScore = aiRes.semanticScore;
