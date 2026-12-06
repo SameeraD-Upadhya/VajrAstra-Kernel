@@ -213,7 +213,7 @@ export function IncidentBriefModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-[11px] border overflow-hidden anim-stagger va-print-sheet"
+        className="w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col rounded-[11px] border overflow-hidden anim-stagger va-print-sheet"
         style={{
           backgroundColor: "var(--surface)",
           borderColor: "var(--border)",
@@ -245,9 +245,9 @@ export function IncidentBriefModal({
           </button>
         </header>
 
-        <div className="p-3.5 space-y-3">
+        <div className="p-3.5 space-y-3 flex-1 min-h-0 flex flex-col">
           <pre
-            className="mono text-[11px] leading-relaxed p-3 rounded-lg border max-h-[60vh] overflow-auto whitespace-pre-wrap va-print-pre"
+            className="mono text-[11px] leading-relaxed p-3 rounded-lg border flex-1 min-h-0 overflow-y-auto whitespace-pre-wrap break-words va-print-pre"
             style={{
               backgroundColor: "var(--recess)",
               borderColor: "var(--border)",

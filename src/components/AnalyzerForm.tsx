@@ -184,7 +184,7 @@ export function AnalyzerForm({
                 tabIndex={active ? 0 : -1}
                 onClick={() => onActionStateChange(opt.value)}
                 onKeyDown={(e) => handleSegmentKey(e, idx)}
-                className="px-2 py-1.5 rounded-md border text-[11px] mono font-medium text-center transition-colors"
+                className="px-2 py-2 min-h-[44px] rounded-md border text-[11px] mono font-medium text-center transition-colors"
                 style={{
                   backgroundColor: active ? activeBg : "var(--surface-2)",
                   borderColor: active
@@ -217,7 +217,7 @@ export function AnalyzerForm({
           type="button"
           disabled={loading || text.trim().length === 0}
           onClick={onAnalyze}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           style={{
             backgroundColor: "var(--accent)",
             color: "var(--bg)",

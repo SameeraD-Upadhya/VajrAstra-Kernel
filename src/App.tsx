@@ -145,14 +145,16 @@ export default function App() {
   const effectiveRoute = !online && route !== "/offline" ? "/offline" : route;
 
   return (
-    <div className="min-h-screen flex flex-col">
-
+    <div className="min-h-[100dvh] flex flex-col overflow-x-hidden">
       {/* Sticky Waybar-style status bar */}
       <header
         className="sticky top-0 z-40 border-b px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] mono"
         style={{
           backgroundColor: "var(--recess)",
           borderColor: "var(--border)",
+          paddingTop: "max(0.375rem, env(safe-area-inset-top))",
+          paddingLeft: "max(0.75rem, env(safe-area-inset-left))",
+          paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
         <div className="flex items-center gap-3">
@@ -178,7 +180,7 @@ export default function App() {
                   key={item.path}
                   type="button"
                   onClick={() => navigate(item.path)}
-                  className="px-2 py-0.5 rounded border text-[11px]"
+                  className="px-2 py-1 min-h-[44px] sm:min-h-0 rounded border text-[11px]"
                   style={{
                     backgroundColor: active ? "var(--accent)" : "transparent",
                     borderColor: active ? "var(--accent)" : "transparent",
@@ -219,7 +221,7 @@ export default function App() {
 
         {effectiveRoute === "/analyzer" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <WindowFrame path="vajrastra://kernel/analyzer">
                 <AnalyzerForm
                   text={text}
@@ -240,7 +242,7 @@ export default function App() {
               </WindowFrame>
             </div>
 
-            <div className="lg:col-span-7 space-y-2.5">
+            <div className="lg:col-span-7 min-w-0 space-y-2.5">
               {result ? (
                 <>
                   <WindowFrame
@@ -320,11 +322,14 @@ export default function App() {
       </main>
 
       <footer
-        className="border-t px-3 py-1 flex items-center justify-between text-[10px] mono"
+        className="border-t px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] mono"
         style={{
           backgroundColor: "var(--recess)",
           borderColor: "var(--border)",
           color: "var(--text-muted)",
+          paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))",
+          paddingLeft: "max(0.75rem, env(safe-area-inset-left))",
+          paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
         <span>VAJRASTRA KERNEL // STRIKE THE SCAM BEFORE IT STRIKES YOU</span>

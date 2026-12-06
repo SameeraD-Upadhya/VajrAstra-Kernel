@@ -22,7 +22,7 @@ export function TrustChainView({ nodes }: { nodes: TrustChainNode[] }) {
                 borderColor: "var(--border)",
               } as CSSProperties
             }
-            className="anim-stagger rounded-lg border p-2.5 flex flex-col justify-between"
+            className="anim-stagger rounded-lg border p-2.5 flex flex-col justify-between min-w-0 break-words"
           >
             <div>
               <div className="flex items-center justify-between gap-1 mb-1">
