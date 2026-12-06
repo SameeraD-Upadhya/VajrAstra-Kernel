@@ -137,7 +137,6 @@ html {
 
 .urgent-border {
   border-color: var(--risk-critical);
-  animation: urgentPulse 2s ease-in-out infinite;
 }
 
 .cyber-grid {
@@ -165,7 +164,7 @@ html {
 }
 
 .anim-float {
-  animation: floatSlow 4s ease-in-out infinite;
+  /* Disabled continuous float for zero-lag software rendering */
 }
 
 .boot-bar-fill {
@@ -203,39 +202,27 @@ html {
   margin-top: -14px;
   border-radius: 9999px;
   border: 1.5px solid var(--accent);
-  transition: width 150ms ease, height 150ms ease, margin 150ms ease,
-    border-color 150ms ease, opacity 150ms ease;
+  transition: border-color 120ms ease, opacity 120ms ease;
   opacity: 0.75;
 }
 
 .va-cursor-ring.is-hover {
-  width: 40px;
-  height: 40px;
-  margin-left: -20px;
-  margin-top: -20px;
   border-color: var(--accent-hover);
   opacity: 1;
 }
 
 .va-cursor-ring.is-down {
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
-  margin-top: -11px;
+  opacity: 0.55;
 }
 
 button:not(:disabled),
 a[href] {
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 150ms ease,
-    background-color 150ms ease,
-    box-shadow 150ms ease;
+  transition: transform 120ms ease, border-color 120ms ease;
 }
 
 button:not(:disabled):hover,
 a[href]:hover {
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 1px var(--accent);
 }
 
 button:not(:disabled):active {
@@ -253,15 +240,13 @@ input:focus-visible {
 section.rounded-\[11px\],
 .rounded-lg.border,
 .rounded-md.border {
-  transition: border-color 150ms ease, box-shadow 150ms ease,
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 120ms ease;
 }
 
 section.rounded-\[11px\]:hover,
 .rounded-lg.border:hover,
 .rounded-md.border:hover {
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 1px var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

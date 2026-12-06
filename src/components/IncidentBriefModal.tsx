@@ -227,8 +227,8 @@ export function IncidentBriefModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="brief-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm va-print-overlay"
-      style={{ backgroundColor: "rgba(0, 8, 20, 0.72)" }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 va-print-overlay"
+      style={{ backgroundColor: "rgba(0, 8, 20, 0.85)" }}
       onClick={onClose}
     >
       <div
