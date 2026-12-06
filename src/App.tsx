@@ -107,11 +107,17 @@ export default function App() {
         body: JSON.stringify({ text: trimmed, actionState }),
         signal: controller.signal,
       });
-      if (!res.ok) {
+      if (res.status === 400 || res.status === 405) {
         const errBody = (await res.json().catch(() => null)) as {
           error?: string;
         } | null;
-        throw new Error(errBody?.error || `Request failed (${res.status})`);
+        if (reqId === requestIdRef.current) {
+          setError(errBody?.error || `Invalid request (${res.status})`);
+        }
+        return;
+      }
+      if (!res.ok) {
+        throw new Error(`Server unreachable (${res.status})`);
       }
       const data = (await res.json()) as AnalysisResult;
       if (reqId === requestIdRef.current) {
