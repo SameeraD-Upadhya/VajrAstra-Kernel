@@ -13,7 +13,7 @@ import { ActionPlaybook } from "./components/ActionPlaybook";
 import { IncidentBriefModal } from "./components/IncidentBriefModal";
 import { LandingPage } from "./pages/LandingPage";
 import { PlaybooksPage } from "./pages/PlaybooksPage";
-import { ArchitecturePage } from "./pages/ArchitecturePage";
+import { AboutPage } from "./pages/AboutPage";
 import { OfflinePage } from "./pages/OfflinePage";
 import { ErrorPage } from "./pages/ErrorPage";
 
@@ -21,7 +21,7 @@ const NAV_ITEMS = [
   { path: "/", label: "Home" },
   { path: "/analyzer", label: "Analyzer" },
   { path: "/playbooks", label: "Playbooks" },
-  { path: "/architecture", label: "Architecture" },
+  { path: "/about", label: "About" },
 ];
 
 export default function App() {
@@ -221,7 +221,9 @@ export default function App() {
 
         {effectiveRoute === "/playbooks" && <PlaybooksPage />}
 
-        {effectiveRoute === "/architecture" && <ArchitecturePage />}
+        {(effectiveRoute === "/about" || effectiveRoute === "/architecture") && (
+          <AboutPage />
+        )}
 
         {effectiveRoute === "/offline" && <OfflinePage />}
 
@@ -318,6 +320,7 @@ export default function App() {
         {effectiveRoute !== "/" &&
           effectiveRoute !== "/analyzer" &&
           effectiveRoute !== "/playbooks" &&
+          effectiveRoute !== "/about" &&
           effectiveRoute !== "/architecture" &&
           effectiveRoute !== "/offline" && (
             <ErrorPage
