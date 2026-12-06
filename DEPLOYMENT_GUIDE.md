@@ -23,4 +23,8 @@ npx vercel --prod
 3. Switch victim state (`Received` -> `Shared OTP/PIN` -> `Sent Money`) -> instant `ActionPlaybook` update with `ACT NOW`, `What NOT to do`, and `tel:1930`.
 4. Click **Generate Incident Brief** -> verify `VA-YYYYMMDD-XXXX` Report ID, masked PII, defanged URLs (`hxxp` / `[.]`), Copy, `.txt` download, and Print.
 5. Test **Legit Bank OTP** (`<= 24` `LOW`) and **Official HDFC URL** (`0` `LOW`, `RECOGNIZED OFFICIAL DOMAIN`).
-6. Test `/offline` -> local deterministic scanner + `tel:1930` dialer.
+## 5. Rate Limiting & Quota Protection
+`api/analyze.ts` includes a best-effort in-memory per-IP limiter (20 req/min), which does not share state across serverless instances. For real abuse protection in production:
+- Add a **Vercel Firewall** rate-limiting rule on `/api/analyze`.
+- Set a **quota / spending alert** on the Google Cloud project owning `GEMINI_API_KEY`.
+- Set `AI_ENABLED=false` in Vercel Environment Variables as an instant kill-switch if needed.

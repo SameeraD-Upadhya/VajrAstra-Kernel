@@ -3,6 +3,7 @@ ponytail.md
 node_modules/
 dist/
 .env*
+!.env.example
 .vercel
 
 .vercel

@@ -5,11 +5,34 @@ import { runDeterministicPipeline } from "../src/lib/analyzer/pipeline.js";
 import { combineScore, computeEvidenceCoverage } from "../src/lib/analyzer/score.js";
 import { explainWithGemini } from "../src/lib/ai/explain.js";
 
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_REQUESTS = 20;
+// Best-effort per-instance limiter only; serverless instances do not share memory.
+const ipHits = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = ipHits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_MAX_REQUESTS;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const fwd = req.headers?.["x-forwarded-for"];
+  const rawIp =
+    (typeof fwd === "string" ? fwd.split(",")[0].trim() : "") || "unknown";
+  if (isRateLimited(rawIp)) {
+    return res.status(429).json({ error: "Too many requests. Please wait a minute." });
   }
 
   const parsedBody = AnalyzeRequestSchema.safeParse(req.body);
@@ -28,7 +51,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   let aiReasons: string[] = [];
   let explanation = base.explanation;
 
-  if (process.env.GEMINI_API_KEY) {
+  if (process.env.GEMINI_API_KEY && process.env.AI_ENABLED !== "false") {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);
     try {
