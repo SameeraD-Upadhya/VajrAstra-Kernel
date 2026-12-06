@@ -9,17 +9,15 @@ function evaluateSplit(name: string, samples: DatasetSample[]) {
   let tn = 0;
   let fn = 0;
   const latencies: number[] = [];
-  const bins = [0, 0, 0, 0]; // 0-24, 25-49, 50-74, 75-100
+  const deciles = Array<number>(10).fill(0);
 
   for (const s of samples) {
     const t0 = performance.now();
     const res = runDeterministicPipeline(s.text);
     latencies.push(performance.now() - t0);
 
-    if (res.totalScore < 25) bins[0]++;
-    else if (res.totalScore < 50) bins[1]++;
-    else if (res.totalScore < 75) bins[2]++;
-    else bins[3]++;
+    const bucket = Math.min(9, Math.floor(res.totalScore / 10));
+    deciles[bucket]++;
 
     const predScam = res.totalScore >= 50;
     const actualScam = s.label === "scam";
@@ -43,7 +41,9 @@ function evaluateSplit(name: string, samples: DatasetSample[]) {
     `Precision=${precision.toFixed(3)} Recall=${recall.toFixed(3)} F1=${f1.toFixed(3)} Specificity=${specificity.toFixed(3)}`
   );
   console.log(
-    `Score Histogram: [0-24]=${bins[0]} [25-49]=${bins[1]} [50-74]=${bins[2]} [75-100]=${bins[3]}`
+    `Deciles: ${deciles
+      .map((c, i) => `[${i * 10}-${i === 9 ? 100 : i * 10 + 9}]=${c}`)
+      .join(" ")}`
   );
   console.log(`Latency: p50=${p50.toFixed(3)}ms p95=${p95.toFixed(3)}ms`);
 }
