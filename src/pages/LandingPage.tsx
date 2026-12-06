@@ -1,4 +1,14 @@
-import { ArrowRight, PhoneCall, Shield, ShieldCheck, Terminal } from "lucide-react";
+import {
+  ArrowRight,
+  ClipboardPaste,
+  GitBranch,
+  PhoneCall,
+  ScanSearch,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
 import { WindowFrame } from "../components/WindowFrame";
 import { PRESETS } from "../data/presets";
 
@@ -14,29 +24,90 @@ const SAMPLE_CHAIN = [
   { idx: "04", title: "Attack Objective", text: "Unauthorized UPI debit" },
 ];
 
+const GETTING_STARTED_STEPS = [
+  {
+    num: "01",
+    title: "Paste or pick",
+    detail:
+      "Paste an SMS, WhatsApp text, email, UPI request or call script, or tap a preset. Never paste real OTPs, PINs or card numbers.",
+    Icon: ClipboardPaste,
+  },
+  {
+    num: "02",
+    title: "Analyze",
+    detail:
+      "Press Analyze (or ⌘/Ctrl+Enter). The deterministic engine scores it; Gemini adds a bounded explanation, and offline mode still works.",
+    Icon: ScanSearch,
+  },
+  {
+    num: "03",
+    title: "Read the Trust Chain",
+    detail:
+      "Check the 4-step chain: Claimed Identity → Psychological Pressure → Requested Action → Attack Objective (OBSERVED vs INFERRED).",
+    Icon: GitBranch,
+  },
+  {
+    num: "04",
+    title: "Act & report",
+    detail:
+      "Select what you already did (10 states), follow the playbook, call 1930, report at cybercrime.gov.in, and download the PII-redacted Incident Brief.",
+    Icon: ShieldAlert,
+  },
+];
+
+const QUICK_SAFETY_RULES = [
+  "UPI PIN is only for paying, never receiving",
+  "Banks never ask for OTP/PIN/CVV",
+  "Real police do not do 'digital arrest'",
+  "Report fast: 1930",
+];
+
 export function LandingPage({
   onLaunchAnalyzer,
   onOpenPlaybooks,
 }: LandingPageProps) {
+  const scrollToGettingStarted = () => {
+    const el = document.getElementById("getting-started");
+    if (!el) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  };
+
   return (
     <div className="space-y-6 py-4 hero-radial">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-        <div className="lg:col-span-6 space-y-4">
-          <div
-            className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border mono text-[11px]"
-            style={{
-              backgroundColor: "var(--surface)",
-              borderColor: "var(--border)",
-              color: "var(--accent)",
-            }}
-          >
-            <span
-              className="w-2 h-2 rounded-full led"
-              style={{ backgroundColor: "var(--accent)" }}
+        <div className="lg:col-span-6 space-y-4 min-w-0">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo-mark-512.png"
+              alt="VajrAstra Kernel shield logo"
+              width={76}
+              height={76}
+              className="w-[76px] h-[76px] rounded-xl shrink-0"
             />
-            STATELESS · ZERO-SSRF · INDIA-FIRST
+            <div>
+              <div className="text-2xl sm:text-4xl font-bold tracking-tight leading-none">
+                <span style={{ color: "var(--text)" }}>Vajr</span>
+                <span style={{ color: "var(--accent)" }}>Astra</span>{" "}
+                <span
+                  className="mono text-lg sm:text-2xl uppercase tracking-wider"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  Kernel
+                </span>
+              </div>
+              <div
+                className="mono text-xs mt-1"
+                style={{ color: "var(--accent)" }}
+              >
+                AI Scam Shield — Detect. Explain. Prevent.
+              </div>
+            </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
             Strike the scam before it strikes you.
           </h1>
           <p
@@ -45,14 +116,14 @@ export function LandingPage({
           >
             VajrAstra Kernel decomposes suspicious SMS, WhatsApp messages,
             UPI requests, and call scripts into a 4-step Broken Trust Chain,
-            pairs it with an instant 7-state recovery playbook, and generates a
+            pairs it with an instant 10-state recovery playbook, and generates a
             PII-redacted 1930 Incident Brief.
           </p>
           <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
               onClick={() => onLaunchAnalyzer()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold"
               style={{
                 backgroundColor: "var(--accent)",
                 color: "var(--bg)",
@@ -64,7 +135,7 @@ export function LandingPage({
             <button
               type="button"
               onClick={onOpenPlaybooks}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border text-sm font-semibold"
               style={{
                 backgroundColor: "var(--surface)",
                 borderColor: "var(--risk-critical)",
@@ -73,6 +144,18 @@ export function LandingPage({
             >
               <PhoneCall className="w-4 h-4" />
               Explore Threat Guide
+            </button>
+            <button
+              type="button"
+              onClick={scrollToGettingStarted}
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border text-sm font-semibold"
+              style={{
+                backgroundColor: "var(--surface-2)",
+                borderColor: "var(--border)",
+                color: "var(--text)",
+              }}
+            >
+              Getting Started
             </button>
           </div>
 
@@ -89,7 +172,7 @@ export function LandingPage({
                   key={p.id}
                   type="button"
                   onClick={() => onLaunchAnalyzer(p.text)}
-                  className="px-2.5 py-1 rounded-md border text-[11px] mono"
+                  className="px-2.5 py-1.5 min-h-[44px] sm:min-h-0 rounded-md border text-[11px] mono"
                   style={{
                     backgroundColor: "var(--surface-2)",
                     borderColor: "var(--border)",
@@ -103,10 +186,10 @@ export function LandingPage({
           </div>
         </div>
 
-        <div className="lg:col-span-6 anim-float">
+        <div className="lg:col-span-6 anim-float min-w-0">
           <WindowFrame path="vajrastra://preview/broken-trust-chain" urgent>
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span
                   className="mono text-xs font-bold"
                   style={{ color: "var(--risk-critical)" }}
@@ -124,7 +207,7 @@ export function LandingPage({
                 {SAMPLE_CHAIN.map((node, i) => (
                   <div
                     key={node.idx}
-                    className="anim-stagger rounded-lg border p-2.5"
+                    className="anim-stagger rounded-lg border p-2.5 min-w-0"
                     style={
                       {
                         "--i": i,
@@ -139,13 +222,105 @@ export function LandingPage({
                     >
                       {node.idx} // {node.title}
                     </div>
-                    <div className="mono text-xs mt-1">{node.text}</div>
+                    <div className="mono text-xs mt-1 break-words">{node.text}</div>
                   </div>
                 ))}
               </div>
             </div>
           </WindowFrame>
         </div>
+      </div>
+
+      <div id="getting-started" className="scroll-mt-16">
+        <WindowFrame path="vajrastra://guide/getting-started">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold">Getting Started</h2>
+              <span
+                className="mono text-[11px]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                4-STEP WORKFLOW
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {GETTING_STARTED_STEPS.map(({ num, title, detail, Icon }) => (
+                <div
+                  key={num}
+                  className="rounded-lg border p-3 space-y-1.5 min-w-0"
+                  style={{
+                    backgroundColor: "var(--surface-2)",
+                    borderColor: "var(--border)",
+                  }}
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className="mono text-xs font-bold"
+                      style={{ color: "var(--accent)" }}
+                    >
+                      {num}
+                    </span>
+                    <Icon
+                      className="w-4 h-4"
+                      style={{ color: "var(--accent)" }}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="text-xs font-semibold">{title}</div>
+                  <p
+                    className="text-xs leading-snug"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {QUICK_SAFETY_RULES.map((rule) => (
+                <span
+                  key={rule}
+                  className="mono text-[11px] px-2.5 py-1 rounded-md border"
+                  style={{
+                    backgroundColor: "var(--recess)",
+                    borderColor: "var(--border)",
+                    color: "var(--text-muted)",
+                  }}
+                >
+                  {rule}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-2 justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => onLaunchAnalyzer(PRESETS[0].text)}
+                className="px-3.5 py-2 min-h-[44px] rounded-lg text-xs mono font-semibold"
+                style={{
+                  backgroundColor: "var(--accent)",
+                  color: "var(--bg)",
+                }}
+              >
+                Try a sample scam
+              </button>
+              <button
+                type="button"
+                onClick={onOpenPlaybooks}
+                className="px-3.5 py-2 min-h-[44px] rounded-lg border text-xs mono font-semibold"
+                style={{
+                  backgroundColor: "var(--surface-2)",
+                  borderColor: "var(--border)",
+                  color: "var(--text)",
+                }}
+              >
+                Open Threat Guide
+              </button>
+            </div>
+          </div>
+        </WindowFrame>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">

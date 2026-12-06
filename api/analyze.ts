@@ -32,7 +32,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const rawIp =
     (typeof fwd === "string" ? fwd.split(",")[0].trim() : "") || "unknown";
   if (isRateLimited(rawIp)) {
-    return res.status(429).json({ error: "Too many requests. Please wait a minute." });
+    res.setHeader("Retry-After", "60");
+    return res
+      .status(429)
+      .json({ error: "Too many requests. Try again in a minute." });
   }
 
   const parsedBody = AnalyzeRequestSchema.safeParse(req.body);

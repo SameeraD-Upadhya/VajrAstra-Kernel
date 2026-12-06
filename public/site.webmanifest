@@ -1,0 +1,20 @@
+{
+  "name": "VajrAstra Kernel",
+  "short_name": "VajrAstra",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000814",
+  "background_color": "#000814",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

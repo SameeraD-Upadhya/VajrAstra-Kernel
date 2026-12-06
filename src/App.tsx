@@ -5,6 +5,7 @@ import { runDeterministicAnalysis } from "./lib/analyzer/runLocal";
 import { getPlaybook } from "./lib/analyzer/actions";
 import { WindowFrame } from "./components/WindowFrame";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { BrandMark } from "./components/BrandMark";
 import { AnimatedCursor } from "./components/AnimatedCursor";
 import { AnalyzerForm } from "./components/AnalyzerForm";
 import { RiskBanner } from "./components/RiskBanner";
@@ -117,8 +118,8 @@ export default function App() {
         }
         return;
       }
-      if (!res.ok) {
-        throw new Error(`Server unreachable (${res.status})`);
+      if (res.status === 429 || !res.ok) {
+        throw new Error(`Fallback (${res.status})`);
       }
       const data = (await res.json()) as AnalysisResult;
       if (reqId === requestIdRef.current) {
@@ -151,6 +152,23 @@ export default function App() {
 
   const effectiveRoute = !online && route !== "/offline" ? "/offline" : route;
 
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      "/": "VajrAstra Kernel — AI Scam Shield | Detect. Explain. Prevent.",
+      "/analyzer": "Analyzer · VajrAstra Kernel",
+      "/guide": "Threat Guide · VajrAstra Kernel",
+      "/playbooks": "Threat Guide · VajrAstra Kernel",
+      "/drill": "Threat Guide · VajrAstra Kernel",
+      "/about": "About · VajrAstra Kernel",
+      "/architecture": "About · VajrAstra Kernel",
+      "/offline": "Offline · VajrAstra Kernel",
+    };
+    document.title = titles[effectiveRoute] ?? "Page not found · VajrAstra Kernel";
+    if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
+    }
+  }, [effectiveRoute]);
+
   return (
     <div className="min-h-[100dvh] flex flex-col overflow-x-hidden">
       <AnimatedCursor />
@@ -165,8 +183,9 @@ export default function App() {
           paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <BrandMark onClick={() => navigate("/")} />
+          <div className="hidden md:flex items-center gap-2">
             <span
               className="w-2 h-2 rounded-full led"
               style={{
@@ -351,7 +370,16 @@ export default function App() {
           paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
-        <span>VAJRASTRA KERNEL // STRIKE THE SCAM BEFORE IT STRIKES YOU</span>
+        <span className="inline-flex items-center gap-1.5">
+          <img
+            src="/logo-mark-64.png"
+            alt="VajrAstra Kernel"
+            width={16}
+            height={16}
+            className="w-4 h-4 rounded-sm"
+          />
+          VAJRASTRA KERNEL // STRIKE THE SCAM BEFORE IT STRIKES YOU
+        </span>
         <span>ZERO-SSRF · PII-MASKED</span>
       </footer>
     </div>

@@ -1,4 +1,8 @@
+<img src="public/logo-full-768.png" width="320" alt="VajrAstra Kernel — AI Scam Shield" />
+
 # VajrAstra Kernel (AI Scam Shield)
+
+**Getting Started:** Open `/` and click **Getting Started** (or launch `/analyzer` directly).
 
 **Strike the scam before it strikes you.** VajrAstra Kernel is a stateless, zero-SSRF AI scam analyzer built for Indian digital payments and messaging threats (UPI collect scams, KYC expiry SMS, digital arrest scripts, fake courier customs, and WFH task lures). Instead of a black-box "risky" label, it decomposes every message into a 4-step **Broken Trust Chain** and gives an instant, action-aware **Response Playbook** plus a **PII-redacted Incident Brief** ready for `1930` / `cybercrime.gov.in`.
 
