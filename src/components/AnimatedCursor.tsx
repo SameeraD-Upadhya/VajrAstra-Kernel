@@ -12,6 +12,7 @@ export function AnimatedCursor() {
     if (coarse || reduced) return;
 
     setEnabled(true);
+    document.documentElement.classList.add("va-cursor-active");
 
     let mouseX = -100;
     let mouseY = -100;
@@ -36,8 +37,8 @@ export function AnimatedCursor() {
     const onUp = () => ringRef.current?.classList.remove("is-down");
 
     const tick = () => {
-      ringX += (mouseX - ringX) * 0.22;
-      ringY += (mouseY - ringY) * 0.22;
+      ringX += (mouseX - ringX) * 0.32;
+      ringY += (mouseY - ringY) * 0.32;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }
@@ -51,6 +52,7 @@ export function AnimatedCursor() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      document.documentElement.classList.remove("va-cursor-active");
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);
