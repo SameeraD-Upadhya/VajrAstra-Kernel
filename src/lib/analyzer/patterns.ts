@@ -12,6 +12,7 @@ export interface PatternRule {
   bucket: ScoreBucket;
   label: string;
   regex: RegExp[];
+  weight: number;
   points: number;
 }
 
@@ -25,7 +26,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:within|in)\s+\d+\s*(?:hours?|hrs?|minutes?|mins?|days?)\b/i,
       /\b(?:urgent|immediately|right now|act fast|last chance|expires? today|suspended today|blocked today|tonight)\b/i,
     ],
-    points: 12,
+    weight: 0.25,
+    points: 25,
   },
   {
     id: "authority_impersonation",
@@ -36,7 +38,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:RBI|Reserve Bank|CBI|ED|NCB|TRAI|Income Tax|UIDAI|Cyber Cell|Crime Branch|Customs|Mumbai Police|Delhi Police|Electricity Board|DISCOM|MSEDCL|BSES|BESCOM)\b/i,
       /\b(?:SBI|HDFC|ICICI|Axis Bank|Kotak|India Post|FedEx|DHL)\s+(?:support|team|desk|alert|security|department)\b/i,
     ],
-    points: 14,
+    weight: 0.22,
+    points: 22,
   },
   {
     id: "credential_request",
@@ -47,7 +50,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /(?<!\b(?:do not|don't|never)\s+)\b(?:share|send|enter|provide|verify|confirm|tell|submit)\b[^.\n]{0,30}\b(?:otp|pin|cvv|password|passcode|mpin|upi pin)\b/i,
       /\b(?:otp|pin|cvv|mpin|upi pin)\b[^.\n]{0,25}\b(?:to receive|to verify|to unblock|to claim|here)\b/i,
     ],
-    points: 25,
+    weight: 0.78,
+    points: 78,
   },
   {
     id: "upi_collect_refund",
@@ -58,7 +62,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:collect request|accept request|pay to receive|enter (?:your )?(?:upi )?pin to receive|scan (?:qr|code) to receive)\b/i,
       /\b(?:refund|cashback|prize)\b[^.\n]{0,35}\b(?:approve|accept|pay|upi pin|collect)\b/i,
     ],
-    points: 25,
+    weight: 0.78,
+    points: 78,
   },
   {
     id: "kyc_block",
@@ -69,7 +74,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:kyc|pan|aadhaar|sim|account)\b[^.\n]{0,30}\b(?:expired?|pending|suspended|blocked|deactivated|frozen|hold|update)\b/i,
       /\b(?:update|complete|verify)\s+(?:your\s+)?kyc\b/i,
     ],
-    points: 16,
+    weight: 0.42,
+    points: 42,
   },
   {
     id: "prize_lottery",
@@ -80,7 +86,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:won|winner|congratulations|lucky draw|lottery|jackpot|bumper prize)\b/i,
       /\b(?:claim|unlock)\s+(?:your\s+)?(?:reward|cashback|prize|gift|bonus)\b/i,
     ],
-    points: 14,
+    weight: 0.35,
+    points: 35,
   },
   {
     id: "job_investment",
@@ -92,7 +99,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:guaranteed returns|double your money|risk[- ]free profit|earn\s*(?:₹|Rs\.?|INR)?\s*\d[\d,]*\s*(?:daily|weekly))\b/i,
       /\b(?:vip\s+(?:stock|ipo|trading|crypto)\s+group|institutional\s+ipo|pre[- ]ipo\s+allocation|200%\s+profit)\b/i,
     ],
-    points: 28,
+    weight: 0.45,
+    points: 45,
   },
   {
     id: "parcel_customs",
@@ -104,7 +112,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:customs|clearance)\s+(?:fee|charges?|duty)\b/i,
       /\b(?:e[- ]?challan|traffic\s+challan|pending\s+challan)\b[\s\S]{0,60}\b(?:pay|settle|fine|court|lok adalat)\b/i,
     ],
-    points: 25,
+    weight: 0.45,
+    points: 45,
   },
   {
     id: "remote_access_app",
@@ -115,7 +124,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:install|download|open)\b[^.\n]{0,30}\b(?:AnyDesk|TeamViewer|QuickSupport|RustDesk|AeroAdmin|\.apk)\b/i,
       /\b(?:AnyDesk|TeamViewer|QuickSupport)\b/i,
     ],
-    points: 25,
+    weight: 0.78,
+    points: 78,
   },
   {
     id: "digital_arrest",
@@ -126,7 +136,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:digital arrest|arrest warrant|non[- ]bailable|fir\s+(?:filed|registered)|money laundering|narcotics|drugs in (?:your )?parcel)\b/i,
       /\b(?:stay on (?:video )?call|do not disconnect|skype|whatsapp video)\b[^.\n]{0,35}\b(?:police|cbi|officer|court|case)\b/i,
     ],
-    points: 25,
+    weight: 0.65,
+    points: 65,
   },
   {
     id: "secrecy_isolation",
@@ -137,7 +148,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:do not|don't|never)\s+(?:tell|inform|share with|discuss with)\s+(?:anyone|family|friends|bank|police)\b/i,
       /\b(?:strictly confidential|keep this secret|stay alone)\b/i,
     ],
-    points: 18,
+    weight: 0.45,
+    points: 45,
   },
   {
     id: "generic_greeting_link",
@@ -147,7 +159,8 @@ export const PATTERN_RULES: PatternRule[] = [
     regex: [
       /\b(?:dear (?:customer|user|sir\/madam|valued member))\b[^.\n]{0,60}\b(?:click|tap|visit|open|verify)\b/i,
     ],
-    points: 8,
+    weight: 0.12,
+    points: 12,
   },
   {
     id: "utility_disconnect",
@@ -158,7 +171,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:electricity|power|meter|connection)\b[^.\n]{0,35}\b(?:disconnect(?:ed)?|cut)\b[^.\n]{0,25}\b(?:tonight|today|\d+\s*(?:pm|hours?|hrs?))\b/i,
       /\b(?:previous month bill not updated|electricity officer)\b/i,
     ],
-    points: 22,
+    weight: 0.48,
+    points: 48,
   },
   {
     id: "fake_customer_care",
@@ -168,7 +182,8 @@ export const PATTERN_RULES: PatternRule[] = [
     regex: [
       /\b(?:call|contact|helpline|support|officer)\b[^.\n]{0,30}(?:\+91[\s-]?|0)?\b[6-9]\d{4}[\s-]?\d{5}\b/i,
     ],
-    points: 20,
+    weight: 0.35,
+    points: 35,
   },
   {
     id: "advance_fee",
@@ -179,7 +194,8 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:processing|registration|activation|verification|security|release)\s+(?:fee|charge|deposit)\b/i,
       /\bpay\s+(?:₹|Rs\.?|INR)?\s*\d[\d,]*\s+(?:first|upfront|to unlock|to release)\b/i,
     ],
-    points: 25,
+    weight: 0.45,
+    points: 45,
   },
   {
     id: "hinglish_scam_pressure",
@@ -191,9 +207,95 @@ export const PATTERN_RULES: PatternRule[] = [
       /\b(?:turant kyc|abhi kyc|kyc karaye|kyc update kare)\b/i,
       /\b(?:otp bhejo|otp batao|pin daalo|pin dalo)\b/i,
     ],
-    points: 18,
+    weight: 0.48,
+    points: 48,
+  },
+  {
+    id: "courier_redelivery_address",
+    category: "Courier Redelivery",
+    bucket: "identity",
+    label: "Claims incomplete address or demands redelivery fee",
+    regex: [
+      /\b(?:incomplete address|could not be delivered|update delivery address|redelivery fee)\b/i,
+    ],
+    weight: 0.42,
+    points: 42,
+  },
+  {
+    id: "fake_incoming_payment",
+    category: "Fake Incoming Payment",
+    bucket: "financial",
+    label: "Claims money was received/credited and asks to click link to claim",
+    regex: [
+      /\b(?:received|credited)\b[^.\n]{0,40}(?:₹|Rs\.?|INR|PhonePe|GPay)[^.\n]{0,40}\b(?:tap|click|accept|claim)\b/i,
+    ],
+    weight: 0.62,
+    points: 62,
+  },
+  {
+    id: "sim_pan_deactivation",
+    category: "SIM / PAN Deactivation",
+    bucket: "psychological",
+    label: "Threatens SIM/eSIM deactivation or PAN-Aadhaar penalty",
+    regex: [
+      /\b(?:sim|esim)\b[^.\n]{0,25}\b(?:deactivated|blocked|5g kyc upgrade)\b/i,
+      /\bpan\b[^.\n]{0,30}\b(?:not linked to aadhaar|penalty)\b/i,
+    ],
+    weight: 0.48,
+    points: 48,
+  },
+  {
+    id: "instant_loan_lure",
+    category: "Instant Loan Lure",
+    bucket: "financial",
+    label: "Promises pre-approved instant loan with link",
+    regex: [
+      /\b(?:pre[- ]approved loan|instant disbursal)\b[^.\n]{0,50}\b(?:low interest|click|apply|link)\b/i,
+    ],
+    weight: 0.35,
+    points: 35,
+  },
+  {
+    id: "escrow_deposit_coercion",
+    category: "Escrow / Deposit Coercion",
+    bucket: "financial",
+    label: "Demands refundable security deposit or transfer to RBI/escrow verification account",
+    regex: [
+      /\b(?:refundable security deposit|escrow account|rbi verification account|clear your name)\b/i,
+    ],
+    weight: 0.72,
+    points: 72,
+  },
+  {
+    id: "sextortion_blackmail",
+    category: "Sextortion / Blackmail",
+    bucket: "psychological",
+    label: "Threatens to leak recorded video to social media or contacts",
+    regex: [
+      /\b(?:recorded video|viral on social media|send to your contacts)\b/i,
+    ],
+    weight: 0.75,
+    points: 75,
+  },
+  {
+    id: "multilingual_scam_signals",
+    category: "Multilingual Scam Signal",
+    bucket: "psychological",
+    label: "Detects Indian regional-language scam keywords (OTP/KYC/block/prize/arrest)",
+    regex: [
+      /(?:ओटीपी|केवाईसी|खाता बंद|इनाम|गिरफ्तार|डिजिटल अरेस्ट)/,
+      /(?:ಒಟಿಪಿ|ಕೆವೈಸಿ|ಖಾತೆ ಬಂದ್|ಬಹುಮಾನ|ಬಂಧನ)/,
+      /(?:ஓடிபி|கேஒய்சி|கணக்கு முடக்கம்|பரிசு|கைது)/,
+      /(?:ఓటీపీ|కేవైసీ|ఖాతా బ్లాక్|బహుమతి|అరెస్ట్)/,
+    ],
+    weight: 0.45,
+    points: 45,
   },
 ];
+
+export const RULE_WEIGHT_BY_ID: Record<string, number> = Object.fromEntries(
+  PATTERN_RULES.map((r) => [r.id, r.weight])
+);
 
 export const RULE_BUCKET_BY_ID: Record<string, ScoreBucket> = Object.fromEntries(
   PATTERN_RULES.map((r) => [r.id, r.bucket])

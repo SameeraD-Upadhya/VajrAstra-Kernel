@@ -5,20 +5,15 @@ import type {
   UrlFinding,
 } from "../../shared/types";
 import type { ExtractedEntities } from "./extract";
-import { RULE_BUCKET_BY_ID, type ScoreBucket } from "./patterns";
+import { RULE_WEIGHT_BY_ID } from "./patterns";
 
 export interface ScoreResult {
   deterministicScore: number;
   level: RiskLevel;
   criticalOverride: boolean;
+  contradictoryEvidence: string[];
+  uncertaintyNotes: string[];
 }
-
-const BUCKET_CAPS: Record<ScoreBucket, number> = {
-  credential: 35,
-  financial: 55,
-  identity: 25,
-  psychological: 30,
-};
 
 export function levelFromScore(score: number): RiskLevel {
   if (score >= 75) return "critical";
@@ -29,27 +24,42 @@ export function levelFromScore(score: number): RiskLevel {
 
 export function inferScamCategory(signals: Signal[]): string {
   const ids = new Set(signals.map((s) => s.id));
-  if (ids.has("digital_arrest")) return "Digital Arrest / Legal Extortion";
-  if (ids.has("upi_collect_refund")) return "UPI Collect / Refund Scam";
+  if (ids.has("digital_arrest") || ids.has("escrow_deposit_coercion")) {
+    return "Digital Arrest / Legal Extortion";
+  }
+  if (ids.has("sextortion_blackmail")) return "Sextortion / Blackmail";
+  if (ids.has("upi_collect_refund") || ids.has("fake_incoming_payment")) {
+    return "UPI Collect / Refund Scam";
+  }
   if (ids.has("remote_access_app")) return "Remote-Access Device Takeover";
   if (ids.has("utility_disconnect")) return "Utility Disconnection Scam";
-  if (ids.has("kyc_block") || ids.has("hinglish_scam_pressure")) {
+  if (
+    ids.has("kyc_block") ||
+    ids.has("hinglish_scam_pressure") ||
+    ids.has("sim_pan_deactivation")
+  ) {
     return "KYC / Account Block Phishing";
   }
-  if (ids.has("parcel_customs")) return "Parcel / Customs / e-Challan Scam";
-  if (ids.has("job_investment")) return "Job / Investment Fraud";
+  if (ids.has("parcel_customs") || ids.has("courier_redelivery_address")) {
+    return "Parcel / Customs / e-Challan Scam";
+  }
+  if (ids.has("job_investment") || ids.has("instant_loan_lure")) {
+    return "Job / Investment / Loan Fraud";
+  }
   if (ids.has("prize_lottery")) return "Prize / Cashback Lure";
   if (ids.has("credential_request")) return "Credential / OTP Harvesting";
+  if (ids.has("brand_domain_mismatch")) return "Brand-Domain Spoofing";
   if (signals.some((s) => s.source === "url")) return "Suspicious Link / Phishing";
   return "General / Unclassified";
 }
 
 export function computeEvidenceCoverage(
   signals: Signal[],
-  urlFindings: UrlFinding[],
+  _urlFindings: UrlFinding[],
   aiStatus: "ok" | "fallback" | "skipped"
 ): EvidenceCoverage {
-  const count = signals.length + urlFindings.filter((u) => u.points > 0).length;
+  // Flagged URLs are already included in signals with source === "url"
+  const count = signals.length;
   if (count >= 3 || (count >= 2 && aiStatus === "ok")) return "high";
   if (count >= 1 || aiStatus === "ok") return "medium";
   return "limited";
@@ -62,97 +72,89 @@ export function computeScore(
   rawText = ""
 ): ScoreResult {
   const ruleIds = new Set(ruleHits.map((s) => s.id));
-  const urlPoints = Math.min(
-    45,
-    urlFindings.reduce((sum, u) => sum + u.points, 0)
-  );
-
-  const bucketSums: Record<ScoreBucket, number> = {
-    credential: 0,
-    financial: 0,
-    identity: 0,
-    psychological: 0,
-  };
+  const weights: number[] = [];
 
   for (const hit of ruleHits) {
-    const bucket = RULE_BUCKET_BY_ID[hit.id] ?? "identity";
-    bucketSums[bucket] += hit.points;
+    const w =
+      hit.id === "brand_domain_mismatch"
+        ? 0.55
+        : RULE_WEIGHT_BY_ID[hit.id] ?? Math.min(0.75, hit.points / 100);
+    weights.push(w);
   }
 
-  const cappedRulePoints =
-    Math.min(BUCKET_CAPS.credential, bucketSums.credential) +
-    Math.min(BUCKET_CAPS.financial, bucketSums.financial) +
-    Math.min(BUCKET_CAPS.identity, bucketSums.identity) +
-    Math.min(BUCKET_CAPS.psychological, bucketSums.psychological);
+  for (const u of urlFindings) {
+    if (u.points > 0) {
+      weights.push(Math.min(0.85, u.points / 55));
+    }
+  }
 
-  let raw = Math.min(75, cappedRulePoints + urlPoints);
+  let rawScore =
+    weights.length === 0
+      ? 0
+      : Math.round(100 * (1 - weights.reduce((acc, w) => acc * (1 - w), 1)));
 
-  const hasCredRequest =
-    ruleIds.has("credential_request") ||
-    (ruleIds.has("hinglish_scam_pressure") &&
-      /\b(?:otp bhejo|otp batao|pin daalo|pin dalo)\b/i.test(rawText));
-  const hasRemoteApp =
-    ruleIds.has("remote_access_app") || entities.remoteApps.length > 0;
-  const hasDigitalArrestWithPay =
-    ruleIds.has("digital_arrest") &&
-    (entities.amounts.length > 0 ||
-      entities.upiIds.length > 0 ||
-      ruleIds.has("upi_collect_refund"));
-  const hasUpiCollect = ruleIds.has("upi_collect_refund");
-  const hasPayAndSecrecy =
-    ruleIds.has("secrecy_isolation") &&
-    (entities.amounts.length > 0 ||
-      entities.upiIds.length > 0 ||
-      ruleIds.has("upi_collect_refund"));
-
-  const criticalOverride =
-    hasCredRequest ||
-    hasRemoteApp ||
-    hasDigitalArrestWithPay ||
-    hasUpiCollect ||
-    hasPayAndSecrecy;
-
-  // Benign-context dampeners: genuine OTP SMS or genuine bank debit/credit alert
-  const isBenignOtp =
-    entities.otpCodes.length > 0 &&
-    urlFindings.length === 0 &&
-    !hasCredRequest &&
-    !hasRemoteApp &&
-    !hasUpiCollect &&
-    !ruleIds.has("kyc_block") &&
-    !ruleIds.has("digital_arrest");
-
-  const isBenignBankAlert =
+  const contradictoryEvidence: string[] = [];
+  if (
+    urlFindings.length > 0 &&
+    urlFindings.every((u) => u.officialDomain && u.flags.length === 0)
+  ) {
+    contradictoryEvidence.push("Links only to recognized official domain");
+  }
+  if (
+    /\b(?:do not|don't|never)\s+share\b[^.\n]{0,30}\b(?:otp|pin|cvv)\b/i.test(
+      rawText
+    )
+  ) {
+    contradictoryEvidence.push(
+      "Contains standard bank warning not to share OTP"
+    );
+  }
+  if (
     /\b(?:debited|credited)\b[^.\n]{0,40}\b(?:a\/c|acct|account)\s*(?:xx|\*+)?\d{3,4}\b/i.test(
       rawText
     ) &&
-    urlFindings.length === 0 &&
-    !hasCredRequest &&
-    !hasRemoteApp &&
-    !hasUpiCollect &&
-    !ruleIds.has("kyc_block");
-
-  if ((isBenignOtp || isBenignBankAlert) && !criticalOverride) {
-    raw = Math.min(raw, 18);
+    urlFindings.every((u) => u.flags.length === 0)
+  ) {
+    contradictoryEvidence.push("Matches standard bank debit/credit alert format");
   }
 
-  const deterministicScore = criticalOverride ? Math.max(75, raw) : raw;
+  const hasActiveCompromise =
+    ruleIds.has("credential_request") ||
+    ruleIds.has("remote_access_app") ||
+    ruleIds.has("upi_collect_refund") ||
+    ruleIds.has("brand_domain_mismatch") ||
+    entities.remoteApps.length > 0;
+
+  if (contradictoryEvidence.length > 0 && !hasActiveCompromise) {
+    const factor = contradictoryEvidence.length >= 2 ? 0.35 : 0.5;
+    rawScore = Math.round(rawScore * factor);
+  }
+
+  const uncertaintyNotes: string[] = [];
+  if (ruleHits.length === 0 && urlFindings.length === 0) {
+    uncertaintyNotes.push(
+      "Short or ambiguous text with limited forensic signals."
+    );
+  }
+
+  const criticalOverride = hasActiveCompromise && rawScore >= 75;
 
   return {
-    deterministicScore,
-    level: levelFromScore(deterministicScore),
+    deterministicScore: Math.max(0, Math.min(100, rawScore)),
+    level: levelFromScore(rawScore),
     criticalOverride,
+    contradictoryEvidence,
+    uncertaintyNotes,
   };
 }
 
 export function combineScore(
   deterministicScore: number,
   aiScore: number,
-  criticalOverride: boolean
+  _criticalOverride: boolean
 ): { totalScore: number; level: RiskLevel } {
-  const clampedAi = Math.max(0, Math.min(25, Math.round(aiScore)));
-  const combined = Math.min(100, deterministicScore + clampedAi);
-  const totalScore = criticalOverride ? Math.max(75, combined) : combined;
+  const clampedAi = Math.max(0, Math.min(15, Math.round(aiScore)));
+  const totalScore = Math.max(0, Math.min(100, deterministicScore + clampedAi));
   return {
     totalScore,
     level: levelFromScore(totalScore),
