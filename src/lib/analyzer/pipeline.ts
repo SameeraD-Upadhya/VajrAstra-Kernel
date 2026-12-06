@@ -62,6 +62,13 @@ export function runDeterministicPipeline(
     "fallback"
   );
 
+  const uncertaintyNotes = [...det.uncertaintyNotes];
+  if (detectedLanguage !== "english" && detectedLanguage !== "hinglish") {
+    uncertaintyNotes.push(
+      "Regional-script text analyzed without AI enrichment; nuanced phrasing may require manual verification."
+    );
+  }
+
   const result: AnalysisResult = {
     deterministicScore: det.deterministicScore,
     aiScore: 0,
@@ -73,7 +80,7 @@ export function runDeterministicPipeline(
     actionState,
     detectedLanguage,
     contradictoryEvidence: det.contradictoryEvidence,
-    uncertaintyNotes: det.uncertaintyNotes,
+    uncertaintyNotes,
     playbook: getPlaybook(actionState, {
       level: det.level,
       scamCategory,

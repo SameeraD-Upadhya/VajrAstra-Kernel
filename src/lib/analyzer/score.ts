@@ -84,7 +84,7 @@ export function computeScore(
 
   for (const u of urlFindings) {
     if (u.points > 0) {
-      weights.push(Math.min(0.85, u.points / 55));
+      weights.push(Math.min(0.82, u.points / 34));
     }
   }
 
@@ -118,16 +118,32 @@ export function computeScore(
     contradictoryEvidence.push("Matches standard bank debit/credit alert format");
   }
 
-  const hasActiveCompromise =
-    ruleIds.has("credential_request") ||
-    ruleIds.has("remote_access_app") ||
-    ruleIds.has("upi_collect_refund") ||
-    ruleIds.has("brand_domain_mismatch") ||
-    (ruleIds.has("digital_arrest") &&
-      (entities.amounts.length > 0 || entities.upiIds.length > 0)) ||
-    entities.remoteApps.length > 0;
+  const isEducationalContext =
+    /\b(?:cyber\s*(?:safety|awareness)|scam\s+alert\s+tip|beware\s+of\s+scammers|how\s+scammers|example\s+of\s+a\s+scam|stay\s+safe\s+from)\b/i.test(
+      rawText
+    ) &&
+    urlFindings.every((u) => u.officialDomain || u.flags.length === 0) &&
+    entities.phones.length === 0;
 
-  if (contradictoryEvidence.length > 0 && !hasActiveCompromise) {
+  if (isEducationalContext) {
+    contradictoryEvidence.push(
+      "Framed as educational/awareness commentary rather than an active demand"
+    );
+  }
+
+  const hasActiveCompromise =
+    !isEducationalContext &&
+    (ruleIds.has("credential_request") ||
+      ruleIds.has("remote_access_app") ||
+      ruleIds.has("upi_collect_refund") ||
+      ruleIds.has("brand_domain_mismatch") ||
+      (ruleIds.has("digital_arrest") &&
+        (entities.amounts.length > 0 || entities.upiIds.length > 0)) ||
+      entities.remoteApps.length > 0);
+
+  if (isEducationalContext) {
+    rawScore = Math.round(rawScore * 0.25);
+  } else if (contradictoryEvidence.length > 0 && !hasActiveCompromise) {
     const factor = contradictoryEvidence.length >= 2 ? 0.35 : 0.5;
     rawScore = Math.round(rawScore * factor);
   }
@@ -137,6 +153,20 @@ export function computeScore(
     uncertaintyNotes.push(
       "Short or ambiguous text with limited forensic signals."
     );
+  }
+  if (urlFindings.length > 0) {
+    uncertaintyNotes.push(
+      "URLs were inspected lexically only; live webpage content and domain WHOIS were not fetched."
+    );
+    let nonUrlText = rawText;
+    for (const u of urlFindings) {
+      nonUrlText = nonUrlText.replace(u.raw, "");
+    }
+    if (nonUrlText.trim().length < 15) {
+      uncertaintyNotes.push(
+        "Message context is absent; lexical URL checks alone cannot verify whether a site is compromised."
+      );
+    }
   }
 
   const criticalOverride = hasActiveCompromise && rawScore >= 75;
