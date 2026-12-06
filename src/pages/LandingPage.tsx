@@ -72,7 +72,7 @@ export function LandingPage({
               }}
             >
               <PhoneCall className="w-4 h-4" />
-              Already Paid? 1930 Playbook
+              Take 60s Scam Drill
             </button>
           </div>
 
