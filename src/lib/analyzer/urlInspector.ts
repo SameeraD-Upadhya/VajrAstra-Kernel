@@ -17,9 +17,21 @@ export const BRAND_OFFICIAL_DOMAINS: Record<string, string[]> = {
   bescom: ["bescom.karnataka.gov.in"],
   rbi: ["rbi.org.in"],
   npci: ["npci.org.in"],
-  amazon: ["amazon.in"],
+  amazon: ["amazon.in", "amazon.com"],
   flipkart: ["flipkart.com"],
   irctc: ["irctc.co.in"],
+  paypal: ["paypal.com"],
+  netflix: ["netflix.com"],
+  microsoft: ["microsoft.com", "live.com", "office.com"],
+  google: ["google.com", "accounts.google.com"],
+  apple: ["apple.com", "icloud.com"],
+  usps: ["usps.com"],
+  fedex: ["fedex.com"],
+  dhl: ["dhl.com"],
+  ups: ["ups.com"],
+  whatsapp: ["whatsapp.com"],
+  instagram: ["instagram.com"],
+  facebook: ["facebook.com"],
 };
 
 const ABUSED_FREE_HOSTS = new Set([
@@ -70,9 +82,7 @@ const OFFICIAL_DOMAINS = new Set([
   "flipkart.com",
   "paytm.com",
   "phonepe.com",
-  "google.com",
-  "bbc.com",
-  "ibm.com",
+  "accounts.google.com",
 ]);
 
 const OFFICIAL_SUFFIXES = [".gov.in", ".nic.in", ".edu.in"];
@@ -130,6 +140,16 @@ const TARGET_BRANDS = [
   "incometax",
   "epfo",
   "npci",
+  "paypal",
+  "netflix",
+  "microsoft",
+  "apple",
+  "usps",
+  "fedex",
+  "dhl",
+  "whatsapp",
+  "instagram",
+  "facebook",
 ];
 
 const REDIRECT_PARAMS = [
@@ -143,7 +163,10 @@ const REDIRECT_PARAMS = [
 ];
 
 function isOfficialDomain(registrableDomain: string | null, hostname: string): boolean {
-  if (registrableDomain && OFFICIAL_DOMAINS.has(registrableDomain)) {
+  if (
+    OFFICIAL_DOMAINS.has(hostname) ||
+    (registrableDomain && OFFICIAL_DOMAINS.has(registrableDomain))
+  ) {
     return true;
   }
   return OFFICIAL_SUFFIXES.some(
@@ -229,7 +252,7 @@ export function inspectUrl(raw: string): UrlFinding {
 
   if (registrableDomain && SHORTENERS.has(registrableDomain)) {
     flags.push("url-shortener");
-    points += 8;
+    points += 12;
   }
 
   if (tld && RISKY_TLDS.has(tld)) {

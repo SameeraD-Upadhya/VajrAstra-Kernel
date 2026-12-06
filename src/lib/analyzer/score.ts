@@ -119,7 +119,7 @@ export function computeScore(
   }
 
   const isEducationalContext =
-    /\b(?:cyber\s*(?:safety|awareness)|scam\s+alert\s+tip|beware\s+of\s+scammers|how\s+scammers|example\s+of\s+a\s+scam|stay\s+safe\s+from)\b/i.test(
+    /\b(?:cyber\s*(?:safety|awareness)|scam\s+alert\s+tip|beware\s+of\s+scammers|how\s+scammers|example\s+of\s+a\s+scam|stay\s+safe\s+from|cautions\s+the\s+public|never\s+share\s+otp|do\s+not\s+install\s+(?:anydesk|teamviewer))\b/i.test(
       rawText
     ) &&
     urlFindings.every((u) => u.officialDomain || u.flags.length === 0) &&

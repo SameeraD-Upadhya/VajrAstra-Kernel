@@ -13,7 +13,8 @@
     "test:engine": "tsx scripts/test-engine.ts",
     "dataset:generate": "tsx scripts/generate-synthetic-dataset.ts",
     "eval:engine": "tsx scripts/evaluate-engine.ts",
-    "verify:bundle": "node scripts/verify-function-bundle.cjs"
+    "verify:bundle": "node scripts/verify-function-bundle.cjs",
+    "test:independent": "tsx scripts/test-independent.ts"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

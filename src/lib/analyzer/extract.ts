@@ -21,7 +21,7 @@ const UPI_REGEX =
 
 const PAN_REGEX = /\b[A-Z]{5}\d{4}[A-Z]\b/g;
 
-const ID_CARD_REGEX = /(?<!\d)\d(?:[ -]?\d){11,15}(?!\d)/g;
+const ID_CARD_REGEX = /\b\d(?:[ -]?\d){11,15}\b/g;
 
 const AMOUNT_REGEX =
   /(?:₹|Rs\.?|INR)\s*[\d,]+(?:\.\d{1,2})?|\b[\d,]+(?:\.\d{1,2})?\s*(?:INR|Rs\.?)\b/gi;
