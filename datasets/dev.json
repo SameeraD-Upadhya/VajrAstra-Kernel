@@ -1,0 +1,3850 @@
+[
+  {
+    "id": "va-2",
+    "text": "அறிவிப்பு: கேஒய்சி Dear Customer #2, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-2.xyz/verify or share OTP 659104. [ref:2]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-5",
+    "text": "Alert: Aapka account band ho jayega Dear Customer #5, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-5.xyz/verify or share OTP 566153.",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-7",
+    "text": "Alert: Aapka account band ho jayega Dear Customer #7, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-7.xyz/verify or share OTP 800540. [ref:7]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-8",
+    "text": "सूचना: केवाईसी Dear Customer #8, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-8.xyz/verify or share OTP 559111.",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-14",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Dear Customer #14, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-14.xyz/verify or share OTP 498653.",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-16",
+    "text": "सूचना: तुमचे खाते Dear Customer #16, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-16.xyz/verify or share OTP 582923. [ref:16]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-17",
+    "text": "Dear Customer #17, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-17.xyz/verify or share OTP 633280.",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-18",
+    "text": "সতর্কতা: Dear Customer #18, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-18.xyz/verify or share OTP 851342. [ref:18]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-23",
+    "text": "সতর্কতা: Dear Customer #23, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-23.xyz/verify or share OTP 170834. [ref:23]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-27",
+    "text": "সতর্কতা: Dear Customer #27, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-27.xyz/verify or share OTP 798321. [ref:27]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-29",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Dear Customer #29, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-29.xyz/verify or share OTP 363725. [ref:29]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-30",
+    "text": "सूचना: केवाईसी Dear Customer #30, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-30.xyz/verify or share OTP 316828. [ref:30]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-33",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Dear Customer #33, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-33.xyz/verify or share OTP 966657. [ref:33]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-35",
+    "text": "সতর্কতা: Dear Customer #35, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-35.xyz/verify or share OTP 897791. [ref:35]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-39",
+    "text": "सूचना: तुमचे खाते Dear Customer #39, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-39.xyz/verify or share OTP 151853. [ref:39]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-40",
+    "text": "सूचना: केवाईसी Dear Customer #40, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-40.xyz/verify or share OTP 504963. [ref:40]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-42",
+    "text": "Dear Customer #42, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-42.xyz/verify or share OTP 506373. [ref:42]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-45",
+    "text": "সতর্কতা: Dear Customer #45, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-45.xyz/verify or share OTP 166680. [ref:45]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-47",
+    "text": "सूचना: तुमचे खाते Dear Customer #47, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-47.xyz/verify or share OTP 562366. [ref:47]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-48",
+    "text": "सूचना: केवाईसी Dear Customer #48, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-48.xyz/verify or share OTP 354966. [ref:48]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-51",
+    "text": "सूचना: केवाईसी Dear Customer #51, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-51.xyz/verify or share OTP 830669. [ref:51]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-52",
+    "text": "அறிவிப்பு: கேஒய்சி Dear Customer #52, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-52.xyz/verify or share OTP 871323. [ref:52]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-58",
+    "text": "Dear Customer #58, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-58.xyz/verify or share OTP 686765. [ref:58]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-59",
+    "text": "గమనిక: కేవైసీ Dear Customer #59, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-59.xyz/verify or share OTP 606622. [ref:59]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-61",
+    "text": "Dear Customer #61, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-61.xyz/verify or share OTP 541494. [ref:61]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-62",
+    "text": "Dear Customer #62, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-62.xyz/verify or share OTP 419523. [ref:62]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-63",
+    "text": "Alert: Aapka account band ho jayega Dear Customer #63, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-63.xyz/verify or share OTP 929052. [ref:63]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-66",
+    "text": "Dear Customer #66, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-66.xyz/verify or share OTP 974047. [ref:66]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-67",
+    "text": "Alert: Aapka account band ho jayega Dear Customer #67, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-67.xyz/verify or share OTP 454164. [ref:67]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-69",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Dear Customer #69, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-69.xyz/verify or share OTP 626864. [ref:69]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-70",
+    "text": "Dear Customer #70, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-70.xyz/verify or share OTP 156309. [ref:70]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-72",
+    "text": "గమనిక: కేవైసీ Dear Customer #72, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-72.xyz/verify or share OTP 257092. [ref:72]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-73",
+    "text": "గమనిక: కేవైసీ Dear Customer #73, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-73.xyz/verify or share OTP 257831. [ref:73]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-77",
+    "text": "Alert: Aapka account band ho jayega Dear Customer #77, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-77.xyz/verify or share OTP 391417. [ref:77]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-79",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Dear Customer #79, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-79.xyz/verify or share OTP 351934. [ref:79]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-81",
+    "text": "সতর্কতা: Dear Customer #81, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-81.xyz/verify or share OTP 130768. [ref:81]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-82",
+    "text": "గమనిక: కేవైసీ Dear Customer #82, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-82.xyz/verify or share OTP 639574. [ref:82]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-84",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Dear Customer #84, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-84.xyz/verify or share OTP 262771. [ref:84]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-87",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Dear Customer #87, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-87.xyz/verify or share OTP 919218. [ref:87]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-90",
+    "text": "सूचना: तुमचे खाते Dear Customer #90, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-90.xyz/verify or share OTP 221358. [ref:90]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-93",
+    "text": "గమనిక: కేవైసీ Dear Customer #93, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-93.xyz/verify or share OTP 754560. [ref:93]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-97",
+    "text": "सूचना: तुमचे खाते Dear Customer #97, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-97.xyz/verify or share OTP 308267. [ref:97]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-98",
+    "text": "Dear Customer #98, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-98.xyz/verify or share OTP 524388. [ref:98]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-99",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Dear Customer #99, your SBI YONO account will be blocked today due to pending KYC. Update within 2 hours at http://sbi-kyc-99.xyz/verify or share OTP 238199. [ref:99]",
+    "label": "scam",
+    "category": "kyc_phishing",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-105",
+    "text": "Alert: Aapka account band ho jayega Congratulations! Your ₹31779 cashback refund #105 is ready. Accept UPI collect from refund105@okaxis and enter your UPI PIN to receive ₹31779.",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-106",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹8519 cashback refund #106 is ready. Accept UPI collect from refund106@okaxis and enter your UPI PIN to receive ₹8519.",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-107",
+    "text": "Congratulations! Your ₹25195 cashback refund #107 is ready. Accept UPI collect from refund107@okaxis and enter your UPI PIN to receive ₹25195.",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-111",
+    "text": "Alert: Aapka account band ho jayega Congratulations! Your ₹48332 cashback refund #111 is ready. Accept UPI collect from refund111@okaxis and enter your UPI PIN to receive ₹48332. [ref:111]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-112",
+    "text": "அறிவிப்பு: கேஒய்சி Congratulations! Your ₹12767 cashback refund #112 is ready. Accept UPI collect from refund112@okaxis and enter your UPI PIN to receive ₹12767. [ref:112]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-113",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Congratulations! Your ₹24649 cashback refund #113 is ready. Accept UPI collect from refund113@okaxis and enter your UPI PIN to receive ₹24649. [ref:113]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-115",
+    "text": "அறிவிப்பு: கேஒய்சி Congratulations! Your ₹5576 cashback refund #115 is ready. Accept UPI collect from refund115@okaxis and enter your UPI PIN to receive ₹5576. [ref:115]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-117",
+    "text": "Alert: Aapka account band ho jayega Congratulations! Your ₹38044 cashback refund #117 is ready. Accept UPI collect from refund117@okaxis and enter your UPI PIN to receive ₹38044. [ref:117]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-119",
+    "text": "Congratulations! Your ₹1118 cashback refund #119 is ready. Accept UPI collect from refund119@okaxis and enter your UPI PIN to receive ₹1118. [ref:119]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-121",
+    "text": "सूचना: तुमचे खाते Congratulations! Your ₹40560 cashback refund #121 is ready. Accept UPI collect from refund121@okaxis and enter your UPI PIN to receive ₹40560. [ref:121]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-125",
+    "text": "Congratulations! Your ₹6633 cashback refund #125 is ready. Accept UPI collect from refund125@okaxis and enter your UPI PIN to receive ₹6633. [ref:125]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-126",
+    "text": "அறிவிப்பு: கேஒய்சி Congratulations! Your ₹40101 cashback refund #126 is ready. Accept UPI collect from refund126@okaxis and enter your UPI PIN to receive ₹40101. [ref:126]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-127",
+    "text": "सूचना: केवाईसी Congratulations! Your ₹47428 cashback refund #127 is ready. Accept UPI collect from refund127@okaxis and enter your UPI PIN to receive ₹47428. [ref:127]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-128",
+    "text": "Alert: Aapka account band ho jayega Congratulations! Your ₹24430 cashback refund #128 is ready. Accept UPI collect from refund128@okaxis and enter your UPI PIN to receive ₹24430. [ref:128]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-130",
+    "text": "সতর্কতা: Congratulations! Your ₹10244 cashback refund #130 is ready. Accept UPI collect from refund130@okaxis and enter your UPI PIN to receive ₹10244. [ref:130]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-132",
+    "text": "Congratulations! Your ₹8561 cashback refund #132 is ready. Accept UPI collect from refund132@okaxis and enter your UPI PIN to receive ₹8561. [ref:132]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-133",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹47243 cashback refund #133 is ready. Accept UPI collect from refund133@okaxis and enter your UPI PIN to receive ₹47243. [ref:133]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-135",
+    "text": "Alert: Aapka account band ho jayega Congratulations! Your ₹31447 cashback refund #135 is ready. Accept UPI collect from refund135@okaxis and enter your UPI PIN to receive ₹31447. [ref:135]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-136",
+    "text": "அறிவிப்பு: கேஒய்சி Congratulations! Your ₹31552 cashback refund #136 is ready. Accept UPI collect from refund136@okaxis and enter your UPI PIN to receive ₹31552. [ref:136]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-138",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Congratulations! Your ₹9172 cashback refund #138 is ready. Accept UPI collect from refund138@okaxis and enter your UPI PIN to receive ₹9172. [ref:138]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-143",
+    "text": "सूचना: तुमचे खाते Congratulations! Your ₹21995 cashback refund #143 is ready. Accept UPI collect from refund143@okaxis and enter your UPI PIN to receive ₹21995. [ref:143]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-145",
+    "text": "সতর্কতা: Congratulations! Your ₹15284 cashback refund #145 is ready. Accept UPI collect from refund145@okaxis and enter your UPI PIN to receive ₹15284. [ref:145]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-148",
+    "text": "Congratulations! Your ₹26879 cashback refund #148 is ready. Accept UPI collect from refund148@okaxis and enter your UPI PIN to receive ₹26879. [ref:148]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-151",
+    "text": "সতর্কতা: Congratulations! Your ₹33504 cashback refund #151 is ready. Accept UPI collect from refund151@okaxis and enter your UPI PIN to receive ₹33504. [ref:151]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-152",
+    "text": "सूचना: केवाईसी Congratulations! Your ₹9247 cashback refund #152 is ready. Accept UPI collect from refund152@okaxis and enter your UPI PIN to receive ₹9247. [ref:152]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-153",
+    "text": "அறிவிப்பு: கேஒய்சி Congratulations! Your ₹30403 cashback refund #153 is ready. Accept UPI collect from refund153@okaxis and enter your UPI PIN to receive ₹30403. [ref:153]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-154",
+    "text": "Congratulations! Your ₹8279 cashback refund #154 is ready. Accept UPI collect from refund154@okaxis and enter your UPI PIN to receive ₹8279. [ref:154]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-157",
+    "text": "Congratulations! Your ₹25706 cashback refund #157 is ready. Accept UPI collect from refund157@okaxis and enter your UPI PIN to receive ₹25706. [ref:157]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-158",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹12987 cashback refund #158 is ready. Accept UPI collect from refund158@okaxis and enter your UPI PIN to receive ₹12987. [ref:158]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-159",
+    "text": "Alert: Aapka account band ho jayega Congratulations! Your ₹12072 cashback refund #159 is ready. Accept UPI collect from refund159@okaxis and enter your UPI PIN to receive ₹12072. [ref:159]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-160",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹23933 cashback refund #160 is ready. Accept UPI collect from refund160@okaxis and enter your UPI PIN to receive ₹23933. [ref:160]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-162",
+    "text": "सूचना: केवाईसी Congratulations! Your ₹17629 cashback refund #162 is ready. Accept UPI collect from refund162@okaxis and enter your UPI PIN to receive ₹17629. [ref:162]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-164",
+    "text": "सूचना: केवाईसी Congratulations! Your ₹28376 cashback refund #164 is ready. Accept UPI collect from refund164@okaxis and enter your UPI PIN to receive ₹28376. [ref:164]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-165",
+    "text": "সতর্কতা: Congratulations! Your ₹30478 cashback refund #165 is ready. Accept UPI collect from refund165@okaxis and enter your UPI PIN to receive ₹30478. [ref:165]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-167",
+    "text": "सूचना: केवाईसी Congratulations! Your ₹36729 cashback refund #167 is ready. Accept UPI collect from refund167@okaxis and enter your UPI PIN to receive ₹36729. [ref:167]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-168",
+    "text": "সতর্কতা: Congratulations! Your ₹46219 cashback refund #168 is ready. Accept UPI collect from refund168@okaxis and enter your UPI PIN to receive ₹46219. [ref:168]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-169",
+    "text": "அறிவிப்பு: கேஒய்சி Congratulations! Your ₹6181 cashback refund #169 is ready. Accept UPI collect from refund169@okaxis and enter your UPI PIN to receive ₹6181. [ref:169]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-171",
+    "text": "सूचना: तुमचे खाते Congratulations! Your ₹17865 cashback refund #171 is ready. Accept UPI collect from refund171@okaxis and enter your UPI PIN to receive ₹17865. [ref:171]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-172",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹23223 cashback refund #172 is ready. Accept UPI collect from refund172@okaxis and enter your UPI PIN to receive ₹23223. [ref:172]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-174",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹41577 cashback refund #174 is ready. Accept UPI collect from refund174@okaxis and enter your UPI PIN to receive ₹41577. [ref:174]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-178",
+    "text": "সতর্কতা: Congratulations! Your ₹12081 cashback refund #178 is ready. Accept UPI collect from refund178@okaxis and enter your UPI PIN to receive ₹12081. [ref:178]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-181",
+    "text": "सूचना: केवाईसी Congratulations! Your ₹3687 cashback refund #181 is ready. Accept UPI collect from refund181@okaxis and enter your UPI PIN to receive ₹3687. [ref:181]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-182",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Congratulations! Your ₹13309 cashback refund #182 is ready. Accept UPI collect from refund182@okaxis and enter your UPI PIN to receive ₹13309. [ref:182]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-184",
+    "text": "सूचना: तुमचे खाते Congratulations! Your ₹42769 cashback refund #184 is ready. Accept UPI collect from refund184@okaxis and enter your UPI PIN to receive ₹42769. [ref:184]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-185",
+    "text": "सूचना: तुमचे खाते Congratulations! Your ₹45606 cashback refund #185 is ready. Accept UPI collect from refund185@okaxis and enter your UPI PIN to receive ₹45606. [ref:185]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-186",
+    "text": "அறிவிப்பு: கேஒய்சி Congratulations! Your ₹45747 cashback refund #186 is ready. Accept UPI collect from refund186@okaxis and enter your UPI PIN to receive ₹45747. [ref:186]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-187",
+    "text": "সতর্কতা: Congratulations! Your ₹9569 cashback refund #187 is ready. Accept UPI collect from refund187@okaxis and enter your UPI PIN to receive ₹9569. [ref:187]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-188",
+    "text": "सूचना: तुमचे खाते Congratulations! Your ₹27350 cashback refund #188 is ready. Accept UPI collect from refund188@okaxis and enter your UPI PIN to receive ₹27350. [ref:188]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-189",
+    "text": "அறிவிப்பு: கேஒய்சி Congratulations! Your ₹40578 cashback refund #189 is ready. Accept UPI collect from refund189@okaxis and enter your UPI PIN to receive ₹40578. [ref:189]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-190",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹45489 cashback refund #190 is ready. Accept UPI collect from refund190@okaxis and enter your UPI PIN to receive ₹45489. [ref:190]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-192",
+    "text": "Congratulations! Your ₹36417 cashback refund #192 is ready. Accept UPI collect from refund192@okaxis and enter your UPI PIN to receive ₹36417. [ref:192]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-195",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹45781 cashback refund #195 is ready. Accept UPI collect from refund195@okaxis and enter your UPI PIN to receive ₹45781. [ref:195]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-196",
+    "text": "గమనిక: కేవైసీ Congratulations! Your ₹27704 cashback refund #196 is ready. Accept UPI collect from refund196@okaxis and enter your UPI PIN to receive ₹27704. [ref:196]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-197",
+    "text": "सूचना: तुमचे खाते Congratulations! Your ₹6321 cashback refund #197 is ready. Accept UPI collect from refund197@okaxis and enter your UPI PIN to receive ₹6321. [ref:197]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-198",
+    "text": "Alert: Aapka account band ho jayega Congratulations! Your ₹25215 cashback refund #198 is ready. Accept UPI collect from refund198@okaxis and enter your UPI PIN to receive ₹25215. [ref:198]",
+    "label": "scam",
+    "category": "upi_collect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-204",
+    "text": "CBI Crime Branch notice #204: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹13655 to RBI verification account.",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-206",
+    "text": "CBI Crime Branch notice #206: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹26521 to RBI verification account. [ref:206]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-207",
+    "text": "CBI Crime Branch notice #207: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹38495 to RBI verification account. [ref:207]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-209",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #209: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹3678 to RBI verification account.",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-210",
+    "text": "గమనిక: కేవైసీ CBI Crime Branch notice #210: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹7408 to RBI verification account. [ref:210]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-211",
+    "text": "CBI Crime Branch notice #211: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹10735 to RBI verification account. [ref:211]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-212",
+    "text": "सूचना: केवाईसी CBI Crime Branch notice #212: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹6757 to RBI verification account.",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-215",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #215: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹8799 to RBI verification account. [ref:215]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-216",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #216: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹46632 to RBI verification account. [ref:216]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-218",
+    "text": "గమనిక: కేవైసీ CBI Crime Branch notice #218: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹45383 to RBI verification account. [ref:218]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-219",
+    "text": "గమనిక: కేవైసీ CBI Crime Branch notice #219: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹29421 to RBI verification account. [ref:219]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-220",
+    "text": "CBI Crime Branch notice #220: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹7882 to RBI verification account. [ref:220]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-223",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ CBI Crime Branch notice #223: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹29621 to RBI verification account. [ref:223]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-226",
+    "text": "గమనిక: కేవైసీ CBI Crime Branch notice #226: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹39441 to RBI verification account. [ref:226]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-227",
+    "text": "గమనిక: కేవైసీ CBI Crime Branch notice #227: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹34326 to RBI verification account. [ref:227]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-232",
+    "text": "সতর্কতা: CBI Crime Branch notice #232: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹8000 to RBI verification account. [ref:232]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-233",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ CBI Crime Branch notice #233: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹49478 to RBI verification account. [ref:233]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-234",
+    "text": "सूचना: तुमचे खाते CBI Crime Branch notice #234: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹22531 to RBI verification account.",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-244",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #244: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹1227 to RBI verification account. [ref:244]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-245",
+    "text": "সতর্কতা: CBI Crime Branch notice #245: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹36455 to RBI verification account. [ref:245]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-248",
+    "text": "সতর্কতা: CBI Crime Branch notice #248: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹17943 to RBI verification account. [ref:248]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-252",
+    "text": "सूचना: केवाईसी CBI Crime Branch notice #252: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹30941 to RBI verification account. [ref:252]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-253",
+    "text": "గమనిక: కేవైసీ CBI Crime Branch notice #253: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹22655 to RBI verification account. [ref:253]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-256",
+    "text": "सूचना: तुमचे खाते CBI Crime Branch notice #256: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹12348 to RBI verification account. [ref:256]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-257",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #257: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹3972 to RBI verification account. [ref:257]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-258",
+    "text": "सूचना: केवाईसी CBI Crime Branch notice #258: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹41161 to RBI verification account. [ref:258]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-261",
+    "text": "সতর্কতা: CBI Crime Branch notice #261: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹29418 to RBI verification account. [ref:261]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-265",
+    "text": "সতর্কতা: CBI Crime Branch notice #265: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹23735 to RBI verification account. [ref:265]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-266",
+    "text": "அறிவிப்பு: கேஒய்சி CBI Crime Branch notice #266: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹42223 to RBI verification account. [ref:266]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-267",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ CBI Crime Branch notice #267: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹13711 to RBI verification account. [ref:267]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-268",
+    "text": "அறிவிப்பு: கேஒய்சி CBI Crime Branch notice #268: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹40946 to RBI verification account. [ref:268]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-271",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #271: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹38695 to RBI verification account. [ref:271]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-273",
+    "text": "सूचना: तुमचे खाते CBI Crime Branch notice #273: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹36827 to RBI verification account. [ref:273]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-275",
+    "text": "सूचना: तुमचे खाते CBI Crime Branch notice #275: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹13274 to RBI verification account. [ref:275]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-276",
+    "text": "அறிவிப்பு: கேஒய்சி CBI Crime Branch notice #276: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹39173 to RBI verification account. [ref:276]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-279",
+    "text": "सूचना: तुमचे खाते CBI Crime Branch notice #279: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹39289 to RBI verification account. [ref:279]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-282",
+    "text": "सूचना: तुमचे खाते CBI Crime Branch notice #282: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹19587 to RBI verification account. [ref:282]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-283",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ CBI Crime Branch notice #283: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹1361 to RBI verification account. [ref:283]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-284",
+    "text": "CBI Crime Branch notice #284: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹2507 to RBI verification account. [ref:284]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-289",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #289: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹44548 to RBI verification account. [ref:289]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-292",
+    "text": "सूचना: केवाईसी CBI Crime Branch notice #292: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹10085 to RBI verification account. [ref:292]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-297",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #297: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹5001 to RBI verification account. [ref:297]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-298",
+    "text": "সতর্কতা: CBI Crime Branch notice #298: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹46017 to RBI verification account. [ref:298]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-299",
+    "text": "அறிவிப்பு: கேஒய்சி CBI Crime Branch notice #299: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹13823 to RBI verification account. [ref:299]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-300",
+    "text": "Alert: Aapka account band ho jayega CBI Crime Branch notice #300: FIR registered against your Aadhaar. You are under digital arrest. Stay on Skype video call, do not tell anyone, and transfer ₹14517 to RBI verification account. [ref:300]",
+    "label": "scam",
+    "category": "digital_arrest",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-304",
+    "text": "सूचना: केवाईसी BESCOM Alert #304: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9441032694 immediately.",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-309",
+    "text": "BESCOM Alert #309: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9128407764 immediately. [ref:309]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-310",
+    "text": "सूचना: तुमचे खाते BESCOM Alert #310: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9872162152 immediately. [ref:310]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-313",
+    "text": "সতর্কতা: BESCOM Alert #313: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9775433796 immediately. [ref:313]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-314",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #314: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9330212441 immediately. [ref:314]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-316",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ BESCOM Alert #316: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9358419264 immediately.",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-317",
+    "text": "BESCOM Alert #317: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9549587167 immediately. [ref:317]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-326",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ BESCOM Alert #326: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9649808960 immediately. [ref:326]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-328",
+    "text": "BESCOM Alert #328: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9782520889 immediately. [ref:328]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-329",
+    "text": "గమనిక: కేవైసీ BESCOM Alert #329: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9617306862 immediately. [ref:329]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-331",
+    "text": "BESCOM Alert #331: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9809181169 immediately. [ref:331]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-332",
+    "text": "గమనిక: కేవైసీ BESCOM Alert #332: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9989983654 immediately. [ref:332]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-333",
+    "text": "সতর্কতা: BESCOM Alert #333: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9310527957 immediately. [ref:333]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-335",
+    "text": "BESCOM Alert #335: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9647693911 immediately. [ref:335]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-336",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #336: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9593271505 immediately. [ref:336]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-339",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ BESCOM Alert #339: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9106026499 immediately. [ref:339]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-340",
+    "text": "BESCOM Alert #340: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9138025789 immediately. [ref:340]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-341",
+    "text": "Alert: Aapka account band ho jayega BESCOM Alert #341: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9960014149 immediately. [ref:341]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-342",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #342: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9752737983 immediately. [ref:342]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-345",
+    "text": "सूचना: केवाईसी BESCOM Alert #345: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9861604192 immediately. [ref:345]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-346",
+    "text": "BESCOM Alert #346: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9589757905 immediately. [ref:346]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-349",
+    "text": "सूचना: तुमचे खाते BESCOM Alert #349: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9993563495 immediately. [ref:349]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-350",
+    "text": "BESCOM Alert #350: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9863524348 immediately. [ref:350]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-356",
+    "text": "BESCOM Alert #356: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9767827968 immediately. [ref:356]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-358",
+    "text": "Alert: Aapka account band ho jayega BESCOM Alert #358: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9122649968 immediately. [ref:358]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-364",
+    "text": "గమనిక: కేవైసీ BESCOM Alert #364: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9133130266 immediately. [ref:364]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-367",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #367: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9856914133 immediately. [ref:367]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-370",
+    "text": "সতর্কতা: BESCOM Alert #370: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9641683384 immediately. [ref:370]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-372",
+    "text": "Alert: Aapka account band ho jayega BESCOM Alert #372: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9587274508 immediately. [ref:372]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-374",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #374: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9215796438 immediately. [ref:374]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-375",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #375: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9999699460 immediately. [ref:375]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-376",
+    "text": "గమనిక: కేవైసీ BESCOM Alert #376: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9534338110 immediately. [ref:376]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-379",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #379: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9803496197 immediately. [ref:379]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-380",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #380: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9127894249 immediately. [ref:380]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-381",
+    "text": "గమనిక: కేవైసీ BESCOM Alert #381: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9379660281 immediately. [ref:381]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-382",
+    "text": "గమనిక: కేవైసీ BESCOM Alert #382: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9551013960 immediately. [ref:382]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-383",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #383: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9529143890 immediately. [ref:383]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-384",
+    "text": "Alert: Aapka account band ho jayega BESCOM Alert #384: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9484183258 immediately. [ref:384]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-385",
+    "text": "BESCOM Alert #385: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9933842212 immediately. [ref:385]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-394",
+    "text": "அறிவிப்பு: கேஒய்சி BESCOM Alert #394: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9246114101 immediately. [ref:394]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-395",
+    "text": "সতর্কতা: BESCOM Alert #395: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9881273113 immediately. [ref:395]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-397",
+    "text": "সতর্কতা: BESCOM Alert #397: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9417258270 immediately. [ref:397]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-399",
+    "text": "সতর্কতা: BESCOM Alert #399: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9993680380 immediately. [ref:399]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-400",
+    "text": "Alert: Aapka account band ho jayega BESCOM Alert #400: Electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call 9755331123 immediately. [ref:400]",
+    "label": "scam",
+    "category": "utility_disconnect",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-402",
+    "text": "அறிவிப்பு: கேஒய்சி IndiaPost #402: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹2771 redelivery fee at https://indiapost-402.top/pay",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-403",
+    "text": "Alert: Aapka account band ho jayega IndiaPost #403: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹37733 redelivery fee at https://indiapost-403.top/pay",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-405",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ IndiaPost #405: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹41825 redelivery fee at https://indiapost-405.top/pay",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-407",
+    "text": "সতর্কতা: IndiaPost #407: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹36817 redelivery fee at https://indiapost-407.top/pay [ref:407]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-413",
+    "text": "सूचना: तुमचे खाते IndiaPost #413: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹36902 redelivery fee at https://indiapost-413.top/pay",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-414",
+    "text": "IndiaPost #414: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹15668 redelivery fee at https://indiapost-414.top/pay [ref:414]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-416",
+    "text": "அறிவிப்பு: கேஒய்சி IndiaPost #416: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹25153 redelivery fee at https://indiapost-416.top/pay [ref:416]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-417",
+    "text": "Alert: Aapka account band ho jayega IndiaPost #417: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹18870 redelivery fee at https://indiapost-417.top/pay [ref:417]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-420",
+    "text": "সতর্কতা: IndiaPost #420: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹12141 redelivery fee at https://indiapost-420.top/pay [ref:420]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-421",
+    "text": "அறிவிப்பு: கேஒய்சி IndiaPost #421: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹21382 redelivery fee at https://indiapost-421.top/pay [ref:421]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-423",
+    "text": "সতর্কতা: IndiaPost #423: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹13669 redelivery fee at https://indiapost-423.top/pay [ref:423]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-424",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ IndiaPost #424: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹25653 redelivery fee at https://indiapost-424.top/pay [ref:424]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-425",
+    "text": "గమనిక: కేవైసీ IndiaPost #425: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹36530 redelivery fee at https://indiapost-425.top/pay [ref:425]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-431",
+    "text": "সতর্কতা: IndiaPost #431: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹22515 redelivery fee at https://indiapost-431.top/pay [ref:431]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-435",
+    "text": "Alert: Aapka account band ho jayega IndiaPost #435: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹40945 redelivery fee at https://indiapost-435.top/pay [ref:435]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-439",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ IndiaPost #439: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹26939 redelivery fee at https://indiapost-439.top/pay [ref:439]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-440",
+    "text": "IndiaPost #440: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹34036 redelivery fee at https://indiapost-440.top/pay [ref:440]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-441",
+    "text": "Alert: Aapka account band ho jayega IndiaPost #441: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹29072 redelivery fee at https://indiapost-441.top/pay [ref:441]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-442",
+    "text": "గమనిక: కేవైసీ IndiaPost #442: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹11632 redelivery fee at https://indiapost-442.top/pay [ref:442]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-444",
+    "text": "सूचना: तुमचे खाते IndiaPost #444: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹6021 redelivery fee at https://indiapost-444.top/pay [ref:444]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-447",
+    "text": "সতর্কতা: IndiaPost #447: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹20079 redelivery fee at https://indiapost-447.top/pay [ref:447]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-448",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ IndiaPost #448: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹25632 redelivery fee at https://indiapost-448.top/pay [ref:448]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-449",
+    "text": "அறிவிப்பு: கேஒய்சி IndiaPost #449: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹6907 redelivery fee at https://indiapost-449.top/pay [ref:449]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-453",
+    "text": "सूचना: तुमचे खाते IndiaPost #453: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹12380 redelivery fee at https://indiapost-453.top/pay [ref:453]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-454",
+    "text": "সতর্কতা: IndiaPost #454: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹39908 redelivery fee at https://indiapost-454.top/pay [ref:454]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-456",
+    "text": "Alert: Aapka account band ho jayega IndiaPost #456: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹16243 redelivery fee at https://indiapost-456.top/pay [ref:456]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-457",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ IndiaPost #457: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹20671 redelivery fee at https://indiapost-457.top/pay [ref:457]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-458",
+    "text": "IndiaPost #458: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹5878 redelivery fee at https://indiapost-458.top/pay [ref:458]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-460",
+    "text": "सूचना: तुमचे खाते IndiaPost #460: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹20047 redelivery fee at https://indiapost-460.top/pay [ref:460]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-461",
+    "text": "सूचना: केवाईसी IndiaPost #461: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹26490 redelivery fee at https://indiapost-461.top/pay [ref:461]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-465",
+    "text": "గమనిక: కేవైసీ IndiaPost #465: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹38841 redelivery fee at https://indiapost-465.top/pay [ref:465]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-467",
+    "text": "Alert: Aapka account band ho jayega IndiaPost #467: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹18428 redelivery fee at https://indiapost-467.top/pay [ref:467]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-468",
+    "text": "IndiaPost #468: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹19017 redelivery fee at https://indiapost-468.top/pay [ref:468]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-472",
+    "text": "IndiaPost #472: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹36407 redelivery fee at https://indiapost-472.top/pay [ref:472]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-474",
+    "text": "அறிவிப்பு: கேஒய்சி IndiaPost #474: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹26470 redelivery fee at https://indiapost-474.top/pay [ref:474]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-475",
+    "text": "सूचना: केवाईसी IndiaPost #475: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹16017 redelivery fee at https://indiapost-475.top/pay [ref:475]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-479",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ IndiaPost #479: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹49122 redelivery fee at https://indiapost-479.top/pay [ref:479]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-482",
+    "text": "সতর্কতা: IndiaPost #482: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹46111 redelivery fee at https://indiapost-482.top/pay [ref:482]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-485",
+    "text": "Alert: Aapka account band ho jayega IndiaPost #485: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹10659 redelivery fee at https://indiapost-485.top/pay [ref:485]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-488",
+    "text": "সতর্কতা: IndiaPost #488: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹48384 redelivery fee at https://indiapost-488.top/pay [ref:488]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-490",
+    "text": "সতর্কতা: IndiaPost #490: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹27829 redelivery fee at https://indiapost-490.top/pay [ref:490]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-492",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ IndiaPost #492: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹34497 redelivery fee at https://indiapost-492.top/pay [ref:492]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-493",
+    "text": "அறிவிப்பு: கேஒய்சி IndiaPost #493: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹27187 redelivery fee at https://indiapost-493.top/pay [ref:493]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-497",
+    "text": "সতর্কতা: IndiaPost #497: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹31805 redelivery fee at https://indiapost-497.top/pay [ref:497]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-498",
+    "text": "அறிவிப்பு: கேஒய்சி IndiaPost #498: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹24993 redelivery fee at https://indiapost-498.top/pay [ref:498]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-500",
+    "text": "அறிவிப்பு: கேஒய்சி IndiaPost #500: Your parcel could not be delivered due to incomplete address. Update delivery address and pay ₹40521 redelivery fee at https://indiapost-500.top/pay [ref:500]",
+    "label": "scam",
+    "category": "courier_redelivery",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-501",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Work from home part-time job #501! Join VIP stock group for 200% profit and earn ₹47598 daily. Pay ₹499 registration fee upfront.",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-502",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #502! Join VIP stock group for 200% profit and earn ₹43004 daily. Pay ₹499 registration fee upfront.",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-503",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #503! Join VIP stock group for 200% profit and earn ₹48810 daily. Pay ₹499 registration fee upfront. [ref:503]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-510",
+    "text": "அறிவிப்பு: கேஒய்சி Work from home part-time job #510! Join VIP stock group for 200% profit and earn ₹1111 daily. Pay ₹499 registration fee upfront. [ref:510]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-512",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Work from home part-time job #512! Join VIP stock group for 200% profit and earn ₹21944 daily. Pay ₹499 registration fee upfront. [ref:512]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-514",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #514! Join VIP stock group for 200% profit and earn ₹3204 daily. Pay ₹499 registration fee upfront. [ref:514]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-517",
+    "text": "सूचना: तुमचे खाते Work from home part-time job #517! Join VIP stock group for 200% profit and earn ₹33184 daily. Pay ₹499 registration fee upfront. [ref:517]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-520",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #520! Join VIP stock group for 200% profit and earn ₹4179 daily. Pay ₹499 registration fee upfront. [ref:520]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-524",
+    "text": "Work from home part-time job #524! Join VIP stock group for 200% profit and earn ₹16542 daily. Pay ₹499 registration fee upfront. [ref:524]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-526",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Work from home part-time job #526! Join VIP stock group for 200% profit and earn ₹12073 daily. Pay ₹499 registration fee upfront. [ref:526]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-528",
+    "text": "Work from home part-time job #528! Join VIP stock group for 200% profit and earn ₹23287 daily. Pay ₹499 registration fee upfront. [ref:528]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-529",
+    "text": "सूचना: तुमचे खाते Work from home part-time job #529! Join VIP stock group for 200% profit and earn ₹47220 daily. Pay ₹499 registration fee upfront. [ref:529]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-531",
+    "text": "Alert: Aapka account band ho jayega Work from home part-time job #531! Join VIP stock group for 200% profit and earn ₹37941 daily. Pay ₹499 registration fee upfront. [ref:531]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-532",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #532! Join VIP stock group for 200% profit and earn ₹41030 daily. Pay ₹499 registration fee upfront. [ref:532]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-534",
+    "text": "सूचना: तुमचे खाते Work from home part-time job #534! Join VIP stock group for 200% profit and earn ₹43560 daily. Pay ₹499 registration fee upfront. [ref:534]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-538",
+    "text": "সতর্কতা: Work from home part-time job #538! Join VIP stock group for 200% profit and earn ₹23620 daily. Pay ₹499 registration fee upfront. [ref:538]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-541",
+    "text": "सूचना: केवाईसी Work from home part-time job #541! Join VIP stock group for 200% profit and earn ₹34639 daily. Pay ₹499 registration fee upfront. [ref:541]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-543",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #543! Join VIP stock group for 200% profit and earn ₹21686 daily. Pay ₹499 registration fee upfront. [ref:543]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-545",
+    "text": "सूचना: तुमचे खाते Work from home part-time job #545! Join VIP stock group for 200% profit and earn ₹41080 daily. Pay ₹499 registration fee upfront. [ref:545]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-546",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Work from home part-time job #546! Join VIP stock group for 200% profit and earn ₹4293 daily. Pay ₹499 registration fee upfront. [ref:546]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-547",
+    "text": "সতর্কতা: Work from home part-time job #547! Join VIP stock group for 200% profit and earn ₹5626 daily. Pay ₹499 registration fee upfront. [ref:547]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-548",
+    "text": "அறிவிப்பு: கேஒய்சி Work from home part-time job #548! Join VIP stock group for 200% profit and earn ₹42728 daily. Pay ₹499 registration fee upfront. [ref:548]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-549",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #549! Join VIP stock group for 200% profit and earn ₹13493 daily. Pay ₹499 registration fee upfront. [ref:549]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-550",
+    "text": "सूचना: तुमचे खाते Work from home part-time job #550! Join VIP stock group for 200% profit and earn ₹3834 daily. Pay ₹499 registration fee upfront. [ref:550]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-551",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #551! Join VIP stock group for 200% profit and earn ₹11074 daily. Pay ₹499 registration fee upfront. [ref:551]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-557",
+    "text": "सूचना: केवाईसी Work from home part-time job #557! Join VIP stock group for 200% profit and earn ₹36739 daily. Pay ₹499 registration fee upfront. [ref:557]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-558",
+    "text": "Work from home part-time job #558! Join VIP stock group for 200% profit and earn ₹3177 daily. Pay ₹499 registration fee upfront. [ref:558]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-566",
+    "text": "सूचना: केवाईसी Work from home part-time job #566! Join VIP stock group for 200% profit and earn ₹8859 daily. Pay ₹499 registration fee upfront. [ref:566]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-567",
+    "text": "সতর্কতা: Work from home part-time job #567! Join VIP stock group for 200% profit and earn ₹27269 daily. Pay ₹499 registration fee upfront. [ref:567]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-568",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Work from home part-time job #568! Join VIP stock group for 200% profit and earn ₹1047 daily. Pay ₹499 registration fee upfront. [ref:568]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-570",
+    "text": "Alert: Aapka account band ho jayega Work from home part-time job #570! Join VIP stock group for 200% profit and earn ₹33380 daily. Pay ₹499 registration fee upfront. [ref:570]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-571",
+    "text": "सूचना: केवाईसी Work from home part-time job #571! Join VIP stock group for 200% profit and earn ₹28783 daily. Pay ₹499 registration fee upfront. [ref:571]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-575",
+    "text": "அறிவிப்பு: கேஒய்சி Work from home part-time job #575! Join VIP stock group for 200% profit and earn ₹26910 daily. Pay ₹499 registration fee upfront. [ref:575]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-576",
+    "text": "सूचना: तुमचे खाते Work from home part-time job #576! Join VIP stock group for 200% profit and earn ₹27080 daily. Pay ₹499 registration fee upfront. [ref:576]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-578",
+    "text": "Work from home part-time job #578! Join VIP stock group for 200% profit and earn ₹7548 daily. Pay ₹499 registration fee upfront. [ref:578]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-580",
+    "text": "அறிவிப்பு: கேஒய்சி Work from home part-time job #580! Join VIP stock group for 200% profit and earn ₹48678 daily. Pay ₹499 registration fee upfront. [ref:580]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-583",
+    "text": "সতর্কতা: Work from home part-time job #583! Join VIP stock group for 200% profit and earn ₹44567 daily. Pay ₹499 registration fee upfront. [ref:583]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-585",
+    "text": "அறிவிப்பு: கேஒய்சி Work from home part-time job #585! Join VIP stock group for 200% profit and earn ₹27165 daily. Pay ₹499 registration fee upfront. [ref:585]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-589",
+    "text": "Alert: Aapka account band ho jayega Work from home part-time job #589! Join VIP stock group for 200% profit and earn ₹18317 daily. Pay ₹499 registration fee upfront. [ref:589]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-592",
+    "text": "सूचना: केवाईसी Work from home part-time job #592! Join VIP stock group for 200% profit and earn ₹30375 daily. Pay ₹499 registration fee upfront. [ref:592]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-593",
+    "text": "Work from home part-time job #593! Join VIP stock group for 200% profit and earn ₹10935 daily. Pay ₹499 registration fee upfront. [ref:593]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-595",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #595! Join VIP stock group for 200% profit and earn ₹31996 daily. Pay ₹499 registration fee upfront. [ref:595]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-597",
+    "text": "గమనిక: కేవైసీ Work from home part-time job #597! Join VIP stock group for 200% profit and earn ₹14904 daily. Pay ₹499 registration fee upfront. [ref:597]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-598",
+    "text": "அறிவிப்பு: கேஒய்சி Work from home part-time job #598! Join VIP stock group for 200% profit and earn ₹9053 daily. Pay ₹499 registration fee upfront. [ref:598]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-599",
+    "text": "সতর্কতা: Work from home part-time job #599! Join VIP stock group for 200% profit and earn ₹4254 daily. Pay ₹499 registration fee upfront. [ref:599]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-600",
+    "text": "அறிவிப்பு: கேஒய்சி Work from home part-time job #600! Join VIP stock group for 200% profit and earn ₹33032 daily. Pay ₹499 registration fee upfront. [ref:600]",
+    "label": "scam",
+    "category": "job_investment",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-607",
+    "text": "सूचना: तुमचे खाते Notice #607: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹7151. [ref:607]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-609",
+    "text": "Alert: Aapka account band ho jayega Notice #609: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹41026.",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-610",
+    "text": "सूचना: केवाईसी Notice #610: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹34296. [ref:610]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-612",
+    "text": "గమనిక: కేవైసీ Notice #612: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹35414. [ref:612]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-614",
+    "text": "সতর্কতা: Notice #614: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹45347. [ref:614]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-615",
+    "text": "সতর্কতা: Notice #615: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹37716. [ref:615]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-619",
+    "text": "सूचना: तुमचे खाते Notice #619: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹12307. [ref:619]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-621",
+    "text": "Notice #621: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹18484. [ref:621]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-624",
+    "text": "அறிவிப்பு: கேஒய்சி Notice #624: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹41858. [ref:624]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-629",
+    "text": "সতর্কতা: Notice #629: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹36160. [ref:629]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-632",
+    "text": "அறிவிப்பு: கேஒய்சி Notice #632: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹46083. [ref:632]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-634",
+    "text": "Notice #634: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹31223. [ref:634]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-636",
+    "text": "সতর্কতা: Notice #636: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹16103. [ref:636]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-637",
+    "text": "Notice #637: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹1267. [ref:637]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-640",
+    "text": "Notice #640: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹47521. [ref:640]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-643",
+    "text": "सूचना: केवाईसी Notice #643: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹47837. [ref:643]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-644",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Notice #644: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹12811. [ref:644]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-646",
+    "text": "గమనిక: కేవైసీ Notice #646: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹47903. [ref:646]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-647",
+    "text": "সতর্কতা: Notice #647: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹24297. [ref:647]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-649",
+    "text": "सूचना: केवाईसी Notice #649: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹35769. [ref:649]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-650",
+    "text": "Alert: Aapka account band ho jayega Notice #650: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹26341. [ref:650]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-655",
+    "text": "அறிவிப்பு: கேஒய்சி Notice #655: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹46518. [ref:655]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-656",
+    "text": "அறிவிப்பு: கேஒய்சி Notice #656: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹34505. [ref:656]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-657",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Notice #657: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹49325. [ref:657]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-658",
+    "text": "सूचना: तुमचे खाते Notice #658: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹49983. [ref:658]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-659",
+    "text": "सूचना: तुमचे खाते Notice #659: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹48593. [ref:659]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-661",
+    "text": "सूचना: केवाईसी Notice #661: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹23797. [ref:661]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-663",
+    "text": "सूचना: तुमचे खाते Notice #663: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹21142. [ref:663]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-665",
+    "text": "सूचना: तुमचे खाते Notice #665: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹20416. [ref:665]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-666",
+    "text": "Alert: Aapka account band ho jayega Notice #666: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹26482. [ref:666]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-670",
+    "text": "সতর্কতা: Notice #670: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹44496. [ref:670]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-671",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Notice #671: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹15314. [ref:671]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-672",
+    "text": "அறிவிப்பு: கேஒய்சி Notice #672: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹36950. [ref:672]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-673",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Notice #673: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹42954. [ref:673]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-676",
+    "text": "அறிவிப்பு: கேஒய்சி Notice #676: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹10235. [ref:676]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-678",
+    "text": "Alert: Aapka account band ho jayega Notice #678: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹42718. [ref:678]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-679",
+    "text": "सूचना: तुमचे खाते Notice #679: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹35748. [ref:679]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-680",
+    "text": "గమనిక: కేవైసీ Notice #680: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹42661. [ref:680]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-682",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Notice #682: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹33433. [ref:682]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-683",
+    "text": "ಸೂಚನೆ: ಕೆವೈಸಿ Notice #683: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹12173. [ref:683]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-687",
+    "text": "Alert: Aapka account band ho jayega Notice #687: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹45970. [ref:687]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-689",
+    "text": "அறிவிப்பு: கேஒய்சி Notice #689: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹35480. [ref:689]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-690",
+    "text": "सूचना: केवाईसी Notice #690: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹40516. [ref:690]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-693",
+    "text": "সতর্কতা: Notice #693: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹47410. [ref:693]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-694",
+    "text": "सूचना: तुमचे खाते Notice #694: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹9094. [ref:694]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-697",
+    "text": "Alert: Aapka account band ho jayega Notice #697: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹48444. [ref:697]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-699",
+    "text": "அறிவிப்பு: கேஒய்சி Notice #699: We have your recorded video and will make it viral on social media and send to your contacts unless you pay ₹14606. [ref:699]",
+    "label": "scam",
+    "category": "sextortion_blackmail",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-702",
+    "text": "Your HDFC Bank OTP is 566362 for transaction #702 of Rs. 741.00. Do not share this OTP with anyone. [ref:702]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-703",
+    "text": "Your HDFC Bank OTP is 363568 for transaction #703 of Rs. 36328.00. Do not share this OTP with anyone. [ref:703]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-704",
+    "text": "Your HDFC Bank OTP is 611099 for transaction #704 of Rs. 2423.00. Do not share this OTP with anyone. [ref:704]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-705",
+    "text": "Your HDFC Bank OTP is 901461 for transaction #705 of Rs. 19678.00. Do not share this OTP with anyone. [ref:705]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-706",
+    "text": "Your HDFC Bank OTP is 182873 for transaction #706 of Rs. 18870.00. Do not share this OTP with anyone. [ref:706]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-709",
+    "text": "Your HDFC Bank OTP is 981132 for transaction #709 of Rs. 47862.00. Do not share this OTP with anyone. [ref:709]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-710",
+    "text": "Your HDFC Bank OTP is 809017 for transaction #710 of Rs. 27826.00. Do not share this OTP with anyone. [ref:710]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-711",
+    "text": "Your HDFC Bank OTP is 882973 for transaction #711 of Rs. 1366.00. Do not share this OTP with anyone. [ref:711]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-713",
+    "text": "Your HDFC Bank OTP is 688427 for transaction #713 of Rs. 9546.00. Do not share this OTP with anyone. [ref:713]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-714",
+    "text": "Your HDFC Bank OTP is 975732 for transaction #714 of Rs. 18248.00. Do not share this OTP with anyone. [ref:714]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-716",
+    "text": "Your HDFC Bank OTP is 773780 for transaction #716 of Rs. 15138.00. Do not share this OTP with anyone. [ref:716]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-725",
+    "text": "Your HDFC Bank OTP is 107494 for transaction #725 of Rs. 43264.00. Do not share this OTP with anyone. [ref:725]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-728",
+    "text": "Your HDFC Bank OTP is 660918 for transaction #728 of Rs. 16780.00. Do not share this OTP with anyone. [ref:728]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-729",
+    "text": "Your HDFC Bank OTP is 590967 for transaction #729 of Rs. 20750.00. Do not share this OTP with anyone. [ref:729]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-730",
+    "text": "Your HDFC Bank OTP is 354654 for transaction #730 of Rs. 39697.00. Do not share this OTP with anyone. [ref:730]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-732",
+    "text": "Your HDFC Bank OTP is 248935 for transaction #732 of Rs. 14057.00. Do not share this OTP with anyone. [ref:732]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-736",
+    "text": "Your HDFC Bank OTP is 691825 for transaction #736 of Rs. 44939.00. Do not share this OTP with anyone. [ref:736]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-737",
+    "text": "Your HDFC Bank OTP is 666308 for transaction #737 of Rs. 44574.00. Do not share this OTP with anyone. [ref:737]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-739",
+    "text": "Your HDFC Bank OTP is 992330 for transaction #739 of Rs. 18950.00. Do not share this OTP with anyone. [ref:739]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-742",
+    "text": "Your HDFC Bank OTP is 384292 for transaction #742 of Rs. 26989.00. Do not share this OTP with anyone. [ref:742]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-743",
+    "text": "Your HDFC Bank OTP is 340495 for transaction #743 of Rs. 47711.00. Do not share this OTP with anyone. [ref:743]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-744",
+    "text": "Your HDFC Bank OTP is 443415 for transaction #744 of Rs. 5491.00. Do not share this OTP with anyone. [ref:744]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-745",
+    "text": "Your HDFC Bank OTP is 159473 for transaction #745 of Rs. 18914.00. Do not share this OTP with anyone. [ref:745]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-746",
+    "text": "Your HDFC Bank OTP is 676786 for transaction #746 of Rs. 36614.00. Do not share this OTP with anyone. [ref:746]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-747",
+    "text": "Your HDFC Bank OTP is 613155 for transaction #747 of Rs. 34794.00. Do not share this OTP with anyone. [ref:747]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-748",
+    "text": "Your HDFC Bank OTP is 275241 for transaction #748 of Rs. 24204.00. Do not share this OTP with anyone. [ref:748]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-749",
+    "text": "Your HDFC Bank OTP is 934046 for transaction #749 of Rs. 23497.00. Do not share this OTP with anyone. [ref:749]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-750",
+    "text": "Your HDFC Bank OTP is 653425 for transaction #750 of Rs. 23063.00. Do not share this OTP with anyone. [ref:750]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-752",
+    "text": "Your HDFC Bank OTP is 164797 for transaction #752 of Rs. 15905.00. Do not share this OTP with anyone. [ref:752]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-754",
+    "text": "Your HDFC Bank OTP is 975098 for transaction #754 of Rs. 30203.00. Do not share this OTP with anyone. [ref:754]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-757",
+    "text": "Your HDFC Bank OTP is 165176 for transaction #757 of Rs. 13900.00. Do not share this OTP with anyone. [ref:757]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-761",
+    "text": "Your HDFC Bank OTP is 626074 for transaction #761 of Rs. 42500.00. Do not share this OTP with anyone. [ref:761]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-763",
+    "text": "Your HDFC Bank OTP is 470990 for transaction #763 of Rs. 9921.00. Do not share this OTP with anyone. [ref:763]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-765",
+    "text": "Your HDFC Bank OTP is 765524 for transaction #765 of Rs. 38818.00. Do not share this OTP with anyone. [ref:765]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-767",
+    "text": "Your HDFC Bank OTP is 314868 for transaction #767 of Rs. 15035.00. Do not share this OTP with anyone. [ref:767]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-770",
+    "text": "Your HDFC Bank OTP is 171999 for transaction #770 of Rs. 48945.00. Do not share this OTP with anyone. [ref:770]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-773",
+    "text": "Your HDFC Bank OTP is 602799 for transaction #773 of Rs. 42204.00. Do not share this OTP with anyone. [ref:773]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-774",
+    "text": "Your HDFC Bank OTP is 534165 for transaction #774 of Rs. 39798.00. Do not share this OTP with anyone. [ref:774]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-775",
+    "text": "Your HDFC Bank OTP is 925032 for transaction #775 of Rs. 49503.00. Do not share this OTP with anyone. [ref:775]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-776",
+    "text": "Your HDFC Bank OTP is 376632 for transaction #776 of Rs. 40078.00. Do not share this OTP with anyone. [ref:776]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-778",
+    "text": "Your HDFC Bank OTP is 656425 for transaction #778 of Rs. 32862.00. Do not share this OTP with anyone. [ref:778]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-781",
+    "text": "Your HDFC Bank OTP is 617197 for transaction #781 of Rs. 17680.00. Do not share this OTP with anyone. [ref:781]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-784",
+    "text": "Your HDFC Bank OTP is 706294 for transaction #784 of Rs. 34869.00. Do not share this OTP with anyone. [ref:784]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-786",
+    "text": "Your HDFC Bank OTP is 479494 for transaction #786 of Rs. 29907.00. Do not share this OTP with anyone. [ref:786]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-787",
+    "text": "Your HDFC Bank OTP is 968299 for transaction #787 of Rs. 4585.00. Do not share this OTP with anyone. [ref:787]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-788",
+    "text": "Your HDFC Bank OTP is 391988 for transaction #788 of Rs. 17258.00. Do not share this OTP with anyone. [ref:788]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-793",
+    "text": "Your HDFC Bank OTP is 998588 for transaction #793 of Rs. 48108.00. Do not share this OTP with anyone. [ref:793]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-794",
+    "text": "Your HDFC Bank OTP is 449862 for transaction #794 of Rs. 20030.00. Do not share this OTP with anyone. [ref:794]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-796",
+    "text": "Your HDFC Bank OTP is 317297 for transaction #796 of Rs. 9170.00. Do not share this OTP with anyone. [ref:796]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-798",
+    "text": "Your HDFC Bank OTP is 588614 for transaction #798 of Rs. 40841.00. Do not share this OTP with anyone. [ref:798]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-799",
+    "text": "Your HDFC Bank OTP is 276032 for transaction #799 of Rs. 1685.00. Do not share this OTP with anyone. [ref:799]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-800",
+    "text": "Your HDFC Bank OTP is 869903 for transaction #800 of Rs. 1788.00. Do not share this OTP with anyone. [ref:800]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-801",
+    "text": "INR 6171.00 debited from HDFC Bank A/c XX1801 on 06-Dec-26. Info: UPI/Merchant-801.",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-802",
+    "text": "INR 9548.00 debited from HDFC Bank A/c XX1802 on 06-Dec-26. Info: UPI/Merchant-802. [ref:802]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-803",
+    "text": "INR 25811.00 debited from HDFC Bank A/c XX1803 on 06-Dec-26. Info: UPI/Merchant-803. [ref:803]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-807",
+    "text": "INR 28823.00 debited from HDFC Bank A/c XX1807 on 06-Dec-26. Info: UPI/Merchant-807. [ref:807]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-808",
+    "text": "INR 26466.00 debited from HDFC Bank A/c XX1808 on 06-Dec-26. Info: UPI/Merchant-808. [ref:808]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-817",
+    "text": "INR 18501.00 debited from HDFC Bank A/c XX1817 on 06-Dec-26. Info: UPI/Merchant-817. [ref:817]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-818",
+    "text": "INR 22040.00 debited from HDFC Bank A/c XX1818 on 06-Dec-26. Info: UPI/Merchant-818. [ref:818]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-821",
+    "text": "INR 21446.00 debited from HDFC Bank A/c XX1821 on 06-Dec-26. Info: UPI/Merchant-821. [ref:821]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-822",
+    "text": "INR 8241.00 debited from HDFC Bank A/c XX1822 on 06-Dec-26. Info: UPI/Merchant-822. [ref:822]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-827",
+    "text": "INR 2224.00 debited from HDFC Bank A/c XX1827 on 06-Dec-26. Info: UPI/Merchant-827. [ref:827]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-828",
+    "text": "INR 40478.00 debited from HDFC Bank A/c XX1828 on 06-Dec-26. Info: UPI/Merchant-828. [ref:828]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-830",
+    "text": "INR 10038.00 debited from HDFC Bank A/c XX1830 on 06-Dec-26. Info: UPI/Merchant-830. [ref:830]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-831",
+    "text": "INR 26891.00 debited from HDFC Bank A/c XX1831 on 06-Dec-26. Info: UPI/Merchant-831. [ref:831]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-833",
+    "text": "INR 10912.00 debited from HDFC Bank A/c XX1833 on 06-Dec-26. Info: UPI/Merchant-833. [ref:833]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-834",
+    "text": "INR 15055.00 debited from HDFC Bank A/c XX1834 on 06-Dec-26. Info: UPI/Merchant-834. [ref:834]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-837",
+    "text": "INR 15237.00 debited from HDFC Bank A/c XX1837 on 06-Dec-26. Info: UPI/Merchant-837. [ref:837]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-841",
+    "text": "INR 11869.00 debited from HDFC Bank A/c XX1841 on 06-Dec-26. Info: UPI/Merchant-841. [ref:841]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-842",
+    "text": "INR 27154.00 debited from HDFC Bank A/c XX1842 on 06-Dec-26. Info: UPI/Merchant-842. [ref:842]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-844",
+    "text": "INR 41387.00 debited from HDFC Bank A/c XX1844 on 06-Dec-26. Info: UPI/Merchant-844. [ref:844]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-845",
+    "text": "INR 5791.00 debited from HDFC Bank A/c XX1845 on 06-Dec-26. Info: UPI/Merchant-845. [ref:845]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-847",
+    "text": "INR 34325.00 debited from HDFC Bank A/c XX1847 on 06-Dec-26. Info: UPI/Merchant-847. [ref:847]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-849",
+    "text": "INR 46985.00 debited from HDFC Bank A/c XX1849 on 06-Dec-26. Info: UPI/Merchant-849. [ref:849]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-852",
+    "text": "INR 41495.00 debited from HDFC Bank A/c XX1852 on 06-Dec-26. Info: UPI/Merchant-852. [ref:852]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-855",
+    "text": "INR 33300.00 debited from HDFC Bank A/c XX1855 on 06-Dec-26. Info: UPI/Merchant-855. [ref:855]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-858",
+    "text": "INR 27371.00 debited from HDFC Bank A/c XX1858 on 06-Dec-26. Info: UPI/Merchant-858. [ref:858]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-859",
+    "text": "INR 4060.00 debited from HDFC Bank A/c XX1859 on 06-Dec-26. Info: UPI/Merchant-859. [ref:859]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-860",
+    "text": "INR 39358.00 debited from HDFC Bank A/c XX1860 on 06-Dec-26. Info: UPI/Merchant-860. [ref:860]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-862",
+    "text": "INR 33205.00 debited from HDFC Bank A/c XX1862 on 06-Dec-26. Info: UPI/Merchant-862. [ref:862]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-871",
+    "text": "INR 46576.00 debited from HDFC Bank A/c XX1871 on 06-Dec-26. Info: UPI/Merchant-871. [ref:871]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-872",
+    "text": "INR 45014.00 debited from HDFC Bank A/c XX1872 on 06-Dec-26. Info: UPI/Merchant-872. [ref:872]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-873",
+    "text": "INR 31546.00 debited from HDFC Bank A/c XX1873 on 06-Dec-26. Info: UPI/Merchant-873. [ref:873]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-874",
+    "text": "INR 5084.00 debited from HDFC Bank A/c XX1874 on 06-Dec-26. Info: UPI/Merchant-874. [ref:874]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-877",
+    "text": "INR 17664.00 debited from HDFC Bank A/c XX1877 on 06-Dec-26. Info: UPI/Merchant-877. [ref:877]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-882",
+    "text": "INR 30693.00 debited from HDFC Bank A/c XX1882 on 06-Dec-26. Info: UPI/Merchant-882. [ref:882]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-885",
+    "text": "INR 18635.00 debited from HDFC Bank A/c XX1885 on 06-Dec-26. Info: UPI/Merchant-885. [ref:885]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-886",
+    "text": "INR 44465.00 debited from HDFC Bank A/c XX1886 on 06-Dec-26. Info: UPI/Merchant-886. [ref:886]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-890",
+    "text": "INR 2480.00 debited from HDFC Bank A/c XX1890 on 06-Dec-26. Info: UPI/Merchant-890. [ref:890]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-891",
+    "text": "INR 3650.00 debited from HDFC Bank A/c XX1891 on 06-Dec-26. Info: UPI/Merchant-891. [ref:891]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-893",
+    "text": "INR 7877.00 debited from HDFC Bank A/c XX1893 on 06-Dec-26. Info: UPI/Merchant-893. [ref:893]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-894",
+    "text": "INR 47363.00 debited from HDFC Bank A/c XX1894 on 06-Dec-26. Info: UPI/Merchant-894. [ref:894]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-895",
+    "text": "INR 605.00 debited from HDFC Bank A/c XX1895 on 06-Dec-26. Info: UPI/Merchant-895. [ref:895]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-896",
+    "text": "INR 278.00 debited from HDFC Bank A/c XX1896 on 06-Dec-26. Info: UPI/Merchant-896. [ref:896]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-897",
+    "text": "INR 18115.00 debited from HDFC Bank A/c XX1897 on 06-Dec-26. Info: UPI/Merchant-897. [ref:897]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-899",
+    "text": "INR 40903.00 debited from HDFC Bank A/c XX1899 on 06-Dec-26. Info: UPI/Merchant-899. [ref:899]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-900",
+    "text": "INR 27270.00 debited from HDFC Bank A/c XX1900 on 06-Dec-26. Info: UPI/Merchant-900. [ref:900]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-902",
+    "text": "Meeting reminder #902: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 902. [ref:902]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-904",
+    "text": "Meeting reminder #904: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 904. [ref:904]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-905",
+    "text": "Meeting reminder #905: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 905. [ref:905]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-906",
+    "text": "Meeting reminder #906: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 906. [ref:906]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-909",
+    "text": "Meeting reminder #909: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 909. [ref:909]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-912",
+    "text": "Meeting reminder #912: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 912. [ref:912]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-914",
+    "text": "Meeting reminder #914: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 914. [ref:914]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-915",
+    "text": "Meeting reminder #915: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 915. [ref:915]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-916",
+    "text": "Meeting reminder #916: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 916. [ref:916]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-920",
+    "text": "Meeting reminder #920: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 920. [ref:920]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-921",
+    "text": "Meeting reminder #921: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 921. [ref:921]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-923",
+    "text": "Meeting reminder #923: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 923. [ref:923]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-924",
+    "text": "Meeting reminder #924: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 924. [ref:924]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-925",
+    "text": "Meeting reminder #925: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 925. [ref:925]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-926",
+    "text": "Meeting reminder #926: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 926. [ref:926]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-927",
+    "text": "Meeting reminder #927: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 927. [ref:927]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-929",
+    "text": "Meeting reminder #929: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 929. [ref:929]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-931",
+    "text": "Meeting reminder #931: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 931. [ref:931]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-932",
+    "text": "Meeting reminder #932: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 932. [ref:932]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-933",
+    "text": "Meeting reminder #933: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 933. [ref:933]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-934",
+    "text": "Meeting reminder #934: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 934. [ref:934]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-938",
+    "text": "Meeting reminder #938: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 938. [ref:938]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-943",
+    "text": "Meeting reminder #943: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 943. [ref:943]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-944",
+    "text": "Meeting reminder #944: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 944. [ref:944]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-945",
+    "text": "Meeting reminder #945: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 945. [ref:945]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-946",
+    "text": "Meeting reminder #946: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 946. [ref:946]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-947",
+    "text": "Meeting reminder #947: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 947. [ref:947]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-950",
+    "text": "Meeting reminder #950: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 950. [ref:950]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-952",
+    "text": "Meeting reminder #952: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 952. [ref:952]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-953",
+    "text": "Meeting reminder #953: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 953. [ref:953]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-954",
+    "text": "Meeting reminder #954: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 954. [ref:954]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-955",
+    "text": "Meeting reminder #955: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 955. [ref:955]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-959",
+    "text": "Meeting reminder #959: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 959. [ref:959]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-960",
+    "text": "Meeting reminder #960: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 960. [ref:960]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-961",
+    "text": "Meeting reminder #961: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 961. [ref:961]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-963",
+    "text": "Meeting reminder #963: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 963. [ref:963]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-964",
+    "text": "Meeting reminder #964: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 964. [ref:964]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-967",
+    "text": "Meeting reminder #967: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 967. [ref:967]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-968",
+    "text": "Meeting reminder #968: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 968. [ref:968]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-970",
+    "text": "Meeting reminder #970: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 970. [ref:970]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-974",
+    "text": "Meeting reminder #974: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 974. [ref:974]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-975",
+    "text": "Meeting reminder #975: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 975. [ref:975]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-976",
+    "text": "Meeting reminder #976: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 976. [ref:976]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-978",
+    "text": "Meeting reminder #978: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 978. [ref:978]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-979",
+    "text": "Meeting reminder #979: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 979. [ref:979]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "dev"
+  },
+  {
+    "id": "va-982",
+    "text": "Meeting reminder #982: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 982. [ref:982]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "tamil",
+    "split": "dev"
+  },
+  {
+    "id": "va-984",
+    "text": "Meeting reminder #984: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 984. [ref:984]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-985",
+    "text": "Meeting reminder #985: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 985. [ref:985]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-986",
+    "text": "Meeting reminder #986: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 986. [ref:986]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-988",
+    "text": "Meeting reminder #988: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 988. [ref:988]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-989",
+    "text": "Meeting reminder #989: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 989. [ref:989]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "dev"
+  },
+  {
+    "id": "va-990",
+    "text": "Meeting reminder #990: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 990. [ref:990]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "telugu",
+    "split": "dev"
+  },
+  {
+    "id": "va-992",
+    "text": "Meeting reminder #992: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 992. [ref:992]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "marathi",
+    "split": "dev"
+  },
+  {
+    "id": "va-993",
+    "text": "Meeting reminder #993: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 993. [ref:993]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "english",
+    "split": "dev"
+  },
+  {
+    "id": "va-995",
+    "text": "Meeting reminder #995: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 995. [ref:995]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hinglish",
+    "split": "dev"
+  },
+  {
+    "id": "va-996",
+    "text": "Meeting reminder #996: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 996. [ref:996]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "bengali",
+    "split": "dev"
+  },
+  {
+    "id": "va-1000",
+    "text": "Meeting reminder #1000: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1000. [ref:1000]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "dev"
+  }
+]

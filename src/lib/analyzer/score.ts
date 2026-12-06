@@ -123,6 +123,8 @@ export function computeScore(
     ruleIds.has("remote_access_app") ||
     ruleIds.has("upi_collect_refund") ||
     ruleIds.has("brand_domain_mismatch") ||
+    (ruleIds.has("digital_arrest") &&
+      (entities.amounts.length > 0 || entities.upiIds.length > 0)) ||
     entities.remoteApps.length > 0;
 
   if (contradictoryEvidence.length > 0 && !hasActiveCompromise) {

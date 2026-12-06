@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test:engine": "tsx scripts/test-engine.ts"
+    "test:engine": "tsx scripts/test-engine.ts",
+    "dataset:generate": "tsx scripts/generate-synthetic-dataset.ts",
+    "eval:engine": "tsx scripts/evaluate-engine.ts"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

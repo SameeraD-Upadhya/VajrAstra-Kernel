@@ -33,6 +33,7 @@ export function detectBrandDomainMismatch(
     const allowed = BRAND_OFFICIAL_DOMAINS[brand] ?? [];
 
     for (const u of urlFindings) {
+      if (u.officialDomain) continue;
       const reg = u.registrableDomain ?? "";
       const isGov = reg.endsWith(".gov.in") || u.hostname.endsWith(".gov.in");
       if (isGov || allowed.includes(reg)) continue;

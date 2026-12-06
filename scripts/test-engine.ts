@@ -71,7 +71,7 @@ const CASES: TestCase[] = [
   // 12 Benign / Edge Cases
   {
     name: "Benign 1: Legit Bank OTP",
-    text: PRESETS[7].text,
+    text: PRESETS.find((p) => p.id === "legit-otp")!.text,
     isScam: false,
     expectMax: 24,
   },
