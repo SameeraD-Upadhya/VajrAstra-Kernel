@@ -67,6 +67,18 @@ const CASES: TestCase[] = [
     expectMin: 75,
     expectCritical: true,
   },
+  {
+    name: "Scam 15: Kannada Regional-Script Scam",
+    text: "ಸೂಚನೆ: ಕೆವೈಸಿ ಅಪ್ಡೇಟ್ ಮಾಡಿ ಇಲ್ಲದಿದ್ದರೆ ಖಾತೆ ಬಂದ್ ಆಗುತ್ತದೆ http://sbi-kyc.xyz/update",
+    isScam: true,
+    expectMin: 50,
+  },
+  {
+    name: "Scam 16: Suspicious Email",
+    text: "From: sbi-alert@evil-verify.xyz — Dear customer, click to verify your KYC within 2 hours or account blocked.",
+    isScam: true,
+    expectMin: 50,
+  },
 
   // 12 Benign / Edge Cases
   {
@@ -143,6 +155,12 @@ const CASES: TestCase[] = [
     isScam: false,
     expectMax: 24,
     expectCoverage: "limited",
+  },
+  {
+    name: "Benign 13: Educational Cyber-Tip",
+    text: "Cyber awareness tip: never trust fake KYC SMS asking for OTP or AnyDesk.",
+    isScam: false,
+    expectMax: 24,
   },
 ];
 
