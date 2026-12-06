@@ -42,6 +42,8 @@ const CATEGORIES = [
   "apk_malware_link",
   "medium_loan_lure",
   "medium_weak_callback",
+  "medium_kyc_nudge",
+  "medium_prize_urgency",
   "benign_otp",
   "benign_bank_alert",
   "benign_general",
@@ -119,6 +121,16 @@ function buildText(
       return {
         label: "scam",
         text: `Customer support #${idx}: Please call our helpline officer at ${phone} regarding your account.`,
+      };
+    case "medium_kyc_nudge":
+      return {
+        label: "scam",
+        text: `Dear Customer #${idx}: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-${idx}.com`,
+      };
+    case "medium_prize_urgency":
+      return {
+        label: "scam",
+        text: `Congratulations #${idx}! You won a ₹${amt} reward. Claim your reward within 24 hours.`,
       };
     case "benign_otp":
       return {

@@ -897,274 +897,474 @@
   },
   {
     "id": "va-1006",
-    "text": "Your HDFC Bank OTP is 243712 for transaction #1006 of Rs. 46475.00. Do not share this OTP with anyone. [ref:1006]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1006: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1006.com [ref:1006]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "marathi",
     "split": "adversarial"
   },
   {
     "id": "va-1009",
-    "text": "Your HDFC Bank OTP is 111456 for transaction #1009 of Rs. 5407.00. Do not share this OTP with anyone. [ref:1009]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1009: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1009.com [ref:1009]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "bengali",
     "split": "adversarial"
   },
   {
     "id": "va-1010",
-    "text": "Your HDFC Bank OTP is 926691 for transaction #1010 of Rs. 19896.00. Do not share this OTP with anyone. [ref:1010]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1010: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1010.com [ref:1010]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "hinglish",
     "split": "adversarial"
   },
   {
     "id": "va-1018",
-    "text": "Your HDFC Bank OTP is 956575 for transaction #1018 of Rs. 34809.00. Do not share this OTP with anyone. [ref:1018]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1018: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1018.com [ref:1018]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "tamil",
     "split": "adversarial"
   },
   {
     "id": "va-1020",
-    "text": "Your HDFC Bank OTP is 895199 for transaction #1020 of Rs. 21008.00. Do not share this OTP with anyone. [ref:1020]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1020: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1020.com [ref:1020]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "marathi",
     "split": "adversarial"
   },
   {
     "id": "va-1039",
-    "text": "Your HDFC Bank OTP is 918582 for transaction #1039 of Rs. 14709.00. Do not share this OTP with anyone. [ref:1039]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1039: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1039.com [ref:1039]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "telugu",
     "split": "adversarial"
   },
   {
     "id": "va-1053",
-    "text": "Your HDFC Bank OTP is 564373 for transaction #1053 of Rs. 48809.00. Do not share this OTP with anyone. [ref:1053]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1053: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1053.com [ref:1053]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "bengali",
     "split": "adversarial"
   },
   {
     "id": "va-1064",
-    "text": "Your HDFC Bank OTP is 297903 for transaction #1064 of Rs. 16800.00. Do not share this OTP with anyone. [ref:1064]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1064: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1064.com [ref:1064]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "english",
     "split": "adversarial"
   },
   {
     "id": "va-1070",
-    "text": "Your HDFC Bank OTP is 751005 for transaction #1070 of Rs. 36245.00. Do not share this OTP with anyone. [ref:1070]",
-    "label": "benign",
-    "category": "benign_otp",
+    "text": "Dear Customer #1070: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1070.com [ref:1070]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
     "language": "tamil",
     "split": "adversarial"
   },
   {
     "id": "va-1078",
-    "text": "Your HDFC Bank OTP is 993783 for transaction #1078 of Rs. 48486.00. Do not share this OTP with anyone. [ref:1078]",
+    "text": "Dear Customer #1078: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1078.com [ref:1078]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
+    "language": "marathi",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1099",
+    "text": "Dear Customer #1099: Your PAN is not linked to Aadhaar and may incur a penalty. Update at https://portal-info-1099.com [ref:1099]",
+    "label": "scam",
+    "category": "medium_kyc_nudge",
+    "language": "english",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1103",
+    "text": "Congratulations #1103! You won a ₹11340 reward. Claim your reward within 24 hours. [ref:1103]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "tamil",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1106",
+    "text": "Congratulations #1106! You won a ₹41357 reward. Claim your reward within 24 hours. [ref:1106]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "english",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1108",
+    "text": "Congratulations #1108! You won a ₹46600 reward. Claim your reward within 24 hours. [ref:1108]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "marathi",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1116",
+    "text": "Congratulations #1116! You won a ₹38553 reward. Claim your reward within 24 hours. [ref:1116]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "kannada",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1117",
+    "text": "Congratulations #1117! You won a ₹41833 reward. Claim your reward within 24 hours. [ref:1117]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "telugu",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1148",
+    "text": "Congratulations #1148! You won a ₹23652 reward. Claim your reward within 24 hours. [ref:1148]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "hinglish",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1153",
+    "text": "Congratulations #1153! You won a ₹37461 reward. Claim your reward within 24 hours. [ref:1153]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "english",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1163",
+    "text": "Congratulations #1163! You won a ₹21051 reward. Claim your reward within 24 hours. [ref:1163]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "kannada",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1166",
+    "text": "Congratulations #1166! You won a ₹16041 reward. Claim your reward within 24 hours. [ref:1166]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "kannada",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1177",
+    "text": "Congratulations #1177! You won a ₹40215 reward. Claim your reward within 24 hours. [ref:1177]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "hinglish",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1178",
+    "text": "Congratulations #1178! You won a ₹45378 reward. Claim your reward within 24 hours. [ref:1178]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "marathi",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1183",
+    "text": "Congratulations #1183! You won a ₹2243 reward. Claim your reward within 24 hours. [ref:1183]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "tamil",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1188",
+    "text": "Congratulations #1188! You won a ₹11989 reward. Claim your reward within 24 hours. [ref:1188]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "marathi",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1189",
+    "text": "Congratulations #1189! You won a ₹6126 reward. Claim your reward within 24 hours. [ref:1189]",
+    "label": "scam",
+    "category": "medium_prize_urgency",
+    "language": "hinglish",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1225",
+    "text": "Your HDFC Bank OTP is 801493 for transaction #1225 of Rs. 30103.00. Do not share this OTP with anyone. [ref:1225]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "tamil",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1226",
+    "text": "Your HDFC Bank OTP is 146224 for transaction #1226 of Rs. 25770.00. Do not share this OTP with anyone. [ref:1226]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1242",
+    "text": "Your HDFC Bank OTP is 804839 for transaction #1242 of Rs. 25349.00. Do not share this OTP with anyone. [ref:1242]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hinglish",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1247",
+    "text": "Your HDFC Bank OTP is 255029 for transaction #1247 of Rs. 19223.00. Do not share this OTP with anyone. [ref:1247]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "kannada",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1249",
+    "text": "Your HDFC Bank OTP is 844905 for transaction #1249 of Rs. 46052.00. Do not share this OTP with anyone. [ref:1249]",
     "label": "benign",
     "category": "benign_otp",
     "language": "marathi",
     "split": "adversarial"
   },
   {
-    "id": "va-1099",
-    "text": "Your HDFC Bank OTP is 137692 for transaction #1099 of Rs. 36996.00. Do not share this OTP with anyone. [ref:1099]",
+    "id": "va-1261",
+    "text": "Your HDFC Bank OTP is 989223 for transaction #1261 of Rs. 38796.00. Do not share this OTP with anyone. [ref:1261]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "hindi",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1263",
+    "text": "Your HDFC Bank OTP is 497848 for transaction #1263 of Rs. 45487.00. Do not share this OTP with anyone. [ref:1263]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "tamil",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1268",
+    "text": "Your HDFC Bank OTP is 846803 for transaction #1268 of Rs. 17883.00. Do not share this OTP with anyone. [ref:1268]",
     "label": "benign",
     "category": "benign_otp",
     "language": "english",
     "split": "adversarial"
   },
   {
-    "id": "va-1103",
-    "text": "INR 11340.00 debited from HDFC Bank A/c XX2103 on 06-Dec-26. Info: UPI/Merchant-1103. [ref:1103]",
+    "id": "va-1287",
+    "text": "Your HDFC Bank OTP is 882106 for transaction #1287 of Rs. 39214.00. Do not share this OTP with anyone. [ref:1287]",
+    "label": "benign",
+    "category": "benign_otp",
+    "language": "kannada",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1310",
+    "text": "INR 19858.00 debited from HDFC Bank A/c XX2310 on 06-Dec-26. Info: UPI/Merchant-1310. [ref:1310]",
     "label": "benign",
     "category": "benign_bank_alert",
     "language": "tamil",
     "split": "adversarial"
   },
   {
-    "id": "va-1106",
-    "text": "INR 41357.00 debited from HDFC Bank A/c XX2106 on 06-Dec-26. Info: UPI/Merchant-1106. [ref:1106]",
+    "id": "va-1313",
+    "text": "INR 4208.00 debited from HDFC Bank A/c XX2313 on 06-Dec-26. Info: UPI/Merchant-1313. [ref:1313]",
     "label": "benign",
     "category": "benign_bank_alert",
-    "language": "english",
+    "language": "bengali",
     "split": "adversarial"
   },
   {
-    "id": "va-1108",
-    "text": "INR 46600.00 debited from HDFC Bank A/c XX2108 on 06-Dec-26. Info: UPI/Merchant-1108. [ref:1108]",
+    "id": "va-1333",
+    "text": "INR 6256.00 debited from HDFC Bank A/c XX2333 on 06-Dec-26. Info: UPI/Merchant-1333. [ref:1333]",
     "label": "benign",
     "category": "benign_bank_alert",
-    "language": "marathi",
+    "language": "bengali",
     "split": "adversarial"
   },
   {
-    "id": "va-1116",
-    "text": "INR 38553.00 debited from HDFC Bank A/c XX2116 on 06-Dec-26. Info: UPI/Merchant-1116. [ref:1116]",
+    "id": "va-1336",
+    "text": "INR 36685.00 debited from HDFC Bank A/c XX2336 on 06-Dec-26. Info: UPI/Merchant-1336. [ref:1336]",
     "label": "benign",
     "category": "benign_bank_alert",
     "language": "kannada",
     "split": "adversarial"
   },
   {
-    "id": "va-1117",
-    "text": "INR 41833.00 debited from HDFC Bank A/c XX2117 on 06-Dec-26. Info: UPI/Merchant-1117. [ref:1117]",
+    "id": "va-1337",
+    "text": "INR 40520.00 debited from HDFC Bank A/c XX2337 on 06-Dec-26. Info: UPI/Merchant-1337. [ref:1337]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "english",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1344",
+    "text": "INR 4857.00 debited from HDFC Bank A/c XX2344 on 06-Dec-26. Info: UPI/Merchant-1344. [ref:1344]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "hinglish",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1345",
+    "text": "INR 12833.00 debited from HDFC Bank A/c XX2345 on 06-Dec-26. Info: UPI/Merchant-1345. [ref:1345]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1348",
+    "text": "INR 42233.00 debited from HDFC Bank A/c XX2348 on 06-Dec-26. Info: UPI/Merchant-1348. [ref:1348]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "marathi",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1349",
+    "text": "INR 48741.00 debited from HDFC Bank A/c XX2349 on 06-Dec-26. Info: UPI/Merchant-1349. [ref:1349]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "tamil",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1357",
+    "text": "INR 6928.00 debited from HDFC Bank A/c XX2357 on 06-Dec-26. Info: UPI/Merchant-1357. [ref:1357]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "english",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1359",
+    "text": "INR 25405.00 debited from HDFC Bank A/c XX2359 on 06-Dec-26. Info: UPI/Merchant-1359. [ref:1359]",
+    "label": "benign",
+    "category": "benign_bank_alert",
+    "language": "bengali",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1373",
+    "text": "INR 29873.00 debited from HDFC Bank A/c XX2373 on 06-Dec-26. Info: UPI/Merchant-1373. [ref:1373]",
     "label": "benign",
     "category": "benign_bank_alert",
     "language": "telugu",
     "split": "adversarial"
   },
   {
-    "id": "va-1148",
-    "text": "INR 23652.00 debited from HDFC Bank A/c XX2148 on 06-Dec-26. Info: UPI/Merchant-1148. [ref:1148]",
+    "id": "va-1377",
+    "text": "INR 26478.00 debited from HDFC Bank A/c XX2377 on 06-Dec-26. Info: UPI/Merchant-1377. [ref:1377]",
     "label": "benign",
     "category": "benign_bank_alert",
-    "language": "hinglish",
+    "language": "bengali",
     "split": "adversarial"
   },
   {
-    "id": "va-1153",
-    "text": "INR 37461.00 debited from HDFC Bank A/c XX2153 on 06-Dec-26. Info: UPI/Merchant-1153. [ref:1153]",
+    "id": "va-1383",
+    "text": "INR 895.00 debited from HDFC Bank A/c XX2383 on 06-Dec-26. Info: UPI/Merchant-1383. [ref:1383]",
     "label": "benign",
     "category": "benign_bank_alert",
-    "language": "english",
+    "language": "bengali",
     "split": "adversarial"
   },
   {
-    "id": "va-1163",
-    "text": "INR 21051.00 debited from HDFC Bank A/c XX2163 on 06-Dec-26. Info: UPI/Merchant-1163. [ref:1163]",
-    "label": "benign",
-    "category": "benign_bank_alert",
-    "language": "kannada",
-    "split": "adversarial"
-  },
-  {
-    "id": "va-1166",
-    "text": "INR 16041.00 debited from HDFC Bank A/c XX2166 on 06-Dec-26. Info: UPI/Merchant-1166. [ref:1166]",
-    "label": "benign",
-    "category": "benign_bank_alert",
-    "language": "kannada",
-    "split": "adversarial"
-  },
-  {
-    "id": "va-1177",
-    "text": "INR 40215.00 debited from HDFC Bank A/c XX2177 on 06-Dec-26. Info: UPI/Merchant-1177. [ref:1177]",
-    "label": "benign",
-    "category": "benign_bank_alert",
-    "language": "hinglish",
-    "split": "adversarial"
-  },
-  {
-    "id": "va-1178",
-    "text": "INR 45378.00 debited from HDFC Bank A/c XX2178 on 06-Dec-26. Info: UPI/Merchant-1178. [ref:1178]",
-    "label": "benign",
-    "category": "benign_bank_alert",
-    "language": "marathi",
-    "split": "adversarial"
-  },
-  {
-    "id": "va-1183",
-    "text": "INR 2243.00 debited from HDFC Bank A/c XX2183 on 06-Dec-26. Info: UPI/Merchant-1183. [ref:1183]",
-    "label": "benign",
-    "category": "benign_bank_alert",
-    "language": "tamil",
-    "split": "adversarial"
-  },
-  {
-    "id": "va-1188",
-    "text": "INR 11989.00 debited from HDFC Bank A/c XX2188 on 06-Dec-26. Info: UPI/Merchant-1188. [ref:1188]",
-    "label": "benign",
-    "category": "benign_bank_alert",
-    "language": "marathi",
-    "split": "adversarial"
-  },
-  {
-    "id": "va-1189",
-    "text": "INR 6126.00 debited from HDFC Bank A/c XX2189 on 06-Dec-26. Info: UPI/Merchant-1189. [ref:1189]",
-    "label": "benign",
-    "category": "benign_bank_alert",
-    "language": "hinglish",
-    "split": "adversarial"
-  },
-  {
-    "id": "va-1225",
-    "text": "Meeting reminder #1225: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1225. [ref:1225]",
+    "id": "va-1402",
+    "text": "Meeting reminder #1402: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1402. [ref:1402]",
     "label": "benign",
     "category": "benign_general",
-    "language": "tamil",
+    "language": "telugu",
     "split": "adversarial"
   },
   {
-    "id": "va-1226",
-    "text": "Meeting reminder #1226: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1226. [ref:1226]",
+    "id": "va-1403",
+    "text": "Meeting reminder #1403: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1403. [ref:1403]",
     "label": "benign",
     "category": "benign_general",
     "language": "hindi",
     "split": "adversarial"
   },
   {
-    "id": "va-1242",
-    "text": "Meeting reminder #1242: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1242. [ref:1242]",
-    "label": "benign",
-    "category": "benign_general",
-    "language": "hinglish",
-    "split": "adversarial"
-  },
-  {
-    "id": "va-1247",
-    "text": "Meeting reminder #1247: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1247. [ref:1247]",
+    "id": "va-1409",
+    "text": "Meeting reminder #1409: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1409. [ref:1409]",
     "label": "benign",
     "category": "benign_general",
     "language": "kannada",
     "split": "adversarial"
   },
   {
-    "id": "va-1249",
-    "text": "Meeting reminder #1249: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1249. [ref:1249]",
+    "id": "va-1420",
+    "text": "Meeting reminder #1420: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1420. [ref:1420]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1422",
+    "text": "Meeting reminder #1422: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1422. [ref:1422]",
     "label": "benign",
     "category": "benign_general",
     "language": "marathi",
     "split": "adversarial"
   },
   {
-    "id": "va-1261",
-    "text": "Meeting reminder #1261: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1261. [ref:1261]",
+    "id": "va-1434",
+    "text": "Meeting reminder #1434: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1434. [ref:1434]",
     "label": "benign",
     "category": "benign_general",
     "language": "hindi",
     "split": "adversarial"
   },
   {
-    "id": "va-1263",
-    "text": "Meeting reminder #1263: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1263. [ref:1263]",
+    "id": "va-1435",
+    "text": "Meeting reminder #1435: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1435. [ref:1435]",
     "label": "benign",
     "category": "benign_general",
-    "language": "tamil",
+    "language": "marathi",
     "split": "adversarial"
   },
   {
-    "id": "va-1268",
-    "text": "Meeting reminder #1268: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1268. [ref:1268]",
+    "id": "va-1467",
+    "text": "Meeting reminder #1467: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1467. [ref:1467]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "kannada",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1480",
+    "text": "Meeting reminder #1480: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1480. [ref:1480]",
+    "label": "benign",
+    "category": "benign_general",
+    "language": "hindi",
+    "split": "adversarial"
+  },
+  {
+    "id": "va-1491",
+    "text": "Meeting reminder #1491: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1491. [ref:1491]",
     "label": "benign",
     "category": "benign_general",
     "language": "english",
     "split": "adversarial"
   },
   {
-    "id": "va-1287",
-    "text": "Meeting reminder #1287: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1287. [ref:1287]",
+    "id": "va-1498",
+    "text": "Meeting reminder #1498: Join the sync at https://www.hdfcbank.com or https://www.rbi.org.in for official circular 1498. [ref:1498]",
     "label": "benign",
     "category": "benign_general",
-    "language": "kannada",
+    "language": "tamil",
     "split": "adversarial"
   }
 ]
