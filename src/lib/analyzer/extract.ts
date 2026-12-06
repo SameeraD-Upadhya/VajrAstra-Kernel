@@ -9,14 +9,19 @@ export interface ExtractedEntities {
 }
 
 const URL_REGEX =
-  /\b(?:https?:\/\/|www\.)[^\s<>"')]+|\b(?:[a-z0-9-]+\.)+(?:com|in|org|net|co\.in|xyz|top|click|live|icu|shop|vip|cfd|sbs|ly|me|io|app|apk|link|info|biz|online|site|store|cc|tk|ml|ga|cf)(?:\/[^\s<>"')]*)?/gi;
+  /\b(?:https?:\/\/|www\.)[^\s<>"')]+|\b(?:[a-z0-9-]+\.)+(?:gov\.in|edu\.in|nic\.in|org\.in|co\.in|sbi|com|in|org|net|xyz|top|click|live|icu|shop|vip|cfd|sbs|ly|me|io|app|link|info|biz|online|site|store|cc|tk|ml|ga|cf)(?:\/[^\s<>"')]*)?/gi;
 
 const EMAIL_REGEX = /\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b/g;
 
-const PHONE_REGEX = /(?:\+91[\s-]?|0)?\b[6-9]\d{9}\b/g;
+const PHONE_REGEX =
+  /(?:\+91[\s-]?|0)?\b[6-9]\d{4}[\s-]?\d{5}\b/g;
 
-// UPI IDs look like name@bank (no dot after @, unlike emails)
-const UPI_REGEX = /\b[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}\b/g;
+const UPI_REGEX =
+  /\b[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}(?![a-zA-Z0-9.-]*\.[a-zA-Z]{2,})\b/g;
+
+const PAN_REGEX = /\b[A-Z]{5}\d{4}[A-Z]\b/g;
+
+const ID_CARD_REGEX = /(?<!\d)\d(?:[ -]?\d){11,15}(?!\d)/g;
 
 const AMOUNT_REGEX =
   /(?:₹|Rs\.?|INR)\s*[\d,]+(?:\.\d{1,2})?|\b[\d,]+(?:\.\d{1,2})?\s*(?:INR|Rs\.?)\b/gi;
@@ -33,21 +38,18 @@ function unique(items: string[]): string[] {
 
 export function extractEntities(text: string): ExtractedEntities {
   const emails = unique(text.match(EMAIL_REGEX) ?? []);
-  const emailSet = new Set(emails.map((e) => e.toLowerCase()));
+  const textWithoutEmails = text.replace(EMAIL_REGEX, " ");
 
-  const rawUrls = text.match(URL_REGEX) ?? [];
+  const rawUrls = textWithoutEmails.match(URL_REGEX) ?? [];
   const urls = unique(
     rawUrls
       .map((u) => u.replace(/[.,;:!?)]+$/, ""))
-      .filter((u) => !emailSet.has(u.toLowerCase()))
+      .filter((u) => !/\.apk$/i.test(u))
   );
 
   const phones = unique((text.match(PHONE_REGEX) ?? []).map((p) => p.trim()));
 
-  const upiCandidates = text.match(UPI_REGEX) ?? [];
-  const upiIds = unique(
-    upiCandidates.filter((u) => !emailSet.has(u.toLowerCase()))
-  );
+  const upiIds = unique(textWithoutEmails.match(UPI_REGEX) ?? []);
 
   const amounts = unique((text.match(AMOUNT_REGEX) ?? []).map((a) => a.trim()));
 
@@ -74,13 +76,17 @@ export function extractEntities(text: string): ExtractedEntities {
 
 export function redactPII(text: string): string {
   let out = text;
-  // Mask emails first so domain/user parts aren't partially matched
+  // 1. Emails -> [EMAIL]
   out = out.replace(EMAIL_REGEX, "[EMAIL]");
-  // Mask 12-16 digit card/Aadhaar/account numbers (with optional spaces or dashes)
-  out = out.replace(/\b(?:\d[ -]?){12,16}\b/g, "[ID/CARD]");
-  // Mask 10-digit Indian phone numbers
+  // 2. UPI IDs -> [UPI_ID]
+  out = out.replace(UPI_REGEX, "[UPI_ID]");
+  // 3. PAN -> [PAN]
+  out = out.replace(PAN_REGEX, "[PAN]");
+  // 4. Phones -> [PHONE] (must run BEFORE 12-16 digit card/ID regex)
   out = out.replace(PHONE_REGEX, "[PHONE]");
-  // Mask explicit OTP digits near OTP/PIN/CVV/code keywords
+  // 5. 12-16 digit ID/Card -> [ID/CARD]
+  out = out.replace(ID_CARD_REGEX, "[ID/CARD]");
+  // 6. OTP/PIN/CVV digits -> [OTP]
   out = out.replace(
     /((?:otp|code|pin|verification|passcode|cvv)[^\d\n]{0,20})\b\d{4,8}\b/gi,
     "$1[OTP]"

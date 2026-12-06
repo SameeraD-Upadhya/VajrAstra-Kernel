@@ -1,11 +1,15 @@
 export type ActionState =
   | "received"
   | "opened_link"
-  | "downloaded_file"
+  | "shared_personal_info"
   | "shared_creds"
+  | "downloaded_file"
+  | "approved_upi"
   | "transferred_money";
 
 export type RiskLevel = "low" | "medium" | "high" | "critical";
+
+export type EvidenceCoverage = "high" | "medium" | "limited";
 
 export interface Signal {
   id: string;
@@ -20,6 +24,7 @@ export interface UrlFinding {
   raw: string;
   hostname: string;
   registrableDomain: string | null;
+  officialDomain: boolean;
   flags: string[];
   points: number;
 }
@@ -34,6 +39,7 @@ export interface TrustChainNode {
   title: string;
   summary: string;
   evidence: string[];
+  basis: "observed" | "inferred" | "none";
 }
 
 export interface PlaybookStep {
@@ -49,18 +55,32 @@ export interface Playbook {
   helplines: { label: string; value: string }[];
 }
 
+export interface ExtractedSummary {
+  urls: number;
+  phones: number;
+  emails: number;
+  upiIds: number;
+  amounts: number;
+  otpCodes: number;
+  remoteApps: number;
+}
+
 export interface AnalysisResult {
   deterministicScore: number;
   aiScore: number;
   totalScore: number;
   level: RiskLevel;
   criticalOverride: boolean;
+  evidenceCoverage: EvidenceCoverage;
+  scamCategory: string;
   signals: Signal[];
   urls: UrlFinding[];
   trustChain: TrustChainNode[];
   explanation: string;
   aiStatus: "ok" | "fallback" | "skipped";
   aiQuotes: string[];
+  aiReasons: string[];
   redactedInput: string;
+  extractedSummary: ExtractedSummary;
   model?: string;
 }

@@ -9,11 +9,21 @@ export function buildTrustChain(
   for (const s of signals) byId.set(s.id, s);
 
   const identityEv: string[] = [];
-  if (byId.has("authority_impersonation")) {
-    identityEv.push(byId.get("authority_impersonation")!.evidence);
+  for (const id of [
+    "authority_impersonation",
+    "parcel_customs",
+    "utility_disconnect",
+    "fake_customer_care",
+    "upi_collect_refund",
+    "job_investment",
+    "generic_greeting_link",
+  ]) {
+    if (byId.has(id)) {
+      identityEv.push(byId.get(id)!.evidence);
+    }
   }
-  if (byId.has("parcel_customs")) {
-    identityEv.push(byId.get("parcel_customs")!.evidence);
+  for (const upi of entities.upiIds.slice(0, 2)) {
+    identityEv.push(upi);
   }
 
   const pressureEv: string[] = [];
@@ -23,7 +33,9 @@ export function buildTrustChain(
     "digital_arrest",
     "secrecy_isolation",
     "prize_lottery",
-    "job_investment",
+    "utility_disconnect",
+    "hinglish_scam_pressure",
+    "advance_fee",
   ]) {
     if (byId.has(id)) pressureEv.push(byId.get(id)!.evidence);
   }
@@ -33,6 +45,8 @@ export function buildTrustChain(
     "credential_request",
     "upi_collect_refund",
     "remote_access_app",
+    "fake_customer_care",
+    "advance_fee",
     "generic_greeting_link",
   ]) {
     if (byId.has(id)) actionEv.push(byId.get(id)!.evidence);
@@ -41,19 +55,23 @@ export function buildTrustChain(
   for (const app of entities.remoteApps.slice(0, 2)) actionEv.push(app);
 
   const objectiveEv: string[] = [];
-  if (byId.has("credential_request")) {
-    objectiveEv.push(byId.get("credential_request")!.evidence);
-  }
-  if (byId.has("upi_collect_refund")) {
-    objectiveEv.push(byId.get("upi_collect_refund")!.evidence);
-  }
-  if (byId.has("remote_access_app")) {
-    objectiveEv.push(byId.get("remote_access_app")!.evidence);
+  for (const id of [
+    "credential_request",
+    "upi_collect_refund",
+    "remote_access_app",
+    "advance_fee",
+  ]) {
+    if (byId.has(id)) objectiveEv.push(byId.get(id)!.evidence);
   }
   for (const amt of entities.amounts.slice(0, 2)) objectiveEv.push(amt);
   for (const upi of entities.upiIds.slice(0, 2)) objectiveEv.push(upi);
 
   const unique = (arr: string[]) => Array.from(new Set(arr));
+
+  const idList = unique(identityEv);
+  const prList = unique(pressureEv);
+  const acList = unique(actionEv);
+  const obList = unique(objectiveEv);
 
   return [
     {
@@ -61,40 +79,44 @@ export function buildTrustChain(
       key: "claimedIdentity",
       title: "Claimed Identity",
       summary:
-        identityEv.length > 0
-          ? "Poses as a trusted bank, courier, or government authority."
+        idList.length > 0
+          ? "Poses as a trusted bank, merchant, utility, recruiter, or government authority."
           : "No clear signal",
-      evidence: unique(identityEv),
+      evidence: idList,
+      basis: idList.length > 0 ? "observed" : "none",
     },
     {
       index: 2,
       key: "psychologicalPressure",
       title: "Psychological Pressure",
       summary:
-        pressureEv.length > 0
+        prList.length > 0
           ? "Uses urgency, fear of loss, legal threat, or lure to bypass scrutiny."
           : "No clear signal",
-      evidence: unique(pressureEv),
+      evidence: prList,
+      basis: prList.length > 0 ? "observed" : "none",
     },
     {
       index: 3,
       key: "requestedAction",
       title: "Requested Action",
       summary:
-        actionEv.length > 0
-          ? "Directs victim to click a link, share OTP/PIN, install an app, or approve UPI."
+        acList.length > 0
+          ? "Directs victim to click a link, share OTP/PIN, install an app, call back, or approve UPI."
           : "No clear signal",
-      evidence: unique(actionEv),
+      evidence: acList,
+      basis: acList.length > 0 ? "observed" : "none",
     },
     {
       index: 4,
       key: "attackObjective",
       title: "Attack Objective",
       summary:
-        objectiveEv.length > 0
+        obList.length > 0
           ? "Aims for fund theft, credential capture, or remote device takeover."
           : "No clear signal",
-      evidence: unique(objectiveEv),
+      evidence: obList,
+      basis: obList.length > 0 ? "inferred" : "none",
     },
   ];
 }

@@ -8,8 +8,31 @@ const HELPLINES = [
 
 export function getPlaybook(
   state: ActionState,
-  _result?: AnalysisResult
+  result?: AnalysisResult
 ): Playbook {
+  const isLowRisk = result?.level === "low";
+  const category = result?.scamCategory ?? "";
+
+  if (isLowRisk && state === "received") {
+    return {
+      state,
+      headline: "Low Risk — Verify Independently",
+      helplines: HELPLINES,
+      steps: [
+        {
+          title: "Verify via official app if unsure",
+          detail:
+            "No strong scam indicators were detected. If this relates to a bank or order, confirm directly inside the official app.",
+        },
+        {
+          title: "Never share OTPs or PINs",
+          detail:
+            "Even for legitimate alerts, never share your OTP, UPI PIN, or CVV with anyone over call or chat.",
+        },
+      ],
+    };
+  }
+
   switch (state) {
     case "transferred_money":
       return {
@@ -20,7 +43,7 @@ export function getPlaybook(
           {
             title: "Call 1930 immediately (within the golden hour)",
             detail:
-              "Report the unauthorized transaction to the National Cyber Crime Helpline (1930) to trigger an immediate lien/hold on the recipient account.",
+              "Report the transaction to 1930 right away to request a lien/hold on the recipient account (early reporting improves freeze chances but does not guarantee recovery).",
             urgent: true,
           },
           {
@@ -39,6 +62,32 @@ export function getPlaybook(
             title: "Remember: UPI PIN is only for debiting",
             detail:
               "You NEVER enter a UPI PIN to receive money, and NPCI discontinued P2P UPI collect requests from Oct 2025.",
+          },
+        ],
+      };
+
+    case "approved_upi":
+      return {
+        state,
+        headline: "UPI Approval Containment",
+        helplines: HELPLINES,
+        steps: [
+          {
+            title: "Check bank balance & call 1930 immediately",
+            detail:
+              "If money was debited, call 1930 and your bank's fraud desk immediately with the UTR number.",
+            urgent: true,
+          },
+          {
+            title: "Disable UPI / revoke autopay mandates",
+            detail:
+              "Open your UPI app, check 'Autopay / Mandates', revoke any unknown mandate, and temporarily disable UPI if needed.",
+            urgent: true,
+          },
+          {
+            title: "UPI PIN = debit only",
+            detail:
+              "You never enter a UPI PIN to receive a refund or cashback; NPCI discontinued P2P collect requests from Oct 2025.",
           },
         ],
       };
@@ -75,6 +124,33 @@ export function getPlaybook(
         ],
       };
 
+    case "shared_personal_info":
+      return {
+        state,
+        headline: "Identity & Personal Data Protection",
+        helplines: HELPLINES,
+        steps: [
+          {
+            title: "Lock Aadhaar biometrics on uidai.gov.in",
+            detail:
+              "If you shared Aadhaar/PAN details, lock your biometrics via the mAadhaar app or uidai.gov.in.",
+            urgent: true,
+          },
+          {
+            title: "Watch for follow-up impersonation calls",
+            detail:
+              category.includes("Digital Arrest")
+                ? "Indian law enforcement never conducts 'digital arrest' over Skype/WhatsApp video. Hang up and block."
+                : "Scammers often use leaked personal info to sound convincing in a second call. Verify independently.",
+          },
+          {
+            title: "Report on cybercrime.gov.in / Chakshu",
+            detail:
+              "Log the incident at cybercrime.gov.in or sancharsaathi.gov.in.",
+          },
+        ],
+      };
+
     case "downloaded_file":
       return {
         state,
@@ -82,9 +158,10 @@ export function getPlaybook(
         helplines: HELPLINES,
         steps: [
           {
-            title: "Disconnect from Wi-Fi and mobile data",
+            title: "Turn on Airplane Mode / disconnect network",
             detail:
-              "Turn on Airplane Mode immediately to cut off remote-access tools (AnyDesk, TeamViewer) or APK command channels.",
+              "Disconnect Wi-Fi and mobile data immediately to cut off remote-access tools (AnyDesk, TeamViewer) or APK command channels.",
+            urgent: true,
           },
           {
             title: "Uninstall unknown APKs & remote-access apps",
@@ -118,7 +195,7 @@ export function getPlaybook(
           {
             title: "Run a quick device security check",
             detail:
-              "If you typed anything on the page, switch to the 'Shared Credentials' playbook immediately.",
+              "If you typed anything on the page, switch to 'Shared Credentials' or 'Shared Personal Info' immediately.",
           },
         ],
       };
@@ -133,12 +210,14 @@ export function getPlaybook(
           {
             title: "Do not reply, click links, or call back",
             detail:
-              "Engagement confirms your number is active and invites follow-up social engineering.",
+              category.includes("Digital Arrest")
+                ? "Real police/CBI never demand money or 'digital arrest' on video calls. Hang up immediately."
+                : "Engagement confirms your number is active and invites follow-up social engineering.",
           },
           {
             title: "Verify independently via official app/website",
             detail:
-              "Check your bank or courier status directly in the official app—never via links in SMS/WhatsApp.",
+              "Check your bank, utility, or courier status directly in the official app—never via links in SMS/WhatsApp.",
           },
           {
             title: "Block & report in-app or on Chakshu",

@@ -1,0 +1,86 @@
+import type { AnalysisResult, Signal } from "../../shared/types";
+import { extractEntities, redactPII } from "./extract";
+import { inspectAllUrls } from "./urlInspector";
+import { matchPatterns } from "./patterns";
+import {
+  computeEvidenceCoverage,
+  computeScore,
+  inferScamCategory,
+} from "./score";
+import { buildTrustChain } from "./trustChain";
+
+function buildDeterministicExplanation(
+  totalScore: number,
+  signals: Signal[],
+  urlCount: number
+): string {
+  if (totalScore >= 75) {
+    return "Critical scam indicators detected. Do not share OTPs, PINs, or install remote-access apps, and do not transfer any money.";
+  }
+  if (totalScore >= 50) {
+    return `High-risk message with ${signals.length} rule signal(s) and ${urlCount} URL(s) flagged. Verify independently through official apps before taking any action.`;
+  }
+  if (totalScore >= 25) {
+    return "Moderate risk indicators found. Treat links and urgent requests with caution and verify via official channels.";
+  }
+  return "No strong scam indicators detected by deterministic rules. Still avoid sharing sensitive credentials unless you initiated the request.";
+}
+
+export function runDeterministicAnalysis(text: string): AnalysisResult {
+  const entities = extractEntities(text);
+  const { findings: urlFindings } = inspectAllUrls(entities.urls);
+  const ruleHits = matchPatterns(text);
+
+  const urlSignals: Signal[] = urlFindings
+    .filter((u) => u.points > 0)
+    .map((u, i) => ({
+      id: `url_${i}`,
+      category: "URL Inspection",
+      label: u.flags.join(", "),
+      points: u.points,
+      evidence: u.hostname,
+      source: "url",
+    }));
+
+  const allSignals: Signal[] = [...ruleHits, ...urlSignals];
+  const det = computeScore(entities, urlFindings, ruleHits, text);
+  const trustChain = buildTrustChain(allSignals, entities);
+  const redactedInput = redactPII(text);
+  const scamCategory = inferScamCategory(allSignals);
+  const evidenceCoverage = computeEvidenceCoverage(
+    allSignals,
+    urlFindings,
+    "fallback"
+  );
+
+  return {
+    deterministicScore: det.deterministicScore,
+    aiScore: 0,
+    totalScore: det.deterministicScore,
+    level: det.level,
+    criticalOverride: det.criticalOverride,
+    evidenceCoverage,
+    scamCategory,
+    signals: allSignals,
+    urls: urlFindings,
+    trustChain,
+    explanation: buildDeterministicExplanation(
+      det.deterministicScore,
+      allSignals,
+      urlFindings.length
+    ),
+    aiStatus: "fallback",
+    aiQuotes: [],
+    aiReasons: [],
+    redactedInput,
+    extractedSummary: {
+      urls: entities.urls.length,
+      phones: entities.phones.length,
+      emails: entities.emails.length,
+      upiIds: entities.upiIds.length,
+      amounts: entities.amounts.length,
+      otpCodes: entities.otpCodes.length,
+      remoteApps: entities.remoteApps.length,
+    },
+  };
+}

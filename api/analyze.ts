@@ -4,7 +4,12 @@ import type { AnalysisResult, Signal } from "../src/shared/types";
 import { extractEntities, redactPII } from "../src/lib/analyzer/extract";
 import { inspectAllUrls } from "../src/lib/analyzer/urlInspector";
 import { matchPatterns } from "../src/lib/analyzer/patterns";
-import { combineScore, computeScore } from "../src/lib/analyzer/score";
+import {
+  combineScore,
+  computeEvidenceCoverage,
+  computeScore,
+  inferScamCategory,
+} from "../src/lib/analyzer/score";
 import { buildTrustChain } from "../src/lib/analyzer/trustChain";
 import { explainWithGemini } from "../src/lib/ai/explain";
 
@@ -54,13 +59,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }));
 
   const allSignals: Signal[] = [...ruleHits, ...urlSignals];
-  const det = computeScore(entities, urlFindings, ruleHits);
+  const det = computeScore(entities, urlFindings, ruleHits, text);
   const trustChain = buildTrustChain(allSignals, entities);
   const redactedInput = redactPII(text);
+  const scamCategory = inferScamCategory(allSignals);
 
   let aiScore = 0;
   let aiStatus: "ok" | "fallback" | "skipped" = "skipped";
   let aiQuotes: string[] = [];
+  let aiReasons: string[] = [];
   let explanation = buildFallbackExplanation(
     det.deterministicScore,
     allSignals,
@@ -80,6 +87,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         aiScore = aiRes.semanticScore;
         aiStatus = "ok";
         aiQuotes = aiRes.quotes;
+        aiReasons = aiRes.reasons;
         if (aiRes.explanation) {
           explanation = aiRes.explanation;
         }
@@ -99,19 +107,37 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     det.criticalOverride
   );
 
+  const evidenceCoverage = computeEvidenceCoverage(
+    allSignals,
+    urlFindings,
+    aiStatus
+  );
+
   const result: AnalysisResult = {
     deterministicScore: det.deterministicScore,
     aiScore,
     totalScore,
     level,
     criticalOverride: det.criticalOverride,
+    evidenceCoverage,
+    scamCategory,
     signals: allSignals,
     urls: urlFindings,
     trustChain,
     explanation,
     aiStatus,
     aiQuotes,
+    aiReasons,
     redactedInput,
+    extractedSummary: {
+      urls: entities.urls.length,
+      phones: entities.phones.length,
+      emails: entities.emails.length,
+      upiIds: entities.upiIds.length,
+      amounts: entities.amounts.length,
+      otpCodes: entities.otpCodes.length,
+      remoteApps: entities.remoteApps.length,
+    },
   };
 
   const validated = AnalysisResultSchema.safeParse(result);

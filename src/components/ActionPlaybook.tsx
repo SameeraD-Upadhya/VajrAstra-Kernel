@@ -7,8 +7,10 @@ import { WindowFrame } from "./WindowFrame";
 const STATE_LABELS: Record<ActionState, string> = {
   received: "Received Only",
   opened_link: "Opened Link",
-  downloaded_file: "Downloaded File",
+  shared_personal_info: "Shared Personal Info",
   shared_creds: "Shared Credentials",
+  downloaded_file: "Downloaded File",
+  approved_upi: "Approved UPI",
   transferred_money: "Transferred Money",
 };
 

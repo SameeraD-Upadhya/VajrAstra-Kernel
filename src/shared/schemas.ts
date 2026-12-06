@@ -24,6 +24,7 @@ export const UrlFindingSchema = z.object({
   raw: z.string(),
   hostname: z.string(),
   registrableDomain: z.string().nullable(),
+  officialDomain: z.boolean(),
   flags: z.array(z.string()),
   points: z.number(),
 });
@@ -39,6 +40,17 @@ export const TrustChainNodeSchema = z.object({
   title: z.string(),
   summary: z.string(),
   evidence: z.array(z.string()),
+  basis: z.enum(["observed", "inferred", "none"]),
+});
+
+export const ExtractedSummarySchema = z.object({
+  urls: z.number().int().nonnegative(),
+  phones: z.number().int().nonnegative(),
+  emails: z.number().int().nonnegative(),
+  upiIds: z.number().int().nonnegative(),
+  amounts: z.number().int().nonnegative(),
+  otpCodes: z.number().int().nonnegative(),
+  remoteApps: z.number().int().nonnegative(),
 });
 
 export const AnalysisResultSchema = z.object({
@@ -47,13 +59,17 @@ export const AnalysisResultSchema = z.object({
   totalScore: z.number().min(0).max(100),
   level: z.enum(["low", "medium", "high", "critical"]),
   criticalOverride: z.boolean(),
+  evidenceCoverage: z.enum(["high", "medium", "limited"]),
+  scamCategory: z.string(),
   signals: z.array(SignalSchema),
   urls: z.array(UrlFindingSchema),
   trustChain: z.array(TrustChainNodeSchema),
   explanation: z.string(),
   aiStatus: z.enum(["ok", "fallback", "skipped"]),
   aiQuotes: z.array(z.string()),
+  aiReasons: z.array(z.string()),
   redactedInput: z.string(),
+  extractedSummary: ExtractedSummarySchema,
   model: z.string().optional(),
 });
 

@@ -31,6 +31,16 @@ export const PRESETS: PresetItem[] = [
     text: "Work from home part-time job! Earn ₹3,000 daily by liking & subscribing on Telegram task. Guaranteed returns. Install AnyDesk for onboarding or join https://task-earn.top/join",
   },
   {
+    id: "electricity-cut",
+    label: "Electricity Cut",
+    text: "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because previous month bill not updated. Call electricity officer 98765-43210 immediately.",
+  },
+  {
+    id: "hinglish-kyc",
+    label: "Hinglish KYC",
+    text: "Alert: Aapka SBI account band ho jayega aaj raat. Turant KYC update kare http://sbi-kyc.xyz/update par ya OTP bhejo.",
+  },
+  {
     id: "legit-otp",
     label: "Legit Bank OTP",
     text: "Your HDFC Bank OTP is 482910 for transaction of Rs. 1,250.00. Do not share this OTP with anyone.",

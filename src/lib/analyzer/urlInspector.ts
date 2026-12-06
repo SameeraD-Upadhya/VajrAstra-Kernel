@@ -1,6 +1,35 @@
 import { parse } from "tldts";
 import type { UrlFinding } from "../../shared/types";
 
+const OFFICIAL_DOMAINS = new Set([
+  "sbi.co.in",
+  "onlinesbi.sbi",
+  "hdfcbank.com",
+  "icicibank.com",
+  "axisbank.com",
+  "kotak.com",
+  "rbi.org.in",
+  "npci.org.in",
+  "uidai.gov.in",
+  "incometax.gov.in",
+  "incometaxindia.gov.in",
+  "epfindia.gov.in",
+  "indiapost.gov.in",
+  "cybercrime.gov.in",
+  "sancharsaathi.gov.in",
+  "parivahan.gov.in",
+  "irctc.co.in",
+  "amazon.in",
+  "flipkart.com",
+  "paytm.com",
+  "phonepe.com",
+  "google.com",
+  "bbc.com",
+  "ibm.com",
+]);
+
+const OFFICIAL_SUFFIXES = [".gov.in", ".nic.in", ".edu.in"];
+
 const SHORTENERS = new Set([
   "bit.ly",
   "tinyurl.com",
@@ -56,6 +85,25 @@ const TARGET_BRANDS = [
   "npci",
 ];
 
+const REDIRECT_PARAMS = [
+  "redirect",
+  "redirect_uri",
+  "next",
+  "url",
+  "target",
+  "goto",
+  "dest",
+];
+
+function isOfficialDomain(registrableDomain: string | null, hostname: string): boolean {
+  if (registrableDomain && OFFICIAL_DOMAINS.has(registrableDomain)) {
+    return true;
+  }
+  return OFFICIAL_SUFFIXES.some(
+    (suffix) => hostname.endsWith(suffix) || (registrableDomain?.endsWith(suffix) ?? false)
+  );
+}
+
 function levenshtein(a: string, b: string): number {
   const m = a.length;
   const n = b.length;
@@ -104,6 +152,7 @@ export function inspectUrl(raw: string): UrlFinding {
       raw,
       hostname: raw,
       registrableDomain: null,
+      officialDomain: false,
       flags: ["malformed-url"],
       points: 10,
     };
@@ -112,6 +161,7 @@ export function inspectUrl(raw: string): UrlFinding {
   const hostname = parsedUrl.hostname.toLowerCase();
   const tldInfo = parse(hostname);
   const registrableDomain = tldInfo.domain ? tldInfo.domain.toLowerCase() : null;
+  const officialDomain = isOfficialDomain(registrableDomain, hostname);
   const subdomain = (tldInfo.subdomain ?? "").toLowerCase();
   const tld = (tldInfo.publicSuffix ?? "").split(".").pop()?.toLowerCase() ?? "";
 
@@ -149,29 +199,41 @@ export function inspectUrl(raw: string): UrlFinding {
   const regLabel = (tldInfo.domainWithoutSuffix ?? "").toLowerCase();
   const normalizedReg = normalizeHomoglyphs(regLabel);
 
-  for (const brand of TARGET_BRANDS) {
-    if (subdomain && subdomain.includes(brand) && !regLabel.includes(brand)) {
-      flags.push(`brand-in-subdomain:${brand}`);
-      points += 14;
-      break;
-    }
-  }
-
-  if (regLabel) {
+  if (!officialDomain) {
     for (const brand of TARGET_BRANDS) {
-      if (regLabel === brand) break;
-      const isLookalike =
-        (regLabel.includes(brand) && regLabel.length > brand.length) ||
-        (normalizedReg !== regLabel && normalizedReg.includes(brand)) ||
-        (Math.abs(regLabel.length - brand.length) <= 2 &&
-          levenshtein(regLabel, brand) <= 2 &&
-          regLabel.length >= 3);
-
-      if (isLookalike) {
-        flags.push(`brand-lookalike:${brand}`);
+      if (subdomain && subdomain.includes(brand) && !regLabel.includes(brand)) {
+        flags.push(`brand-in-subdomain:${brand}`);
         points += 14;
         break;
       }
+    }
+
+    if (regLabel) {
+      for (const brand of TARGET_BRANDS) {
+        if (regLabel === brand) break;
+        const maxDist = brand.length <= 4 ? 1 : 2;
+        const isLookalike =
+          (regLabel.includes(brand) && regLabel.length > brand.length) ||
+          (normalizedReg !== regLabel && normalizedReg.includes(brand)) ||
+          (brand.length >= 4 &&
+            Math.abs(regLabel.length - brand.length) <= maxDist &&
+            levenshtein(regLabel, brand) <= maxDist);
+
+        if (isLookalike) {
+          flags.push(`brand-lookalike:${brand}`);
+          points += 14;
+          break;
+        }
+      }
+    }
+  }
+
+  for (const param of REDIRECT_PARAMS) {
+    const val = parsedUrl.searchParams.get(param);
+    if (val && /^https?:\/\//i.test(val)) {
+      flags.push(`open-redirect:${param}`);
+      points += 10;
+      break;
     }
   }
 
@@ -195,6 +257,7 @@ export function inspectUrl(raw: string): UrlFinding {
     raw,
     hostname,
     registrableDomain,
+    officialDomain,
     flags,
     points: Math.min(30, points),
   };
@@ -208,6 +271,6 @@ export function inspectAllUrls(urls: string[]): {
   const rawSum = findings.reduce((sum, f) => sum + f.points, 0);
   return {
     findings,
-    totalPoints: Math.min(40, rawSum),
+    totalPoints: Math.min(25, rawSum),
   };
 }
