@@ -224,6 +224,35 @@ html {
   margin-top: -11px;
 }
 
+button:not(:disabled),
+a[href] {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+button:not(:disabled):hover,
+a[href]:hover {
+  border-color: var(--accent);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+button:focus-visible,
+a[href]:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+section.rounded-\[11px\]:hover {
+  border-color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
