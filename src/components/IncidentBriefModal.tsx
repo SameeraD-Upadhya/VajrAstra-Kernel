@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Download, X } from "lucide-react";
+import { Check, Copy, Download, Printer, X } from "lucide-react";
 import { getPlaybook } from "../lib/analyzer/actions";
 import { redactPII } from "../lib/analyzer/extract";
 import type { ActionState, AnalysisResult } from "../shared/types";
@@ -10,70 +10,127 @@ function defangUrl(raw: string): string {
     .replace(/\./g, "[.]");
 }
 
+function computeReportId(result: AnalysisResult, actionState: ActionState): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const datePart = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const seed = `${result.totalScore}|${result.scamCategory}|${actionState}|${result.redactedInput}`;
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const suffix = (hash >>> 0).toString(16).toUpperCase().padStart(4, "0").slice(0, 4);
+  return `VA-${datePart}-${suffix}`;
+}
+
 function buildBriefText(result: AnalysisResult, actionState: ActionState): string {
   const now = new Date();
+  const reportId = computeReportId(result, actionState);
   const playbook = getPlaybook(actionState, result);
   const byKey = new Map(result.trustChain.map((n) => [n.key, n]));
+
+  const analysisMode =
+    result.aiStatus === "ok"
+      ? "AI-Assisted"
+      : result.aiStatus === "fallback"
+      ? "Deterministic Fallback"
+      : "Deterministic Local";
+
+  const provenance =
+    result.inputProvenance === "synthetic_demo"
+      ? "Synthetic Demo"
+      : "User Submitted";
+
+  const indicatorsSection =
+    result.signals.length > 0
+      ? result.signals
+          .map((s) => `- [${s.id}] ${s.category}: ${s.label} ("${s.evidence}")`)
+          .join("\n")
+      : "- Not established";
 
   const urlsSection =
     result.urls.length > 0
       ? result.urls
           .map(
             (u) =>
-              `- ${defangUrl(u.raw)} (flags: ${u.flags.join(", ") || "none"})`
+              `- ${defangUrl(u.raw)} (official: ${u.officialDomain ? "yes" : "no"}, flags: ${
+                u.flags.join(", ") || "none"
+              })`
           )
           .join("\n")
       : "- None";
+
+  const nodeLine = (
+    key:
+      | "claimedIdentity"
+      | "psychologicalPressure"
+      | "requestedAction"
+      | "attackObjective"
+  ) => {
+    const n = byKey.get(key);
+    if (!n || n.basis === "none") return "[UNCONFIRMED] Not established";
+    return `[${n.basis.toUpperCase()}] ${n.summary}`;
+  };
 
   const stepsSection = playbook.steps
     .map((s, i) => `${i + 1}. ${s.title} — ${s.detail}`)
     .join("\n");
 
-  const ruleIds =
-    result.signals.filter((s) => s.source === "rule").map((s) => s.id).join(", ") ||
-    "none";
-
-  const nodeLine = (key: "claimedIdentity" | "psychologicalPressure" | "requestedAction" | "attackObjective") => {
-    const n = byKey.get(key);
-    if (!n) return "[UNCONFIRMED] No clear signal";
-    return `[${n.basis.toUpperCase()}] ${n.summary}`;
-  };
+  const doNotDoSection =
+    playbook.doNotDo.length > 0
+      ? playbook.doNotDo.map((d) => `- ${d}`).join("\n")
+      : "- None";
 
   const rawBrief = `VAJRASTRA KERNEL — INCIDENT BRIEF
+Report ID: ${reportId}
 Timestamp (ISO): ${now.toISOString()}
-Verdict: ${result.level.toUpperCase()} (${result.totalScore}/100)${
+Analysis Mode: ${analysisMode}
+Input Provenance: ${provenance}
+Risk Classification & Score: ${result.level.toUpperCase()} (${result.totalScore}/100)${
     result.criticalOverride ? " [CRITICAL OVERRIDE]" : ""
   }
 Scam Category: ${result.scamCategory}
 Detected Language: ${result.detectedLanguage}
 Evidence Coverage: ${result.evidenceCoverage.toUpperCase()}
-Triggered Rule IDs: ${ruleIds}
-Action Taken by User: ${actionState}
-Mitigating Evidence: ${result.contradictoryEvidence.join("; ") || "None"}
-Uncertainty Notes: ${result.uncertaintyNotes.join("; ") || "None"}
 
-1. CLAIMED IDENTITY
-${nodeLine("claimedIdentity")}
+TRIGGERED INDICATORS
+${indicatorsSection}
 
-2. PSYCHOLOGICAL PRESSURE
-${nodeLine("psychologicalPressure")}
-
-3. REQUESTED ACTION
-${nodeLine("requestedAction")}
-
-4. ATTACK OBJECTIVE
-${nodeLine("attackObjective")}
-
-URLS (DEFANGED)
+DEFANGED URL INSPECTION RESULTS
 ${urlsSection}
 
-RECOMMENDED NEXT STEPS
+4-STEP TRUST CHAIN
+1. Claimed Identity: ${nodeLine("claimedIdentity")}
+2. Psychological Pressure: ${nodeLine("psychologicalPressure")}
+3. Requested Action: ${nodeLine("requestedAction")}
+4. Attack Objective: ${nodeLine("attackObjective")}
+
+CONTRADICTORY / MITIGATING EVIDENCE
+${result.contradictoryEvidence.length > 0 ? result.contradictoryEvidence.map((c) => `- ${c}`).join("\n") : "- None"}
+
+UNCERTAINTY NOTES
+${result.uncertaintyNotes.length > 0 ? result.uncertaintyNotes.map((u) => `- ${u}`).join("\n") : "- None"}
+
+VICTIM EXPOSURE STATE
+${actionState} (${playbook.exposureLevel.toUpperCase()})
+
+RECOMMENDED IMMEDIATE & SECONDARY ACTIONS
 ${stepsSection}
 
-NOTE: Early reporting to 1930 / cybercrime.gov.in improves account-freeze chances but does not guarantee fund recovery.
+WHAT NOT TO DO
+${doNotDoSection}
+
+OFFICIAL REPORTING CHANNELS
+- National Cyber Crime Helpline: 1930
+- Cyber Crime Portal: cybercrime.gov.in
+- Chakshu (Suspected Fraud): sancharsaathi.gov.in
 
 REDACTED MESSAGE BODY
-${result.redactedInput}`;
+${result.redactedInput}
+
+TECHNICAL LIMITATIONS & NON-GUARANTEE DISCLAIMER
+Heuristic risk score; not a statistical probability or legal advice. URLs were inspected lexically without live fetching. Early reporting to 1930 / cybercrime.gov.in improves account-freeze chances but does not guarantee fund recovery.`;
 
   return redactPII(rawBrief);
 }
@@ -151,12 +208,12 @@ export function IncidentBriefModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="brief-modal-title"
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-10 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-10 backdrop-blur-sm va-print-overlay"
       style={{ backgroundColor: "rgba(0, 8, 20, 0.72)" }}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-[11px] border overflow-hidden anim-stagger"
+        className="w-full max-w-2xl rounded-[11px] border overflow-hidden anim-stagger va-print-sheet"
         style={{
           backgroundColor: "var(--surface)",
           borderColor: "var(--border)",
@@ -164,7 +221,7 @@ export function IncidentBriefModal({
         onClick={(e) => e.stopPropagation()}
       >
         <header
-          className="flex items-center justify-between px-3.5 py-2.5 border-b"
+          className="flex items-center justify-between px-3.5 py-2.5 border-b va-no-print"
           style={{
             backgroundColor: "var(--surface-2)",
             borderColor: "var(--border)",
@@ -190,7 +247,7 @@ export function IncidentBriefModal({
 
         <div className="p-3.5 space-y-3">
           <pre
-            className="mono text-[11px] leading-relaxed p-3 rounded-lg border max-h-[60vh] overflow-auto whitespace-pre-wrap"
+            className="mono text-[11px] leading-relaxed p-3 rounded-lg border max-h-[60vh] overflow-auto whitespace-pre-wrap va-print-pre"
             style={{
               backgroundColor: "var(--recess)",
               borderColor: "var(--border)",
@@ -200,7 +257,20 @@ export function IncidentBriefModal({
             {brief}
           </pre>
 
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2 va-no-print">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs mono font-medium"
+              style={{
+                backgroundColor: "var(--surface-2)",
+                borderColor: "var(--border)",
+                color: "var(--text)",
+              }}
+            >
+              <Printer className="w-3.5 h-3.5" />
+              Print / Save PDF
+            </button>
             <button
               type="button"
               onClick={handleCopy}

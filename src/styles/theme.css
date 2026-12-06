@@ -235,3 +235,34 @@ html {
     display: none !important;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .va-print-sheet,
+  .va-print-sheet * {
+    visibility: visible;
+  }
+  .va-print-overlay {
+    position: static;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  .va-print-sheet {
+    border: none !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .va-print-pre {
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+  .va-no-print {
+    display: none !important;
+  }
+}
