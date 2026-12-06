@@ -5,6 +5,7 @@ import { runDeterministicAnalysis } from "./lib/analyzer/runLocal";
 import { getPlaybook } from "./lib/analyzer/actions";
 import { WindowFrame } from "./components/WindowFrame";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { AnimatedCursor } from "./components/AnimatedCursor";
 import { AnalyzerForm } from "./components/AnalyzerForm";
 import { RiskBanner } from "./components/RiskBanner";
 import { TrustChainView } from "./components/TrustChainView";
@@ -152,6 +153,7 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col overflow-x-hidden">
+      <AnimatedCursor />
       {/* Sticky Waybar-style status bar */}
       <header
         className="sticky top-0 z-40 border-b px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] mono"
