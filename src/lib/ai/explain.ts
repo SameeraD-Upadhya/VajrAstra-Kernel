@@ -14,6 +14,7 @@ Output ONLY valid JSON matching:
 Rules:
 - semanticScore must be justified ONLY by verbatim quotes from the message.
 - If nothing suspicious beyond the deterministic findings, set semanticScore to 0.
+- Never claim that live website inspection, URL fetching, or domain reputation/WHOIS checks occurred.
 - Never include raw PII.`;
 
 function stripMarkup(text: string): string {

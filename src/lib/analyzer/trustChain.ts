@@ -25,6 +25,9 @@ export function buildTrustChain(
   for (const upi of entities.upiIds.slice(0, 2)) {
     identityEv.push(upi);
   }
+  for (const email of entities.emails.slice(0, 2)) {
+    identityEv.push(email);
+  }
 
   const pressureEv: string[] = [];
   for (const id of [
@@ -81,7 +84,7 @@ export function buildTrustChain(
       summary:
         idList.length > 0
           ? "Poses as a trusted bank, merchant, utility, recruiter, or government authority."
-          : "No clear signal",
+          : "Not established from submitted text",
       evidence: idList,
       basis: idList.length > 0 ? "observed" : "none",
     },
@@ -92,7 +95,7 @@ export function buildTrustChain(
       summary:
         prList.length > 0
           ? "Uses urgency, fear of loss, legal threat, or lure to bypass scrutiny."
-          : "No clear signal",
+          : "Not established from submitted text",
       evidence: prList,
       basis: prList.length > 0 ? "observed" : "none",
     },
@@ -103,7 +106,7 @@ export function buildTrustChain(
       summary:
         acList.length > 0
           ? "Directs victim to click a link, share OTP/PIN, install an app, call back, or approve UPI."
-          : "No clear signal",
+          : "Not established from submitted text",
       evidence: acList,
       basis: acList.length > 0 ? "observed" : "none",
     },
@@ -114,7 +117,7 @@ export function buildTrustChain(
       summary:
         obList.length > 0
           ? "Aims for fund theft, credential capture, or remote device takeover."
-          : "No clear signal",
+          : "Not established from submitted text",
       evidence: obList,
       basis: obList.length > 0 ? "inferred" : "none",
     },
