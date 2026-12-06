@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:engine": "tsx scripts/test-engine.ts"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

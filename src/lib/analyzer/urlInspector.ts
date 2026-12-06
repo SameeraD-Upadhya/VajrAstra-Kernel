@@ -1,0 +1,213 @@
+import { parse } from "tldts";
+import type { UrlFinding } from "../../shared/types";
+
+const SHORTENERS = new Set([
+  "bit.ly",
+  "tinyurl.com",
+  "t.co",
+  "goo.gl",
+  "ow.ly",
+  "is.gd",
+  "buff.ly",
+  "rebrand.ly",
+  "cutt.ly",
+  "shorturl.at",
+  "rb.gy",
+  "tiny.cc",
+  "short.io",
+]);
+
+const RISKY_TLDS = new Set([
+  "xyz",
+  "top",
+  "click",
+  "live",
+  "icu",
+  "shop",
+  "vip",
+  "cfd",
+  "sbs",
+  "tk",
+  "ml",
+  "ga",
+  "cf",
+  "gq",
+  "buzz",
+  "work",
+  "loan",
+]);
+
+const TARGET_BRANDS = [
+  "sbi",
+  "hdfc",
+  "icici",
+  "axis",
+  "kotak",
+  "paytm",
+  "phonepe",
+  "gpay",
+  "amazon",
+  "flipkart",
+  "irctc",
+  "indiapost",
+  "uidai",
+  "incometax",
+  "epfo",
+  "npci",
+];
+
+function levenshtein(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () =>
+    Array<number>(n + 1).fill(0)
+  );
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+    }
+  }
+  return dp[m][n];
+}
+
+function normalizeHomoglyphs(s: string): string {
+  return s
+    .replace(/0/g, "o")
+    .replace(/1/g, "i")
+    .replace(/3/g, "e")
+    .replace(/4/g, "a")
+    .replace(/5/g, "s")
+    .replace(/rn/g, "m");
+}
+
+function isIpHost(host: string): boolean {
+  return /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || /^\[?[0-9a-f:]+\]?$/i.test(host);
+}
+
+export function inspectUrl(raw: string): UrlFinding {
+  const normalized = /^https?:\/\//i.test(raw) ? raw : `http://${raw}`;
+  const flags: string[] = [];
+  let points = 0;
+
+  let parsedUrl: URL | null = null;
+  try {
+    parsedUrl = new URL(normalized);
+  } catch {
+    return {
+      raw,
+      hostname: raw,
+      registrableDomain: null,
+      flags: ["malformed-url"],
+      points: 10,
+    };
+  }
+
+  const hostname = parsedUrl.hostname.toLowerCase();
+  const tldInfo = parse(hostname);
+  const registrableDomain = tldInfo.domain ? tldInfo.domain.toLowerCase() : null;
+  const subdomain = (tldInfo.subdomain ?? "").toLowerCase();
+  const tld = (tldInfo.publicSuffix ?? "").split(".").pop()?.toLowerCase() ?? "";
+
+  if (isIpHost(hostname)) {
+    flags.push("ip-address-host");
+    points += 15;
+  }
+
+  if (hostname.includes("xn--")) {
+    flags.push("punycode-homograph");
+    points += 12;
+  }
+
+  if (parsedUrl.username || parsedUrl.password || raw.includes("@")) {
+    flags.push("userinfo-at-trick");
+    points += 15;
+  }
+
+  if (registrableDomain && SHORTENERS.has(registrableDomain)) {
+    flags.push("url-shortener");
+    points += 8;
+  }
+
+  if (tld && RISKY_TLDS.has(tld)) {
+    flags.push(`risky-tld:.${tld}`);
+    points += 8;
+  }
+
+  const subLabels = subdomain ? subdomain.split(".").filter(Boolean) : [];
+  if (subLabels.length > 3) {
+    flags.push("excessive-subdomains");
+    points += 6;
+  }
+
+  const regLabel = (tldInfo.domainWithoutSuffix ?? "").toLowerCase();
+  const normalizedReg = normalizeHomoglyphs(regLabel);
+
+  for (const brand of TARGET_BRANDS) {
+    if (subdomain && subdomain.includes(brand) && !regLabel.includes(brand)) {
+      flags.push(`brand-in-subdomain:${brand}`);
+      points += 14;
+      break;
+    }
+  }
+
+  if (regLabel) {
+    for (const brand of TARGET_BRANDS) {
+      if (regLabel === brand) break;
+      const isLookalike =
+        (regLabel.includes(brand) && regLabel.length > brand.length) ||
+        (normalizedReg !== regLabel && normalizedReg.includes(brand)) ||
+        (Math.abs(regLabel.length - brand.length) <= 2 &&
+          levenshtein(regLabel, brand) <= 2 &&
+          regLabel.length >= 3);
+
+      if (isLookalike) {
+        flags.push(`brand-lookalike:${brand}`);
+        points += 14;
+        break;
+      }
+    }
+  }
+
+  if (/^http:\/\//i.test(raw)) {
+    flags.push("http-no-tls");
+    points += 5;
+  }
+
+  const hyphenCount = (hostname.match(/-/g) ?? []).length;
+  if (hostname.length > 35 || parsedUrl.pathname.length > 50 || hyphenCount >= 3) {
+    flags.push("long-or-hyphen-stacked");
+    points += 5;
+  }
+
+  if (/\.apk(?:$|[?#])/i.test(parsedUrl.pathname)) {
+    flags.push("apk-direct-download");
+    points += 12;
+  }
+
+  return {
+    raw,
+    hostname,
+    registrableDomain,
+    flags,
+    points: Math.min(30, points),
+  };
+}
+
+export function inspectAllUrls(urls: string[]): {
+  findings: UrlFinding[];
+  totalPoints: number;
+} {
+  const findings = urls.map(inspectUrl);
+  const rawSum = findings.reduce((sum, f) => sum + f.points, 0);
+  return {
+    findings,
+    totalPoints: Math.min(40, rawSum),
+  };
+}
