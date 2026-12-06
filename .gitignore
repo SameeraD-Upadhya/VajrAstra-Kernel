@@ -1,0 +1,7 @@
+VajrAstra_Kernel_Prompt_Pack/
+ponytail.md
+node_modules/
+dist/
+.env*
+!.env.example
+.vercel

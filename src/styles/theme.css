@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --ink-black: #000814;
+  --black: #000000;
+  --prussian-blue: #001d3d;
+  --prussian-blue-alt: #14213d;
+  --regal-navy: #003566;
+  --school-bus-yellow: #ffc300;
+  --gold: #ffd60a;
+  --orange: #fca311;
+  --alabaster-grey: #e5e5e5;
+  --white: #ffffff;
+
+  --bg: var(--ink-black);
+  --surface: var(--prussian-blue);
+  --surface-2: var(--prussian-blue-alt);
+  --recess: var(--black);
+  --border: var(--regal-navy);
+  --text: var(--white);
+  --text-muted: var(--alabaster-grey);
+  --accent: var(--school-bus-yellow);
+  --accent-hover: var(--gold);
+  --ring: var(--gold);
+  --risk-low: var(--school-bus-yellow);
+  --risk-med: var(--gold);
+  --risk-high: var(--orange);
+  --risk-critical: var(--orange);
+}
+
+[data-theme="light"] {
+  --bright-snow: #f8f8f8;
+  --white: #ffffff;
+  --alice-blue: #eef5ff;
+  --lavender: #dcdff5;
+  --deep-twilight: #01005c;
+  --black: #000000;
+  --royal-azure: #1f57e7;
+  --royal-azure-alt: #3c50e0;
+  --school-bus-yellow: #ffc806;
+  --amber-flame: #fdb400;
+  --bubblegum-pink: #ff5770;
+  --pure-red: #fd0b00;
+
+  --bg: var(--bright-snow);
+  --surface: var(--white);
+  --surface-2: var(--alice-blue);
+  --recess: var(--alice-blue);
+  --border: var(--lavender);
+  --text: var(--black);
+  --text-muted: var(--deep-twilight);
+  --accent: var(--royal-azure);
+  --accent-hover: var(--royal-azure-alt);
+  --ring: var(--royal-azure-alt);
+  --risk-low: var(--royal-azure);
+  --risk-med: var(--amber-flame);
+  --risk-high: var(--bubblegum-pink);
+  --risk-critical: var(--pure-red);
+}
+
+html {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes connectorPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ledPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes urgentPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(252, 163, 17, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(252, 163, 17, 0.15);
+  }
+}
+
+@keyframes scanFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.anim-stagger {
+  animation: fadeSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.led {
+  animation: ledPulse 1.8s ease-in-out infinite;
+}
+
+.urgent-border {
+  border-color: var(--risk-critical);
+  animation: urgentPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
