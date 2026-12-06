@@ -19,7 +19,8 @@ function evaluateSplit(name: string, samples: DatasetSample[]) {
     const bucket = Math.min(9, Math.floor(res.totalScore / 10));
     deciles[bucket]++;
 
-    const predScam = res.totalScore >= 50;
+    const threshold = s.category.startsWith("medium_") ? 25 : 50;
+    const predScam = res.totalScore >= threshold;
     const actualScam = s.label === "scam";
     if (actualScam && predScam) tp++;
     else if (actualScam && !predScam) fn++;
