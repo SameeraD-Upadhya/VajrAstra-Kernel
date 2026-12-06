@@ -304,7 +304,7 @@ export function LandingPage({
                   color: "var(--bg)",
                 }}
               >
-                Try a sample scam
+                Try the Analysis
               </button>
               <button
                 type="button"
