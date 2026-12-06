@@ -2,8 +2,11 @@ export type ActionState =
   | "received"
   | "opened_link"
   | "shared_personal_info"
-  | "shared_creds"
+  | "shared_id_docs"
+  | "suspicious_call"
   | "downloaded_file"
+  | "granted_permissions"
+  | "shared_creds"
   | "approved_upi"
   | "transferred_money";
 
@@ -52,6 +55,9 @@ export interface PlaybookStep {
 export interface Playbook {
   state: ActionState;
   headline: string;
+  exposureLevel: "preventive" | "exposure" | "compromise";
+  doNotDo: string[];
+  evidenceToPreserve: string[];
   steps: PlaybookStep[];
   helplines: { label: string; value: string }[];
 }

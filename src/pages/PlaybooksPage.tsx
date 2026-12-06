@@ -7,8 +7,11 @@ const STATES: { value: ActionState; label: string }[] = [
   { value: "received", label: "Received" },
   { value: "opened_link", label: "Opened Link" },
   { value: "shared_personal_info", label: "Shared Info" },
-  { value: "shared_creds", label: "Shared Creds" },
-  { value: "downloaded_file", label: "Downloaded APK" },
+  { value: "shared_id_docs", label: "Shared ID Docs" },
+  { value: "suspicious_call", label: "Suspicious Call" },
+  { value: "downloaded_file", label: "Downloaded File" },
+  { value: "granted_permissions", label: "Granted Perms" },
+  { value: "shared_creds", label: "Shared OTP/PIN" },
   { value: "approved_upi", label: "Approved UPI" },
   { value: "transferred_money", label: "Sent Money" },
 ];
@@ -25,7 +28,15 @@ const PLACEHOLDER_RESULT: AnalysisResult = {
   detectedLanguage: "english",
   contradictoryEvidence: [],
   uncertaintyNotes: [],
-  playbook: { state: "transferred_money", headline: "", steps: [], helplines: [] },
+  playbook: {
+    state: "transferred_money",
+    headline: "",
+    exposureLevel: "compromise",
+    doNotDo: [],
+    evidenceToPreserve: [],
+    steps: [],
+    helplines: [],
+  },
   signals: [],
   urls: [],
   trustChain: [],
@@ -54,7 +65,7 @@ export function PlaybooksPage() {
         <div className="space-y-3">
           <div>
             <h1 className="text-base font-semibold">
-              7-State Victim Response Center
+              10-State Victim Response Center
             </h1>
             <p className="text-xs" style={{ color: "var(--text-muted)" }}>
               Select what happened to get immediate, India-specific containment

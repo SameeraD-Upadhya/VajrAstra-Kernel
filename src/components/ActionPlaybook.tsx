@@ -8,8 +8,11 @@ const STATE_LABELS: Record<ActionState, string> = {
   received: "Received Only",
   opened_link: "Opened Link",
   shared_personal_info: "Shared Personal Info",
-  shared_creds: "Shared Credentials",
+  shared_id_docs: "Shared ID Docs",
+  suspicious_call: "Suspicious Call",
   downloaded_file: "Downloaded File",
+  granted_permissions: "Granted Permissions",
+  shared_creds: "Shared Credentials",
   approved_upi: "Approved UPI",
   transferred_money: "Transferred Money",
 };
@@ -27,7 +30,8 @@ export function ActionPlaybook({
     actionState === "shared_creds" ||
     actionState === "approved_upi" ||
     actionState === "transferred_money" ||
-    actionState === "downloaded_file";
+    actionState === "downloaded_file" ||
+    actionState === "granted_permissions";
 
   const toggle = (idx: number) => {
     const key = `${actionState}-${idx}`;
@@ -153,6 +157,28 @@ export function ActionPlaybook({
             );
           })}
         </ol>
+
+        {playbook.doNotDo.length > 0 && (
+          <div
+            className="rounded-lg border p-2.5 space-y-1"
+            style={{
+              backgroundColor: "var(--recess)",
+              borderColor: "var(--border)",
+            }}
+          >
+            <div
+              className="mono text-[11px] font-semibold uppercase"
+              style={{ color: "var(--risk-high)" }}
+            >
+              What NOT to do
+            </div>
+            <ul className="space-y-0.5 text-xs" style={{ color: "var(--text-muted)" }}>
+              {playbook.doNotDo.map((item, i) => (
+                <li key={i}>• {item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {!isUrgent && helplineBlock}
       </div>

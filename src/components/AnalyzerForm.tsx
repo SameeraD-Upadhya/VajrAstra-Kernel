@@ -6,8 +6,11 @@ import type { ActionState } from "../shared/types";
 const ACTION_OPTIONS: { value: ActionState; label: string; critical?: boolean }[] = [
   { value: "received", label: "Received" },
   { value: "opened_link", label: "Opened Link" },
-  { value: "shared_personal_info", label: "Shared ID/Info" },
-  { value: "downloaded_file", label: "Installed App", critical: true },
+  { value: "shared_personal_info", label: "Shared Info" },
+  { value: "shared_id_docs", label: "Shared ID Docs" },
+  { value: "suspicious_call", label: "Suspicious Call" },
+  { value: "downloaded_file", label: "Downloaded File", critical: true },
+  { value: "granted_permissions", label: "Granted Perms", critical: true },
   { value: "shared_creds", label: "Shared OTP/PIN", critical: true },
   { value: "approved_upi", label: "Approved UPI", critical: true },
   { value: "transferred_money", label: "Sent Money", critical: true },

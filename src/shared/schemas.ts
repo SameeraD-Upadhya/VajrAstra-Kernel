@@ -4,8 +4,11 @@ export const ActionStateSchema = z.enum([
   "received",
   "opened_link",
   "shared_personal_info",
-  "shared_creds",
+  "shared_id_docs",
+  "suspicious_call",
   "downloaded_file",
+  "granted_permissions",
+  "shared_creds",
   "approved_upi",
   "transferred_money",
 ]);
@@ -67,6 +70,9 @@ export const ExtractedSummarySchema = z.object({
 export const PlaybookSchema = z.object({
   state: ActionStateSchema,
   headline: z.string(),
+  exposureLevel: z.enum(["preventive", "exposure", "compromise"]),
+  doNotDo: z.array(z.string()),
+  evidenceToPreserve: z.array(z.string()),
   steps: z.array(
     z.object({
       title: z.string(),
