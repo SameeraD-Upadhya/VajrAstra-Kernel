@@ -88,5 +88,6 @@ export interface AnalysisResult {
   aiReasons: string[];
   redactedInput: string;
   extractedSummary: ExtractedSummary;
+  inputProvenance?: "user_submitted" | "synthetic_demo";
   model?: string;
 }

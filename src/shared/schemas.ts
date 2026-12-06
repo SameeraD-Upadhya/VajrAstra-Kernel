@@ -104,6 +104,7 @@ export const AnalysisResultSchema = z.object({
   aiReasons: z.array(z.string()),
   redactedInput: z.string(),
   extractedSummary: ExtractedSummarySchema,
+  inputProvenance: z.enum(["user_submitted", "synthetic_demo"]).optional(),
   model: z.string().optional(),
 });
 

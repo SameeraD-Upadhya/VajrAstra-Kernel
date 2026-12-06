@@ -23,6 +23,7 @@ const STAGES = [
 interface AnalyzerFormProps {
   text: string;
   onTextChange: (val: string) => void;
+  onSelectPreset?: (val: string) => void;
   actionState: ActionState;
   onActionStateChange: (state: ActionState) => void;
   loading: boolean;
@@ -33,6 +34,7 @@ interface AnalyzerFormProps {
 export function AnalyzerForm({
   text,
   onTextChange,
+  onSelectPreset,
   actionState,
   onActionStateChange,
   loading,
@@ -40,23 +42,7 @@ export function AnalyzerForm({
   onAnalyze,
 }: AnalyzerFormProps) {
   const [stageIndex, setStageIndex] = useState(0);
-  const [pickingRandom, setPickingRandom] = useState(false);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const handleRandomSample = async () => {
-    setPickingRandom(true);
-    try {
-      const res = await fetch("/datasets/test.json");
-      if (!res.ok) return;
-      const items = (await res.json()) as { text: string }[];
-      if (items.length > 0) {
-        const pick = items[Math.floor(Math.random() * items.length)];
-        onTextChange(pick.text);
-      }
-    } finally {
-      setPickingRandom(false);
-    }
-  };
 
   useEffect(() => {
     if (!loading) {
@@ -140,27 +126,16 @@ export function AnalyzerForm({
           className="text-[11px] mono uppercase tracking-wider mb-1.5"
           style={{ color: "var(--text-muted)" }}
         >
-          SYNTHETIC DATA — FOR DEMONSTRATION AND TESTING
+          SYNTHETIC DEMO PRESETS (RUNS LIVE ENGINE)
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            disabled={pickingRandom}
-            onClick={handleRandomSample}
-            className="px-2.5 py-1 rounded-md border text-[11px] mono font-semibold transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
-            style={{
-              backgroundColor: "var(--recess)",
-              borderColor: "var(--accent)",
-              color: "var(--accent)",
-            }}
-          >
-            {pickingRandom ? "Loading..." : "Random Dataset Sample"}
-          </button>
           {PRESETS.map((p) => (
             <button
               key={p.id}
               type="button"
-              onClick={() => onTextChange(p.text)}
+              onClick={() =>
+                onSelectPreset ? onSelectPreset(p.text) : onTextChange(p.text)
+              }
               className="px-2.5 py-1 rounded-md border text-[11px] mono transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
               style={{
                 backgroundColor: "var(--surface-2)",

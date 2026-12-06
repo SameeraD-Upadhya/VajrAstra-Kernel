@@ -36,6 +36,9 @@ export default function App() {
   );
 
   const [text, setText] = useState("");
+  const [inputProvenance, setInputProvenance] = useState<
+    "user_submitted" | "synthetic_demo"
+  >("user_submitted");
   const [actionState, setActionState] = useState<ActionState>("received");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -92,7 +95,10 @@ export default function App() {
     setError(null);
 
     if (!online) {
-      setResult(runDeterministicAnalysis(trimmed, actionState));
+      setResult({
+        ...runDeterministicAnalysis(trimmed, actionState),
+        inputProvenance,
+      });
       setLoading(false);
       return;
     }
@@ -112,14 +118,17 @@ export default function App() {
       }
       const data = (await res.json()) as AnalysisResult;
       if (reqId === requestIdRef.current) {
-        setResult(data);
+        setResult({ ...data, inputProvenance });
       }
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         return;
       }
       if (reqId === requestIdRef.current) {
-        setResult(runDeterministicAnalysis(trimmed, actionState));
+        setResult({
+          ...runDeterministicAnalysis(trimmed, actionState),
+          inputProvenance,
+        });
       }
     } finally {
       if (reqId === requestIdRef.current) {
@@ -131,6 +140,7 @@ export default function App() {
   const launchAnalyzer = (presetText?: string) => {
     if (presetText) {
       setText(presetText);
+      setInputProvenance("synthetic_demo");
     }
     navigate("/analyzer");
   };
@@ -221,7 +231,14 @@ export default function App() {
               <WindowFrame path="vajrastra://kernel/analyzer">
                 <AnalyzerForm
                   text={text}
-                  onTextChange={setText}
+                  onTextChange={(val) => {
+                    setText(val);
+                    setInputProvenance("user_submitted");
+                  }}
+                  onSelectPreset={(val) => {
+                    setText(val);
+                    setInputProvenance("synthetic_demo");
+                  }}
                   actionState={actionState}
                   onActionStateChange={handleActionStateChange}
                   loading={loading}
