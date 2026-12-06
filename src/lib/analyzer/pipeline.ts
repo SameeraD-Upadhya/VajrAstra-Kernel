@@ -1,16 +1,16 @@
-import type { ActionState, AnalysisResult, Signal } from "../../shared/types";
-import { extractEntities, redactPII } from "./extract";
-import { inspectAllUrls } from "./urlInspector";
-import { matchPatterns } from "./patterns";
-import { detectBrandDomainMismatch } from "./brandMismatch";
-import { detectLanguage } from "./language";
+import type { ActionState, AnalysisResult, Signal } from "../../shared/types.js";
+import { extractEntities, redactPII } from "./extract.js";
+import { inspectAllUrls } from "./urlInspector.js";
+import { matchPatterns } from "./patterns.js";
+import { detectBrandDomainMismatch } from "./brandMismatch.js";
+import { detectLanguage } from "./language.js";
 import {
   computeEvidenceCoverage,
   computeScore,
   inferScamCategory,
-} from "./score";
-import { buildTrustChain } from "./trustChain";
-import { getPlaybook } from "./actions";
+} from "./score.js";
+import { buildTrustChain } from "./trustChain.js";
+import { getPlaybook } from "./actions.js";
 
 function buildDeterministicExplanation(
   totalScore: number,

@@ -1,5 +1,5 @@
-import type { Signal, TrustChainNode } from "../../shared/types";
-import type { ExtractedEntities } from "./extract";
+import type { Signal, TrustChainNode } from "../../shared/types.js";
+import type { ExtractedEntities } from "./extract.js";
 
 export function buildTrustChain(
   signals: Signal[],

@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { AnalyzeRequestSchema, AnalysisResultSchema } from "../src/shared/schemas";
-import type { AnalysisResult } from "../src/shared/types";
-import { runDeterministicPipeline } from "../src/lib/analyzer/pipeline";
-import { combineScore, computeEvidenceCoverage } from "../src/lib/analyzer/score";
-import { explainWithGemini } from "../src/lib/ai/explain";
+import { AnalyzeRequestSchema, AnalysisResultSchema } from "../src/shared/schemas.js";
+import type { AnalysisResult } from "../src/shared/types.js";
+import { runDeterministicPipeline } from "../src/lib/analyzer/pipeline.js";
+import { combineScore, computeEvidenceCoverage } from "../src/lib/analyzer/score.js";
+import { explainWithGemini } from "../src/lib/ai/explain.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");

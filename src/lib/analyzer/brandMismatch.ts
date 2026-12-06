@@ -1,5 +1,5 @@
-import type { Signal, UrlFinding } from "../../shared/types";
-import { BRAND_OFFICIAL_DOMAINS } from "./urlInspector";
+import type { Signal, UrlFinding } from "../../shared/types.js";
+import { BRAND_OFFICIAL_DOMAINS } from "./urlInspector.js";
 
 const BRAND_PATTERNS: { brand: string; label: string; regex: RegExp }[] = [
   { brand: "sbi", label: "SBI", regex: /\b(?:sbi|state bank|yono)\b/i },

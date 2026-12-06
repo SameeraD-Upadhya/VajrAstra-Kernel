@@ -1,4 +1,4 @@
-import type { ActionState, AnalysisResult, Playbook } from "../../shared/types";
+import type { ActionState, AnalysisResult, Playbook } from "../../shared/types.js";
 
 const HELPLINES = [
   { label: "National Cyber Crime Helpline", value: "1930" },

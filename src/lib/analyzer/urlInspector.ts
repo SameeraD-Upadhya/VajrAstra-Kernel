@@ -1,5 +1,5 @@
 import { parse } from "tldts";
-import type { UrlFinding } from "../../shared/types";
+import type { UrlFinding } from "../../shared/types.js";
 
 export const BRAND_OFFICIAL_DOMAINS: Record<string, string[]> = {
   sbi: ["sbi.co.in", "onlinesbi.sbi"],

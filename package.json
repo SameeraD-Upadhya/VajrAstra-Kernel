@@ -3,13 +3,17 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test:engine": "tsx scripts/test-engine.ts",
     "dataset:generate": "tsx scripts/generate-synthetic-dataset.ts",
-    "eval:engine": "tsx scripts/evaluate-engine.ts"
+    "eval:engine": "tsx scripts/evaluate-engine.ts",
+    "verify:bundle": "node scripts/verify-function-bundle.cjs"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

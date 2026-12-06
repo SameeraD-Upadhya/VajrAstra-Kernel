@@ -3,9 +3,9 @@ import type {
   RiskLevel,
   Signal,
   UrlFinding,
-} from "../../shared/types";
-import type { ExtractedEntities } from "./extract";
-import { RULE_WEIGHT_BY_ID } from "./patterns";
+} from "../../shared/types.js";
+import type { ExtractedEntities } from "./extract.js";
+import { RULE_WEIGHT_BY_ID } from "./patterns.js";
 
 export interface ScoreResult {
   deterministicScore: number;
