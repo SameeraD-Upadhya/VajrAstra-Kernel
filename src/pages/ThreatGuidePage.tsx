@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { WindowFrame } from "../components/WindowFrame";
 
 interface ActivityProfile {
@@ -321,11 +320,7 @@ const ACTIVITIES: ActivityProfile[] = [
   },
 ];
 
-export function ThreatGuidePage({
-  onTestInAnalyzer,
-}: {
-  onTestInAnalyzer: (sampleText: string) => void;
-}) {
+export function ThreatGuidePage() {
   const [selectedId, setSelectedId] = useState(ACTIVITIES[0].id);
   const [mode, setMode] = useState<"before" | "after">("before");
 
@@ -542,21 +537,6 @@ export function ThreatGuidePage({
               )}
             </div>
 
-            {/* 4. Live Bridge CTA */}
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => onTestInAnalyzer(active.sampleMessage)}
-                className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg text-xs mono font-semibold"
-                style={{
-                  backgroundColor: "var(--accent)",
-                  color: "var(--bg)",
-                }}
-              >
-                Test a Synthetic Example in Analyzer
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
           </div>
         </WindowFrame>
       </div>

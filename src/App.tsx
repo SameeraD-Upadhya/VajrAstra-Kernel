@@ -221,9 +221,7 @@ export default function App() {
 
         {(effectiveRoute === "/guide" ||
           effectiveRoute === "/playbooks" ||
-          effectiveRoute === "/drill") && (
-          <ThreatGuidePage onTestInAnalyzer={launchAnalyzer} />
-        )}
+          effectiveRoute === "/drill") && <ThreatGuidePage />}
 
         {(effectiveRoute === "/about" || effectiveRoute === "/architecture") && (
           <AboutPage />
