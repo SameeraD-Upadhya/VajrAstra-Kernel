@@ -102,6 +102,15 @@ export function RiskBanner({ result }: { result: AnalysisResult }) {
                 COVERAGE: {result.evidenceCoverage}
               </span>
               <span
+                className="mono text-[11px] uppercase px-2 py-0.5 rounded border"
+                style={{
+                  borderColor: "var(--border)",
+                  color: "var(--text-muted)",
+                }}
+              >
+                LANG: {result.detectedLanguage}
+              </span>
+              <span
                 className="mono text-[11px] px-2 py-0.5 rounded border"
                 style={{
                   borderColor: "var(--border)",

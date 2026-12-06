@@ -18,13 +18,13 @@ export function EvidenceCards({ result }: { result: AnalysisResult }) {
         }}
       >
         <span>
-          Deterministic{" "}
+          Noisy-OR Deterministic{" "}
           <strong style={{ color: "var(--accent)" }}>
-            {result.deterministicScore}/75
+            {result.deterministicScore}
           </strong>{" "}
-          + AI{" "}
+          + Bounded AI Adjustment{" "}
           <strong style={{ color: "var(--accent)" }}>
-            {result.aiScore}/25
+            +{result.aiScore}
           </strong>{" "}
           ={" "}
           <strong style={{ color: "var(--text)" }}>
@@ -193,6 +193,59 @@ export function EvidenceCards({ result }: { result: AnalysisResult }) {
           </div>
         )}
       </div>
+
+      {/* Contradictory / Mitigating Evidence */}
+      {result.contradictoryEvidence.length > 0 && (
+        <div className="space-y-1.5">
+          <h3
+            className="mono text-[11px] uppercase tracking-wider"
+            style={{ color: "var(--accent)" }}
+          >
+            Mitigating / Contradictory Evidence
+          </h3>
+          <ul className="space-y-1">
+            {result.contradictoryEvidence.map((item, i) => (
+              <li
+                key={i}
+                className="text-xs px-2.5 py-1.5 rounded border"
+                style={{
+                  backgroundColor: "var(--surface-2)",
+                  borderColor: "var(--accent)",
+                }}
+              >
+                • {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Uncertainty Notes */}
+      {result.uncertaintyNotes.length > 0 && (
+        <div className="space-y-1.5">
+          <h3
+            className="mono text-[11px] uppercase tracking-wider"
+            style={{ color: "var(--text-muted)" }}
+          >
+            What could not be verified
+          </h3>
+          <ul className="space-y-1">
+            {result.uncertaintyNotes.map((note, i) => (
+              <li
+                key={i}
+                className="text-xs px-2.5 py-1.5 rounded border"
+                style={{
+                  backgroundColor: "var(--recess)",
+                  borderColor: "var(--border)",
+                  color: "var(--text-muted)",
+                }}
+              >
+                • {note}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* AI semantic reasons & quotes */}
       {result.aiStatus === "ok" &&

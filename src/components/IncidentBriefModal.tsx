@@ -45,9 +45,12 @@ Verdict: ${result.level.toUpperCase()} (${result.totalScore}/100)${
     result.criticalOverride ? " [CRITICAL OVERRIDE]" : ""
   }
 Scam Category: ${result.scamCategory}
+Detected Language: ${result.detectedLanguage}
 Evidence Coverage: ${result.evidenceCoverage.toUpperCase()}
 Triggered Rule IDs: ${ruleIds}
 Action Taken by User: ${actionState}
+Mitigating Evidence: ${result.contradictoryEvidence.join("; ") || "None"}
+Uncertainty Notes: ${result.uncertaintyNotes.join("; ") || "None"}
 
 1. CLAIMED IDENTITY
 ${nodeLine("claimedIdentity")}

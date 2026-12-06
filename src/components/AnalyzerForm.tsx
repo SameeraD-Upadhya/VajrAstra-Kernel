@@ -124,7 +124,7 @@ export function AnalyzerForm({
           className="text-[11px] mono uppercase tracking-wider mb-1.5"
           style={{ color: "var(--text-muted)" }}
         >
-          Quick Presets
+          SYNTHETIC DATA — FOR DEMONSTRATION AND TESTING
         </div>
         <div className="flex flex-wrap gap-1.5">
           {PRESETS.map((p) => (
