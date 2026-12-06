@@ -5,8 +5,6 @@ import { runDeterministicAnalysis } from "./lib/analyzer/runLocal";
 import { getPlaybook } from "./lib/analyzer/actions";
 import { WindowFrame } from "./components/WindowFrame";
 import { ThemeToggle } from "./components/ThemeToggle";
-import { AnimatedCursor } from "./components/AnimatedCursor";
-import { LoadingScreen } from "./components/LoadingScreen";
 import { AnalyzerForm } from "./components/AnalyzerForm";
 import { RiskBanner } from "./components/RiskBanner";
 import { TrustChainView } from "./components/TrustChainView";
@@ -27,7 +25,6 @@ const NAV_ITEMS = [
 ];
 
 export default function App() {
-  const [booted, setBooted] = useState(false);
   const [route, setRoute] = useState<string>(() =>
     typeof window !== "undefined" ? window.location.pathname : "/"
   );
@@ -145,15 +142,10 @@ export default function App() {
     navigate("/analyzer");
   };
 
-  if (!booted) {
-    return <LoadingScreen onDone={() => setBooted(true)} />;
-  }
-
   const effectiveRoute = !online && route !== "/offline" ? "/offline" : route;
 
   return (
     <div className="min-h-screen flex flex-col">
-      <AnimatedCursor />
 
       {/* Sticky Waybar-style status bar */}
       <header
