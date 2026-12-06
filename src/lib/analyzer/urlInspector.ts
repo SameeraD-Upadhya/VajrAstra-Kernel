@@ -1,6 +1,53 @@
 import { parse } from "tldts";
 import type { UrlFinding } from "../../shared/types";
 
+export const BRAND_OFFICIAL_DOMAINS: Record<string, string[]> = {
+  sbi: ["sbi.co.in", "onlinesbi.sbi"],
+  hdfc: ["hdfcbank.com"],
+  icici: ["icicibank.com"],
+  axis: ["axisbank.com"],
+  kotak: ["kotak.com"],
+  paytm: ["paytm.com"],
+  phonepe: ["phonepe.com"],
+  indiapost: ["indiapost.gov.in"],
+  uidai: ["uidai.gov.in"],
+  incometax: ["incometax.gov.in", "incometaxindia.gov.in"],
+  epfo: ["epfindia.gov.in"],
+  parivahan: ["parivahan.gov.in"],
+  bescom: ["bescom.karnataka.gov.in"],
+  rbi: ["rbi.org.in"],
+  npci: ["npci.org.in"],
+  amazon: ["amazon.in"],
+  flipkart: ["flipkart.com"],
+  irctc: ["irctc.co.in"],
+};
+
+const ABUSED_FREE_HOSTS = new Set([
+  "sites.google.com",
+  "firebaseapp.com",
+  "web.app",
+  "pages.dev",
+  "netlify.app",
+  "vercel.app",
+  "blogspot.com",
+  "ngrok-free.app",
+  "workers.dev",
+]);
+
+const PHISHING_PATH_KEYWORDS =
+  /\/(?:login|verify|kyc|update-pan|aadhaar|challan|refund|claim|webscr|banking)\b|\.php(?:$|[?#])/i;
+
+function shannonEntropy(s: string): number {
+  const counts = new Map<string, number>();
+  for (const ch of s) counts.set(ch, (counts.get(ch) ?? 0) + 1);
+  let ent = 0;
+  for (const c of counts.values()) {
+    const p = c / s.length;
+    ent -= p * Math.log2(p);
+  }
+  return ent;
+}
+
 const OFFICIAL_DOMAINS = new Set([
   "sbi.co.in",
   "onlinesbi.sbi",
@@ -198,8 +245,40 @@ export function inspectUrl(raw: string): UrlFinding {
 
   const regLabel = (tldInfo.domainWithoutSuffix ?? "").toLowerCase();
   const normalizedReg = normalizeHomoglyphs(regLabel);
+  const pathAndQuery = `${parsedUrl.pathname}${parsedUrl.search}`.toLowerCase();
 
   if (!officialDomain) {
+    if (PHISHING_PATH_KEYWORDS.test(pathAndQuery)) {
+      flags.push("phishing-path-keyword");
+      points += 14;
+    }
+
+    for (const brand of TARGET_BRANDS) {
+      if (pathAndQuery.includes(brand)) {
+        flags.push(`brand-in-path:${brand}`);
+        points += 12;
+        break;
+      }
+    }
+
+    if (
+      (registrableDomain && ABUSED_FREE_HOSTS.has(registrableDomain)) ||
+      hostname === "sites.google.com"
+    ) {
+      const combined = `${subdomain} ${pathAndQuery}`;
+      const hasLure =
+        TARGET_BRANDS.some((b) => combined.includes(b)) ||
+        /\b(?:kyc|bank|login|verify|refund)\b/i.test(combined);
+      if (hasLure) {
+        flags.push("abused-free-host");
+        points += 15;
+      }
+    }
+
+    if (regLabel.length >= 10 && shannonEntropy(regLabel) > 3.7) {
+      flags.push("high-entropy-domain");
+      points += 10;
+    }
     for (const brand of TARGET_BRANDS) {
       if (subdomain && subdomain.includes(brand) && !regLabel.includes(brand)) {
         flags.push(`brand-in-subdomain:${brand}`);
@@ -253,12 +332,18 @@ export function inspectUrl(raw: string): UrlFinding {
     points += 12;
   }
 
+  const flagWeights = flags.map((flag) => ({
+    flag,
+    weight: Math.round((1 / Math.max(1, flags.length)) * 100) / 100,
+  }));
+
   return {
     raw,
     hostname,
     registrableDomain,
     officialDomain,
     flags,
+    flagWeights,
     points: Math.min(45, points),
   };
 }

@@ -26,6 +26,7 @@ export interface UrlFinding {
   registrableDomain: string | null;
   officialDomain: boolean;
   flags: string[];
+  flagWeights?: { flag: string; weight: number }[];
   points: number;
 }
 
