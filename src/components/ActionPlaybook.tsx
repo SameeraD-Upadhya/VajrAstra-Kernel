@@ -24,7 +24,10 @@ export function ActionPlaybook({
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const playbook = getPlaybook(actionState, result);
   const isUrgent =
-    actionState === "shared_creds" || actionState === "transferred_money";
+    actionState === "shared_creds" ||
+    actionState === "approved_upi" ||
+    actionState === "transferred_money" ||
+    actionState === "downloaded_file";
 
   const toggle = (idx: number) => {
     const key = `${actionState}-${idx}`;

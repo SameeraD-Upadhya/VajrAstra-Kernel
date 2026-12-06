@@ -3,12 +3,14 @@ import { ShieldAlert } from "lucide-react";
 import { PRESETS } from "../data/presets";
 import type { ActionState } from "../shared/types";
 
-const ACTION_OPTIONS: { value: ActionState; label: string }[] = [
+const ACTION_OPTIONS: { value: ActionState; label: string; critical?: boolean }[] = [
   { value: "received", label: "Received" },
   { value: "opened_link", label: "Opened Link" },
-  { value: "downloaded_file", label: "Downloaded" },
-  { value: "shared_creds", label: "Shared Creds" },
-  { value: "transferred_money", label: "Sent Money" },
+  { value: "shared_personal_info", label: "Shared ID/Info" },
+  { value: "downloaded_file", label: "Installed App", critical: true },
+  { value: "shared_creds", label: "Shared OTP/PIN", critical: true },
+  { value: "approved_upi", label: "Approved UPI", critical: true },
+  { value: "transferred_money", label: "Sent Money", critical: true },
 ];
 
 const STAGES = [
@@ -38,17 +40,7 @@ export function AnalyzerForm({
   onAnalyze,
 }: AnalyzerFormProps) {
   const [stageIndex, setStageIndex] = useState(0);
-  const groupRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0 });
-
-  useEffect(() => {
-    const idx = ACTION_OPTIONS.findIndex((o) => o.value === actionState);
-    const el = btnRefs.current[idx];
-    if (el) {
-      setPillStyle({ left: el.offsetLeft, width: el.offsetWidth });
-    }
-  }, [actionState]);
 
   useEffect(() => {
     if (!loading) {
@@ -162,28 +154,17 @@ export function AnalyzerForm({
           What have you already done?
         </div>
         <div
-          ref={groupRef}
           role="radiogroup"
           aria-labelledby="action-state-label"
-          className="relative flex flex-wrap sm:flex-nowrap rounded-lg border p-1 gap-1"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-lg border p-1.5"
           style={{
             backgroundColor: "var(--recess)",
             borderColor: "var(--border)",
           }}
         >
-          {pillStyle.width > 0 && (
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute top-1 bottom-1 rounded-md transition-all duration-200"
-              style={{
-                left: pillStyle.left,
-                width: pillStyle.width,
-                backgroundColor: "var(--accent)",
-              }}
-            />
-          )}
           {ACTION_OPTIONS.map((opt, idx) => {
             const active = opt.value === actionState;
+            const activeBg = opt.critical ? "var(--risk-critical)" : "var(--accent)";
             return (
               <button
                 key={opt.value}
@@ -196,10 +177,19 @@ export function AnalyzerForm({
                 tabIndex={active ? 0 : -1}
                 onClick={() => onActionStateChange(opt.value)}
                 onKeyDown={(e) => handleSegmentKey(e, idx)}
-                className="relative z-10 flex-1 px-2 py-1.5 rounded-md text-[11px] mono font-medium text-center transition-colors"
+                className="px-2 py-1.5 rounded-md border text-[11px] mono font-medium text-center transition-colors"
                 style={{
-                  color: active ? "var(--bg)" : "var(--text-muted)",
-                  backgroundColor: active ? "var(--accent)" : "transparent",
+                  backgroundColor: active ? activeBg : "var(--surface-2)",
+                  borderColor: active
+                    ? activeBg
+                    : opt.critical
+                    ? "var(--risk-critical)"
+                    : "var(--border)",
+                  color: active
+                    ? "var(--bg)"
+                    : opt.critical
+                    ? "var(--risk-critical)"
+                    : "var(--text-muted)",
                 }}
               >
                 {opt.label}

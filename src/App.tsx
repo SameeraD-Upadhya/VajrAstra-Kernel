@@ -1,16 +1,39 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { FileText } from "lucide-react";
 import type { ActionState, AnalysisResult } from "./shared/types";
+import { runDeterministicAnalysis } from "./lib/analyzer/runLocal";
 import { WindowFrame } from "./components/WindowFrame";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { AnimatedCursor } from "./components/AnimatedCursor";
+import { LoadingScreen } from "./components/LoadingScreen";
 import { AnalyzerForm } from "./components/AnalyzerForm";
 import { RiskBanner } from "./components/RiskBanner";
 import { TrustChainView } from "./components/TrustChainView";
-import { FileText } from "lucide-react";
 import { EvidenceCards } from "./components/EvidenceCards";
 import { ActionPlaybook } from "./components/ActionPlaybook";
 import { IncidentBriefModal } from "./components/IncidentBriefModal";
+import { LandingPage } from "./pages/LandingPage";
+import { PlaybooksPage } from "./pages/PlaybooksPage";
+import { ArchitecturePage } from "./pages/ArchitecturePage";
+import { OfflinePage } from "./pages/OfflinePage";
+import { ErrorPage } from "./pages/ErrorPage";
+
+const NAV_ITEMS = [
+  { path: "/", label: "Home" },
+  { path: "/analyzer", label: "Analyzer" },
+  { path: "/playbooks", label: "Playbooks" },
+  { path: "/architecture", label: "Architecture" },
+];
 
 export default function App() {
+  const [booted, setBooted] = useState(false);
+  const [route, setRoute] = useState<string>(() =>
+    typeof window !== "undefined" ? window.location.pathname : "/"
+  );
+  const [online, setOnline] = useState<boolean>(() =>
+    typeof navigator !== "undefined" ? navigator.onLine : true
+  );
+
   const [text, setText] = useState("");
   const [actionState, setActionState] = useState<ActionState>("received");
   const [loading, setLoading] = useState(false);
@@ -18,11 +41,40 @@ export default function App() {
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [briefOpen, setBriefOpen] = useState(false);
 
+  const navigate = (path: string) => {
+    if (typeof window !== "undefined" && window.location.pathname !== path) {
+      window.history.pushState({}, "", path);
+    }
+    setRoute(path);
+  };
+
+  useEffect(() => {
+    const onPop = () => setRoute(window.location.pathname);
+    const onOnline = () => setOnline(true);
+    const onOffline = () => setOnline(false);
+
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
+
   const handleAnalyze = async () => {
     const trimmed = text.trim();
     if (!trimmed) return;
     setLoading(true);
     setError(null);
+
+    if (!online) {
+      setResult(runDeterministicAnalysis(trimmed));
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -37,130 +89,196 @@ export default function App() {
       }
       const data = (await res.json()) as AnalysisResult;
       setResult(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Analysis failed");
+    } catch {
+      // Graceful fallback to local deterministic engine if /api/analyze is unreachable
+      setResult(runDeterministicAnalysis(trimmed));
     } finally {
       setLoading(false);
     }
   };
 
+  const launchAnalyzer = (presetText?: string) => {
+    if (presetText) {
+      setText(presetText);
+    }
+    navigate("/analyzer");
+  };
+
+  if (!booted) {
+    return <LoadingScreen onDone={() => setBooted(true)} />;
+  }
+
+  const effectiveRoute = !online && route !== "/offline" ? "/offline" : route;
+
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Top Waybar-style status bar */}
+      <AnimatedCursor />
+
+      {/* Sticky Waybar-style status bar */}
       <header
-        className="border-b px-3 py-1.5 flex items-center justify-between gap-2 text-[11px] mono"
+        className="sticky top-0 z-40 border-b px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] mono"
         style={{
           backgroundColor: "var(--recess)",
           borderColor: "var(--border)",
         }}
       >
-        <div className="flex items-center gap-2">
-          <span
-            className="w-2 h-2 rounded-full led"
-            style={{ backgroundColor: "var(--accent)" }}
-            aria-hidden="true"
-          />
-          <span className="font-semibold">ENGINE: DETERMINISTIC+AI</span>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <span
+              className="w-2 h-2 rounded-full led"
+              style={{
+                backgroundColor: online
+                  ? "var(--accent)"
+                  : "var(--risk-critical)",
+              }}
+              aria-hidden="true"
+            />
+            <span className="font-semibold">
+              {online ? "ENGINE: DETERMINISTIC+AI" : "ENGINE: LOCAL OFFLINE"}
+            </span>
+          </div>
+          <nav className="flex items-center gap-1" aria-label="Primary">
+            {NAV_ITEMS.map((item) => {
+              const active = effectiveRoute === item.path;
+              return (
+                <button
+                  key={item.path}
+                  type="button"
+                  onClick={() => navigate(item.path)}
+                  className="px-2 py-0.5 rounded border text-[11px]"
+                  style={{
+                    backgroundColor: active ? "var(--accent)" : "transparent",
+                    borderColor: active ? "var(--accent)" : "transparent",
+                    color: active ? "var(--bg)" : "var(--text-muted)",
+                  }}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
         </div>
-        <div
-          className="hidden sm:block"
-          style={{ color: "var(--text-muted)" }}
-        >
-          PRIVACY: STATELESS
-        </div>
+
         <div className="flex items-center gap-3">
           <span
             className="hidden md:inline"
             style={{ color: "var(--text-muted)" }}
           >
-            KEYS: ⌘/Ctrl+Enter
+            PRIVACY: STATELESS
           </span>
           <ThemeToggle />
         </div>
       </header>
 
-      {/* Main tiling workspace */}
-      <main className="flex-1 p-2 sm:p-3 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
-        <div className="lg:col-span-5">
-          <WindowFrame path="vajrastra://kernel/analyzer">
-            <AnalyzerForm
-              text={text}
-              onTextChange={setText}
-              actionState={actionState}
-              onActionStateChange={setActionState}
-              loading={loading}
-              error={error}
-              onAnalyze={handleAnalyze}
+      <main className="flex-1 p-2 sm:p-3 max-w-[1440px] w-full mx-auto">
+        {effectiveRoute === "/" && (
+          <LandingPage
+            onLaunchAnalyzer={launchAnalyzer}
+            onOpenPlaybooks={() => navigate("/playbooks")}
+          />
+        )}
+
+        {effectiveRoute === "/playbooks" && <PlaybooksPage />}
+
+        {effectiveRoute === "/architecture" && <ArchitecturePage />}
+
+        {effectiveRoute === "/offline" && <OfflinePage />}
+
+        {effectiveRoute === "/analyzer" && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
+            <div className="lg:col-span-5">
+              <WindowFrame path="vajrastra://kernel/analyzer">
+                <AnalyzerForm
+                  text={text}
+                  onTextChange={setText}
+                  actionState={actionState}
+                  onActionStateChange={setActionState}
+                  loading={loading}
+                  error={error}
+                  onAnalyze={handleAnalyze}
+                />
+              </WindowFrame>
+            </div>
+
+            <div className="lg:col-span-7 space-y-2.5">
+              {result ? (
+                <>
+                  <WindowFrame
+                    path="vajrastra://inspector/risk-verdict"
+                    urgent={result.level === "critical"}
+                  >
+                    <RiskBanner result={result} />
+                  </WindowFrame>
+
+                  <WindowFrame path="vajrastra://inspector/trust-chain">
+                    <TrustChainView nodes={result.trustChain} />
+                  </WindowFrame>
+
+                  <ActionPlaybook actionState={actionState} result={result} />
+
+                  <WindowFrame path="vajrastra://inspector/evidence">
+                    <EvidenceCards result={result} />
+                  </WindowFrame>
+
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setBriefOpen(true)}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-xs mono font-semibold"
+                      style={{
+                        backgroundColor: "var(--surface-2)",
+                        borderColor: "var(--accent)",
+                        color: "var(--accent)",
+                      }}
+                    >
+                      <FileText className="w-4 h-4" />
+                      Generate Incident Brief
+                    </button>
+                  </div>
+
+                  <IncidentBriefModal
+                    open={briefOpen}
+                    onClose={() => setBriefOpen(false)}
+                    result={result}
+                    actionState={actionState}
+                  />
+                </>
+              ) : (
+                <WindowFrame path="vajrastra://inspector/standby">
+                  <div className="py-10 text-center space-y-2">
+                    <div
+                      className="mono text-xs uppercase tracking-wider"
+                      style={{ color: "var(--accent)" }}
+                    >
+                      VajrAstra Kernel Ready
+                    </div>
+                    <p
+                      className="text-sm max-w-md mx-auto"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      Paste a suspicious message, URL, or call script on the
+                      left or pick a preset to inspect its Trust Chain and risk
+                      score.
+                    </p>
+                  </div>
+                </WindowFrame>
+              )}
+            </div>
+          </div>
+        )}
+
+        {effectiveRoute !== "/" &&
+          effectiveRoute !== "/analyzer" &&
+          effectiveRoute !== "/playbooks" &&
+          effectiveRoute !== "/architecture" &&
+          effectiveRoute !== "/offline" && (
+            <ErrorPage
+              onGoHome={() => navigate("/")}
+              onGoAnalyzer={() => navigate("/analyzer")}
             />
-          </WindowFrame>
-        </div>
-
-        <div className="lg:col-span-7 space-y-2.5">
-          {result ? (
-            <>
-              <WindowFrame
-                path="vajrastra://inspector/risk-verdict"
-                urgent={result.level === "critical"}
-              >
-                <RiskBanner result={result} />
-              </WindowFrame>
-
-              <WindowFrame path="vajrastra://inspector/trust-chain">
-                <TrustChainView nodes={result.trustChain} />
-              </WindowFrame>
-
-              <ActionPlaybook actionState={actionState} result={result} />
-
-              <WindowFrame path="vajrastra://inspector/evidence">
-                <EvidenceCards result={result} />
-              </WindowFrame>
-
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setBriefOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-xs mono font-semibold"
-                  style={{
-                    backgroundColor: "var(--surface-2)",
-                    borderColor: "var(--accent)",
-                    color: "var(--accent)",
-                  }}
-                >
-                  <FileText className="w-4 h-4" />
-                  Generate Incident Brief
-                </button>
-              </div>
-
-              <IncidentBriefModal
-                open={briefOpen}
-                onClose={() => setBriefOpen(false)}
-                result={result}
-                actionState={actionState}
-              />
-            </>
-          ) : (
-            <WindowFrame path="vajrastra://inspector/standby">
-              <div className="py-10 text-center space-y-2">
-                <div
-                  className="mono text-xs uppercase tracking-wider"
-                  style={{ color: "var(--accent)" }}
-                >
-                  VajrAstra Kernel Ready
-                </div>
-                <p
-                  className="text-sm max-w-md mx-auto"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  Paste a suspicious message, URL, or call script on the left
-                  or pick a preset to inspect its Trust Chain and risk score.
-                </p>
-              </div>
-            </WindowFrame>
           )}
-        </div>
       </main>
 
-      {/* Bottom status bar */}
       <footer
         className="border-t px-3 py-1 flex items-center justify-between text-[10px] mono"
         style={{

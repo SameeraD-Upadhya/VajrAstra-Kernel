@@ -15,6 +15,12 @@ function riskColor(level: RiskLevel): string {
   }
 }
 
+function aiBadgeLabel(status: AnalysisResult["aiStatus"]): string {
+  if (status === "ok") return "AI VERIFIED";
+  if (status === "fallback") return "AI OFFLINE — DETERMINISTIC FALLBACK";
+  return "DETERMINISTIC MODE (NO AI KEY)";
+}
+
 export function RiskBanner({ result }: { result: AnalysisResult }) {
   const [displayScore, setDisplayScore] = useState(result.totalScore);
 
@@ -46,46 +52,55 @@ export function RiskBanner({ result }: { result: AnalysisResult }) {
   const color = riskColor(result.level);
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div className="flex items-center gap-4">
-        <div className="text-center">
-          <div
-            className="mono text-4xl font-bold leading-none"
-            style={{ color }}
-          >
-            {displayScore}
-          </div>
-          <div
-            className="mono text-[10px] uppercase mt-1"
-            style={{ color: "var(--text-muted)" }}
-          >
-            / 100 RISK
-          </div>
-        </div>
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="mono text-xs font-semibold uppercase px-2 py-0.5 rounded border"
-              style={{
-                borderColor: color,
-                color,
-                backgroundColor: "var(--recess)",
-              }}
+    <div className="space-y-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-4">
+          <div className="text-center">
+            <div
+              className="mono text-4xl font-bold leading-none"
+              style={{ color }}
             >
-              {result.level}
-            </span>
-            {result.criticalOverride && (
+              {displayScore}
+            </div>
+            <div
+              className="mono text-[10px] uppercase mt-1"
+              style={{ color: "var(--text-muted)" }}
+            >
+              / 100 RISK
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span
-                className="mono text-[11px] px-2 py-0.5 rounded border"
+                className="mono text-xs font-semibold uppercase px-2 py-0.5 rounded border"
                 style={{
-                  borderColor: "var(--risk-critical)",
-                  color: "var(--risk-critical)",
+                  borderColor: color,
+                  color,
+                  backgroundColor: "var(--recess)",
                 }}
               >
-                CRITICAL OVERRIDE
+                {result.level}
               </span>
-            )}
-            {result.aiStatus === "fallback" && (
+              {result.criticalOverride && (
+                <span
+                  className="mono text-[11px] px-2 py-0.5 rounded border"
+                  style={{
+                    borderColor: "var(--risk-critical)",
+                    color: "var(--risk-critical)",
+                  }}
+                >
+                  CRITICAL OVERRIDE
+                </span>
+              )}
+              <span
+                className="mono text-[11px] uppercase px-2 py-0.5 rounded border"
+                style={{
+                  borderColor: "var(--border)",
+                  color: "var(--accent)",
+                }}
+              >
+                COVERAGE: {result.evidenceCoverage}
+              </span>
               <span
                 className="mono text-[11px] px-2 py-0.5 rounded border"
                 style={{
@@ -93,12 +108,27 @@ export function RiskBanner({ result }: { result: AnalysisResult }) {
                   color: "var(--text-muted)",
                 }}
               >
-                AI OFFLINE — DETERMINISTIC RESULT
+                {aiBadgeLabel(result.aiStatus)}
               </span>
-            )}
+            </div>
+            <div
+              className="mono text-[11px]"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Category: {result.scamCategory}
+            </div>
+            <p className="text-sm leading-snug">{result.explanation}</p>
           </div>
-          <p className="text-sm leading-snug">{result.explanation}</p>
         </div>
+      </div>
+      <div
+        className="mono text-[10px] pt-1 border-t"
+        style={{
+          borderColor: "var(--border)",
+          color: "var(--text-muted)",
+        }}
+      >
+        Heuristic risk score (not a statistical probability or legal guarantee).
       </div>
     </div>
   );

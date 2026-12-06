@@ -1,6 +1,12 @@
 import type { CSSProperties } from "react";
 import type { TrustChainNode } from "../shared/types";
 
+function basisLabel(basis: TrustChainNode["basis"]): string {
+  if (basis === "observed") return "OBSERVED";
+  if (basis === "inferred") return "INFERRED";
+  return "UNCONFIRMED";
+}
+
 export function TrustChainView({ nodes }: { nodes: TrustChainNode[] }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-2.5">
@@ -19,21 +25,26 @@ export function TrustChainView({ nodes }: { nodes: TrustChainNode[] }) {
             className="anim-stagger rounded-lg border p-2.5 flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center justify-between gap-1 mb-1">
                 <span
                   className="mono text-[11px] font-semibold"
                   style={{ color: "var(--accent)" }}
                 >
                   0{node.index}
                 </span>
-                {idx < nodes.length - 1 && (
-                  <span
-                    className="hidden lg:inline mono text-[10px]"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    →
-                  </span>
-                )}
+                <span
+                  className="mono text-[9px] px-1.5 py-0.5 rounded border"
+                  style={{
+                    backgroundColor: "var(--recess)",
+                    borderColor: "var(--border)",
+                    color:
+                      node.basis === "observed"
+                        ? "var(--accent)"
+                        : "var(--text-muted)",
+                  }}
+                >
+                  {basisLabel(node.basis)}
+                </span>
               </div>
               <h3 className="text-xs font-semibold mb-1">{node.title}</h3>
               <p

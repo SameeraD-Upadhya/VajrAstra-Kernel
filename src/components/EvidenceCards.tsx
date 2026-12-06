@@ -67,16 +67,24 @@ export function EvidenceCards({ result }: { result: AnalysisResult }) {
                 }}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="mono text-[10px] uppercase px-1.5 py-0.5 rounded border"
-                    style={{
-                      backgroundColor: "var(--recess)",
-                      borderColor: "var(--border)",
-                      color: "var(--accent)",
-                    }}
-                  >
-                    {sig.category}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="mono text-[10px] uppercase px-1.5 py-0.5 rounded border"
+                      style={{
+                        backgroundColor: "var(--recess)",
+                        borderColor: "var(--border)",
+                        color: "var(--accent)",
+                      }}
+                    >
+                      {sig.category}
+                    </span>
+                    <span
+                      className="mono text-[10px]"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      [{sig.id}]
+                    </span>
+                  </div>
                   <span
                     className="mono text-xs font-semibold"
                     style={{ color: "var(--risk-high)" }}
@@ -146,10 +154,22 @@ export function EvidenceCards({ result }: { result: AnalysisResult }) {
                   </span>
                 </div>
                 <div
-                  className="mono text-[11px]"
+                  className="mono text-[11px] flex flex-wrap items-center gap-2"
                   style={{ color: "var(--text-muted)" }}
                 >
-                  Registrable domain: {u.registrableDomain ?? "none"}
+                  <span>Registrable domain: {u.registrableDomain ?? "none"}</span>
+                  {u.officialDomain && (
+                    <span
+                      className="mono text-[10px] px-1.5 py-0.5 rounded border"
+                      style={{
+                        backgroundColor: "var(--recess)",
+                        borderColor: "var(--accent)",
+                        color: "var(--accent)",
+                      }}
+                    >
+                      RECOGNIZED OFFICIAL DOMAIN
+                    </span>
+                  )}
                 </div>
                 {u.flags.length > 0 && (
                   <div className="flex flex-wrap gap-1">
@@ -174,40 +194,59 @@ export function EvidenceCards({ result }: { result: AnalysisResult }) {
         )}
       </div>
 
-      {/* AI semantic quotes */}
-      {result.aiStatus === "ok" && result.aiQuotes.length > 0 && (
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <h3
-              className="mono text-[11px] uppercase tracking-wider"
-              style={{ color: "var(--text-muted)" }}
-            >
-              AI Semantic Quotes
-            </h3>
-            <span
-              className="mono text-[11px] font-semibold"
-              style={{ color: "var(--accent)" }}
-            >
-              AI SEMANTIC +{result.aiScore}/25
-            </span>
-          </div>
-          <div className="space-y-1">
-            {result.aiQuotes.map((q, i) => (
-              <div
-                key={i}
-                className="mono text-[11px] px-2.5 py-1.5 rounded border"
-                style={{
-                  backgroundColor: "var(--recess)",
-                  borderColor: "var(--border)",
-                  color: "var(--text-muted)",
-                }}
+      {/* AI semantic reasons & quotes */}
+      {result.aiStatus === "ok" &&
+        (result.aiReasons.length > 0 || result.aiQuotes.length > 0) && (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <h3
+                className="mono text-[11px] uppercase tracking-wider"
+                style={{ color: "var(--text-muted)" }}
               >
-                "{q}"
+                AI Semantic Analysis
+              </h3>
+              <span
+                className="mono text-[11px] font-semibold"
+                style={{ color: "var(--accent)" }}
+              >
+                AI SEMANTIC +{result.aiScore}/25
+              </span>
+            </div>
+            {result.aiReasons.length > 0 && (
+              <ul className="space-y-1">
+                {result.aiReasons.map((r, i) => (
+                  <li
+                    key={i}
+                    className="text-xs px-2.5 py-1 rounded border"
+                    style={{
+                      backgroundColor: "var(--surface-2)",
+                      borderColor: "var(--border)",
+                    }}
+                  >
+                    • {r}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {result.aiQuotes.length > 0 && (
+              <div className="space-y-1">
+                {result.aiQuotes.map((q, i) => (
+                  <div
+                    key={i}
+                    className="mono text-[11px] px-2.5 py-1.5 rounded border"
+                    style={{
+                      backgroundColor: "var(--recess)",
+                      borderColor: "var(--border)",
+                      color: "var(--text-muted)",
+                    }}
+                  >
+                    "{q}"
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
-        </div>
-      )}
+        )}
     </div>
   );
 }

@@ -29,30 +29,45 @@ function buildBriefText(result: AnalysisResult, actionState: ActionState): strin
     .map((s, i) => `${i + 1}. ${s.title} — ${s.detail}`)
     .join("\n");
 
+  const ruleIds =
+    result.signals.filter((s) => s.source === "rule").map((s) => s.id).join(", ") ||
+    "none";
+
+  const nodeLine = (key: "claimedIdentity" | "psychologicalPressure" | "requestedAction" | "attackObjective") => {
+    const n = byKey.get(key);
+    if (!n) return "[UNCONFIRMED] No clear signal";
+    return `[${n.basis.toUpperCase()}] ${n.summary}`;
+  };
+
   const rawBrief = `VAJRASTRA KERNEL — INCIDENT BRIEF
-Timestamp: ${now.toLocaleString()}
+Timestamp (ISO): ${now.toISOString()}
 Verdict: ${result.level.toUpperCase()} (${result.totalScore}/100)${
     result.criticalOverride ? " [CRITICAL OVERRIDE]" : ""
   }
+Scam Category: ${result.scamCategory}
+Evidence Coverage: ${result.evidenceCoverage.toUpperCase()}
+Triggered Rule IDs: ${ruleIds}
 Action Taken by User: ${actionState}
 
 1. CLAIMED IDENTITY
-${byKey.get("claimedIdentity")?.summary ?? "No clear signal"}
+${nodeLine("claimedIdentity")}
 
 2. PSYCHOLOGICAL PRESSURE
-${byKey.get("psychologicalPressure")?.summary ?? "No clear signal"}
+${nodeLine("psychologicalPressure")}
 
 3. REQUESTED ACTION
-${byKey.get("requestedAction")?.summary ?? "No clear signal"}
+${nodeLine("requestedAction")}
 
 4. ATTACK OBJECTIVE
-${byKey.get("attackObjective")?.summary ?? "No clear signal"}
+${nodeLine("attackObjective")}
 
 URLS (DEFANGED)
 ${urlsSection}
 
 RECOMMENDED NEXT STEPS
 ${stepsSection}
+
+NOTE: Early reporting to 1930 / cybercrime.gov.in improves account-freeze chances but does not guarantee fund recovery.
 
 REDACTED MESSAGE BODY
 ${result.redactedInput}`;
