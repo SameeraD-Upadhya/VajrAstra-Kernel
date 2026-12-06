@@ -208,12 +208,12 @@ export function IncidentBriefModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="brief-modal-title"
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-10 backdrop-blur-sm va-print-overlay"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm va-print-overlay"
       style={{ backgroundColor: "rgba(0, 8, 20, 0.72)" }}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col rounded-[11px] border overflow-hidden anim-stagger va-print-sheet"
+        className="w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] flex flex-col rounded-[11px] border overflow-hidden anim-stagger va-print-sheet"
         style={{
           backgroundColor: "var(--surface)",
           borderColor: "var(--border)",
