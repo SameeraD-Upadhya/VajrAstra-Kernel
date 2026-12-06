@@ -1,29 +1,143 @@
+import { useState } from "react";
+import type { ActionState, AnalysisResult } from "./shared/types";
+import { WindowFrame } from "./components/WindowFrame";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { AnalyzerForm } from "./components/AnalyzerForm";
+import { RiskBanner } from "./components/RiskBanner";
+import { TrustChainView } from "./components/TrustChainView";
+
 export default function App() {
+  const [text, setText] = useState("");
+  const [actionState, setActionState] = useState<ActionState>("received");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<AnalysisResult | null>(null);
+
+  const handleAnalyze = async () => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: trimmed }),
+      });
+      if (!res.ok) {
+        const errBody = (await res.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        throw new Error(errBody?.error || `Request failed (${res.status})`);
+      }
+      const data = (await res.json()) as AnalysisResult;
+      setResult(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Analysis failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <div
-        className="w-full max-w-lg rounded-lg border p-6"
+    <div className="min-h-screen flex flex-col">
+      {/* Top Waybar-style status bar */}
+      <header
+        className="border-b px-3 py-1.5 flex items-center justify-between gap-2 text-[11px] mono"
         style={{
-          backgroundColor: "var(--surface)",
+          backgroundColor: "var(--recess)",
           borderColor: "var(--border)",
         }}
       >
-        <div className="flex items-center gap-2 mb-3">
+        <div className="flex items-center gap-2">
           <span
-            className="inline-block w-2.5 h-2.5 rounded-full led"
+            className="w-2 h-2 rounded-full led"
             style={{ backgroundColor: "var(--accent)" }}
+            aria-hidden="true"
           />
-          <span className="mono text-xs uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
-            VajrAstra Kernel
-          </span>
+          <span className="font-semibold">ENGINE: DETERMINISTIC+AI</span>
         </div>
-        <h1 className="text-xl font-semibold mb-2">
-          Strike the scam before it strikes you.
-        </h1>
-        <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-          Theme tokens active. Scaffold ready.
-        </p>
-      </div>
-    </main>
+        <div
+          className="hidden sm:block"
+          style={{ color: "var(--text-muted)" }}
+        >
+          PRIVACY: STATELESS
+        </div>
+        <div className="flex items-center gap-3">
+          <span
+            className="hidden md:inline"
+            style={{ color: "var(--text-muted)" }}
+          >
+            KEYS: ⌘/Ctrl+Enter
+          </span>
+          <ThemeToggle />
+        </div>
+      </header>
+
+      {/* Main tiling workspace */}
+      <main className="flex-1 p-2 sm:p-3 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
+        <div className="lg:col-span-5">
+          <WindowFrame path="vajrastra://kernel/analyzer">
+            <AnalyzerForm
+              text={text}
+              onTextChange={setText}
+              actionState={actionState}
+              onActionStateChange={setActionState}
+              loading={loading}
+              error={error}
+              onAnalyze={handleAnalyze}
+            />
+          </WindowFrame>
+        </div>
+
+        <div className="lg:col-span-7 space-y-2.5">
+          {result ? (
+            <>
+              <WindowFrame
+                path="vajrastra://inspector/risk-verdict"
+                urgent={result.level === "critical"}
+              >
+                <RiskBanner result={result} />
+              </WindowFrame>
+
+              <WindowFrame path="vajrastra://inspector/trust-chain">
+                <TrustChainView nodes={result.trustChain} />
+              </WindowFrame>
+            </>
+          ) : (
+            <WindowFrame path="vajrastra://inspector/standby">
+              <div className="py-10 text-center space-y-2">
+                <div
+                  className="mono text-xs uppercase tracking-wider"
+                  style={{ color: "var(--accent)" }}
+                >
+                  VajrAstra Kernel Ready
+                </div>
+                <p
+                  className="text-sm max-w-md mx-auto"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  Paste a suspicious message, URL, or call script on the left
+                  or pick a preset to inspect its Trust Chain and risk score.
+                </p>
+              </div>
+            </WindowFrame>
+          )}
+        </div>
+      </main>
+
+      {/* Bottom status bar */}
+      <footer
+        className="border-t px-3 py-1 flex items-center justify-between text-[10px] mono"
+        style={{
+          backgroundColor: "var(--recess)",
+          borderColor: "var(--border)",
+          color: "var(--text-muted)",
+        }}
+      >
+        <span>VAJRASTRA KERNEL // STRIKE THE SCAM BEFORE IT STRIKES YOU</span>
+        <span>ZERO-SSRF · PII-MASKED</span>
+      </footer>
+    </div>
   );
 }
