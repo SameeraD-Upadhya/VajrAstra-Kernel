@@ -5,6 +5,10 @@ import { ThemeToggle } from "./components/ThemeToggle";
 import { AnalyzerForm } from "./components/AnalyzerForm";
 import { RiskBanner } from "./components/RiskBanner";
 import { TrustChainView } from "./components/TrustChainView";
+import { FileText } from "lucide-react";
+import { EvidenceCards } from "./components/EvidenceCards";
+import { ActionPlaybook } from "./components/ActionPlaybook";
+import { IncidentBriefModal } from "./components/IncidentBriefModal";
 
 export default function App() {
   const [text, setText] = useState("");
@@ -12,6 +16,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [briefOpen, setBriefOpen] = useState(false);
 
   const handleAnalyze = async () => {
     const trimmed = text.trim();
@@ -103,6 +108,35 @@ export default function App() {
               <WindowFrame path="vajrastra://inspector/trust-chain">
                 <TrustChainView nodes={result.trustChain} />
               </WindowFrame>
+
+              <ActionPlaybook actionState={actionState} result={result} />
+
+              <WindowFrame path="vajrastra://inspector/evidence">
+                <EvidenceCards result={result} />
+              </WindowFrame>
+
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setBriefOpen(true)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-xs mono font-semibold"
+                  style={{
+                    backgroundColor: "var(--surface-2)",
+                    borderColor: "var(--accent)",
+                    color: "var(--accent)",
+                  }}
+                >
+                  <FileText className="w-4 h-4" />
+                  Generate Incident Brief
+                </button>
+              </div>
+
+              <IncidentBriefModal
+                open={briefOpen}
+                onClose={() => setBriefOpen(false)}
+                result={result}
+                actionState={actionState}
+              />
             </>
           ) : (
             <WindowFrame path="vajrastra://inspector/standby">
