@@ -12,7 +12,7 @@ import { EvidenceCards } from "./components/EvidenceCards";
 import { ActionPlaybook } from "./components/ActionPlaybook";
 import { IncidentBriefModal } from "./components/IncidentBriefModal";
 import { LandingPage } from "./pages/LandingPage";
-import { ScamDrillPage } from "./pages/ScamDrillPage";
+import { ThreatGuidePage } from "./pages/ThreatGuidePage";
 import { AboutPage } from "./pages/AboutPage";
 import { OfflinePage } from "./pages/OfflinePage";
 import { ErrorPage } from "./pages/ErrorPage";
@@ -20,7 +20,7 @@ import { ErrorPage } from "./pages/ErrorPage";
 const NAV_ITEMS = [
   { path: "/", label: "Home" },
   { path: "/analyzer", label: "Analyzer" },
-  { path: "/drill", label: "Scam Drill" },
+  { path: "/guide", label: "Threat Guide" },
   { path: "/about", label: "About" },
 ];
 
@@ -215,12 +215,14 @@ export default function App() {
         {effectiveRoute === "/" && (
           <LandingPage
             onLaunchAnalyzer={launchAnalyzer}
-            onOpenPlaybooks={() => navigate("/drill")}
+            onOpenPlaybooks={() => navigate("/guide")}
           />
         )}
 
-        {(effectiveRoute === "/drill" || effectiveRoute === "/playbooks") && (
-          <ScamDrillPage onOpenAnalyzer={() => navigate("/analyzer")} />
+        {(effectiveRoute === "/guide" ||
+          effectiveRoute === "/playbooks" ||
+          effectiveRoute === "/drill") && (
+          <ThreatGuidePage onTestInAnalyzer={launchAnalyzer} />
         )}
 
         {(effectiveRoute === "/about" || effectiveRoute === "/architecture") && (
@@ -321,6 +323,7 @@ export default function App() {
 
         {effectiveRoute !== "/" &&
           effectiveRoute !== "/analyzer" &&
+          effectiveRoute !== "/guide" &&
           effectiveRoute !== "/drill" &&
           effectiveRoute !== "/playbooks" &&
           effectiveRoute !== "/about" &&
