@@ -154,8 +154,8 @@ export function LandingPage({
             <Shield className="w-4 h-4" style={{ color: "var(--accent)" }} />
             <h2 className="text-sm font-semibold">Deterministic Floor</h2>
             <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              16 Indian scam rules + tldts URL inspection own the 0–75 score
-              floor. AI can never lower it.
+              16+ Indian scam rules + tldts URL inspection own the 0–100
+              deterministic score. AI can add up to +15 pts.
             </p>
           </div>
         </WindowFrame>

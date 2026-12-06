@@ -183,12 +183,20 @@ export function computeScore(
 export function combineScore(
   deterministicScore: number,
   aiScore: number,
-  _criticalOverride: boolean
-): { totalScore: number; level: RiskLevel } {
+  _criticalOverride: boolean,
+  verifiedQuotesCount = 0,
+  aiStatus: "ok" | "fallback" | "skipped" = "skipped"
+): { totalScore: number; level: RiskLevel; aiEscalated: boolean } {
   const clampedAi = Math.max(0, Math.min(15, Math.round(aiScore)));
-  const totalScore = Math.max(0, Math.min(100, deterministicScore + clampedAi));
+  let totalScore = Math.max(0, Math.min(100, deterministicScore + clampedAi));
+  let aiEscalated = false;
+  if (aiStatus === "ok" && clampedAi >= 10 && verifiedQuotesCount >= 2 && totalScore < 25) {
+    totalScore = 25;
+    aiEscalated = true;
+  }
   return {
     totalScore,
     level: levelFromScore(totalScore),
+    aiEscalated,
   };
 }

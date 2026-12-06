@@ -80,14 +80,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
   }
 
-  const { totalScore, level } = combineScore(
+  const { totalScore, level, aiEscalated } = combineScore(
     base.deterministicScore,
     aiScore,
-    base.criticalOverride
+    base.criticalOverride,
+    aiQuotes.length,
+    aiStatus
   );
+
+  const signals =
+    aiEscalated && base.signals.length === 0
+      ? [
+          {
+            id: "ai_escalation",
+            category: "AI Semantic Detection",
+            label: "AI-flagged: no rule matched",
+            points: aiScore,
+            evidence: aiQuotes[0] ?? "",
+            source: "ai" as const,
+          },
+        ]
+      : base.signals;
 
   const result: AnalysisResult = {
     ...base,
+    signals,
     aiScore,
     totalScore,
     level,

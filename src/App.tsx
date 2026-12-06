@@ -175,7 +175,11 @@ export default function App() {
               aria-hidden="true"
             />
             <span className="font-semibold">
-              {online ? "ENGINE: DETERMINISTIC+AI" : "ENGINE: LOCAL OFFLINE"}
+              {!online
+                ? "ENGINE: LOCAL OFFLINE"
+                : result && result.aiStatus !== "ok"
+                ? "ENGINE: DETERMINISTIC"
+                : "ENGINE: DETERMINISTIC+AI"}
             </span>
           </div>
           <nav className="flex items-center gap-1" aria-label="Primary">

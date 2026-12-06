@@ -262,7 +262,7 @@ export function EvidenceCards({ result }: { result: AnalysisResult }) {
                 className="mono text-[11px] font-semibold"
                 style={{ color: "var(--accent)" }}
               >
-                AI SEMANTIC +{result.aiScore}/25
+                AI SEMANTIC +{result.aiScore}/15
               </span>
             </div>
             {result.aiReasons.length > 0 && (
