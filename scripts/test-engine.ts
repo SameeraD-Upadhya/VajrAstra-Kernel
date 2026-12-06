@@ -35,6 +35,21 @@ const CASES: TestCase[] = [
     text: "Hey! Let's catch up tomorrow at 5pm. Here is the Google Calendar invite: https://calendar.google.com/event?eid=abc123",
     expectMax: 24,
   },
+  {
+    name: "Legit 4: College Fee Receipt (.edu.in)",
+    text: "Receipt #8821: Tuition fee of Rs. 25,000 received for Semester 4. Download receipt at https://portal.iitb.edu.in/receipts/8821",
+    expectMax: 24,
+  },
+  {
+    name: "Legit 5: Friend Google Meet Link",
+    text: "Joining the call now: https://meet.google.com/abc-defg-hij",
+    expectMax: 24,
+  },
+  {
+    name: "Legit 6: Newsletter with Unsubscribe",
+    text: "Weekly Tech Digest: 5 TypeScript tips for 2026. Read more at https://example.com/digest or unsubscribe anytime.",
+    expectMax: 24,
+  },
 ];
 
 let failures = 0;
